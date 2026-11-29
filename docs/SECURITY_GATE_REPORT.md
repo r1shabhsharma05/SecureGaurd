@@ -672,3 +672,59 @@ export-feedback 503 design), classifier-copy deletion approval
 (SEC-06), 2 mailboxes for the live matrix. Day 17 (30 Nov) re-checks
 the gate first; if it still fails, Day 17 work stays limited to
 gate-clearing support — no Phase 4 features.
+
+## Day 17 re-check + SEO/AEO/GEO and performance audit (2026-11-30) — still NOT PASSED
+
+Counts: **29 PASS / 12 PARTIAL / 2 FAIL / 0 BLOCKED / 3 N/A**
+(unchanged). No item crossed; nothing regressed. Remote HEAD `63a1614`
+(Day 16's own commits) — no code commits and no owner decisions since
+Day 16. Phase 4/5 build work did **not** start; Day 17 work was a
+read-only audit of the Day 17 scope, `docs/SEO_AEO_GEO_PERFORMANCE.md`.
+
+- **Fresh evidence (base `63a1614`):** live probes — frontend 200,
+  backend `/health` 200, classifier `/health` 200 (first attempt empty —
+  Render cold start — retry 200 in 1.05 s / 0.79 s); `sitemap.xml`,
+  `robots.txt`, `og-image.png`, `favicon.svg`, `site.webmanifest`,
+  `logo.webp` all 200. Real Lighthouse run via the PageSpeed Insights web
+  UI (mobile, Moto G Power, Slow 4G, Lighthouse 13.6.0, 01:09 IST):
+  **Performance 92, Accessibility 81, Best Practices 96, SEO 100**
+  (plan targets 90+ / 95+ / 95+ / 95+ — Accessibility MISSED). FCP 1.5 s,
+  LCP 3.3 s (target ≤ 2.5 s), TBT 50 ms, CLS 0, Speed Index 2.2 s; CrUX
+  real-user data: No Data. PSI API returned 429 (anonymous quota), so the
+  web UI was used — same engine, no key. Desktop not run.
+- **Run limitation (stated plainly):** no local test, build, OSV or
+  Gitleaks run happened this turn — the local clone content failed an
+  execution-risk check at run start, so no git/npm command ran inside
+  it. Test counts cited are Day 12's fresh evidence (25 Nov) and the
+  existing load-test doc — labelled as such, not re-measured today.
+- **Day 17 audit — `docs/SEO_AEO_GEO_PERFORMANCE.md`:** screenshot 02
+  checked against the code at `63a1614` + live probes + the Lighthouse
+  run — **7 PRESENT / 2 PARTIAL / 8 MISSING / 1 MEASURED / 2 UNVERIFIED
+  (20 items)**. Scores: SEO 7/10, GEO 5/10, AEO 3/10 (15/30). Technical
+  SEO is solid (Lighthouse SEO 100; title/description/canonical/OG/
+  sitemap/robots/schema all present); the gaps are content depth (no
+  service/FAQ/research/case-study pages, no NAP, no reviews) and
+  AI-readiness (no Organization schema, no `llms.txt`, JS-only breadcrumb
+  schema). New findings S1–S10. **S1 (HIGH): the hero stats are fabricated**
+  — "10M+ Vulnerabilities Found / 50K+ Repos Protected / 99.9% Uptime SLA /
+  <50ms Avg Scan Time" have no data source and are live in the bundle; they
+  contradict the README's "no marketing figures" rule. **S7 (MEDIUM):**
+  Accessibility 81 with 5 named failures (unnamed buttons, prohibited ARIA
+  on the toast stack, contrast failures on `p.visual-detail` + `body`,
+  heading order). **S8:** LCP 3.3 s, render-blocking fonts (860 ms), 144 KiB
+  unused JS. **W7 is now measured** (was UNVERIFIED); **W8 is half-corrected**
+  — the live response DOES carry `Strict-Transport-Security`
+  (max-age=63072000; includeSubDomains; preload) via the Vercel platform
+  default, correcting Day 16's vercel.json-only reading; sitemap `lastmod`
+  is still 30 / 29 days stale. None of this changes the gate counts: the
+  two FAILs are untouched.
+- **S1 does not change the gate counts:** no checklist item maps to the
+  hero-stats claim. It is recorded as a post-gate honesty finding in the
+  audit, first in the post-gate build order.
+
+Still blocked on the owner: history-rewrite word + Atlas MFA code
+(SEC-03), SEC-31 Step E decisions (backup-first, extra tables,
+export-feedback 503 design), classifier-copy deletion approval
+(SEC-06), 2 mailboxes for the live matrix. Day 18 (1 Dec) re-checks
+the gate first; if it still fails, Day 18 work stays limited to
+gate-clearing support — no Phase 4 features.
