@@ -614,3 +614,61 @@ export-feedback 503 design), classifier-copy deletion approval
 (SEC-06), 2 mailboxes for the live matrix. Day 16 (29 Nov) re-checks
 the gate first; if it still fails, Day 16 work stays limited to
 gate-clearing support — no Phase 4 features.
+
+## Day 16 re-check + website completion audit (2026-11-29) — still NOT PASSED
+
+Counts: **29 PASS / 12 PARTIAL / 2 FAIL / 0 BLOCKED / 3 N/A**
+(unchanged). No item crossed; nothing regressed. Remote HEAD
+`18d1d4f` (ARTEX fixes, 28 Nov) — one commit since Day 15, no owner
+decisions since Day 15. Phase 4/5 build work did **not** start; Day 16
+work was a read-only audit of the Day 16 scope,
+`docs/WEBSITE_COMPLETION_AUDIT.md`.
+
+- **Fresh evidence (base `18d1d4f`):** live probes — frontend 200,
+  backend `/health` `{"status":"ok","db":"up"}`, classifier
+  `model_loaded: true` v2.2.1 / `v3_real` (first probe hit a transient
+  cold-start 000, retry 200 in 0.77 s); invite-inspect with a bogus
+  token → **404 "Invalid or non-existent invitation"** (Day 15 defect
+  F1 is FIXED live); billing webhook without signature → 400;
+  `sitemap.xml`, `robots.txt`, `og-image.png`, `favicon.svg`,
+  `favicon.ico`, `site.webmanifest`, `logo.webp` all 200. Live
+  browser check of the public pages ran 01:03–01:04 IST (no sign-in,
+  no form submit); its privacy/terms/contact details were discarded
+  after the live JS bundle contradicted them (see the audit).
+- **Run limitation (stated plainly):** no local test, build, OSV or
+  Gitleaks run happened this turn — the local clone content failed an
+  execution-risk check at run start, so no git/npm command ran inside
+  it. Test counts cited are Day 12's fresh evidence (25 Nov) and the
+  existing load-test doc — labelled as such, not re-measured today.
+  No Lighthouse/axe run: page-load speed and colour contrast are
+  UNVERIFIED this run. Counts are unchanged because nothing changed
+  on the two FAIL items.
+- **Day 16 audit — `docs/WEBSITE_COMPLETION_AUDIT.md`:** screenshots
+  01 + 05 checked against the code at `18d1d4f` + the live probes
+  above — **20 PRESENT / 7 PARTIAL / 1 MISSING / 1 N/A / 2 UNVERIFIED
+  (31 items)**. Privacy + Terms real and honest, cookie consent real
+  with stored state, contact form validated with honeypot + Turnstile,
+  custom 404 renders, favicon set, OG/Twitter meta, sitemap + robots,
+  all images have alt text, analytics first-party and consent-gated,
+  one clear CTA. New findings W1–W8: **W1** 404 background hotlinks a
+  1.37 MB Dribbble GIF while the code comment claims it is self-hosted
+  at `/404.gif` (no such file exists; live `/404.gif` returns the SPA
+  HTML); **W2** 404 unbranded (no Navbar/Footer) with typos kept from
+  the CodePen original; **W3** no refund policy; **W4** no standalone
+  cookie-policy page; **W5** Google Fonts not named in Privacy §3;
+  **W6** no skip-link / keyboard shortcuts; **W7** load speed +
+  contrast unmeasured; **W8** no HSTS header, sitemap `lastmod`
+  stale. Post-gate build order in the audit (W1 → W8). None built —
+  gate-blocked.
+- **F1 fix does not change the gate counts:** no checklist item maps
+  to the invite-inspect error shape. The 20261116 migration in
+  `18d1d4f` creates the invitation resolver functions (ARTEX F-04
+  fix); it is not the SEC-31 Step E tenant-policy migration, and RLS
+  enforcement is still unverified live. SEC-31 stays FAIL.
+
+Still blocked on the owner: history-rewrite word + Atlas MFA code
+(SEC-03), SEC-31 Step E decisions (backup-first, extra tables,
+export-feedback 503 design), classifier-copy deletion approval
+(SEC-06), 2 mailboxes for the live matrix. Day 17 (30 Nov) re-checks
+the gate first; if it still fails, Day 17 work stays limited to
+gate-clearing support — no Phase 4 features.
