@@ -728,3 +728,65 @@ export-feedback 503 design), classifier-copy deletion approval
 (SEC-06), 2 mailboxes for the live matrix. Day 18 (1 Dec) re-checks
 the gate first; if it still fails, Day 18 work stays limited to
 gate-clearing support — no Phase 4 features.
+
+## Day 18 re-check + full testing audit (2026-12-01) — still NOT PASSED
+
+Counts: **29 PASS / 12 PARTIAL / 2 FAIL / 0 BLOCKED / 3 N/A**
+(unchanged). No item crossed; nothing regressed. Remote HEAD `ce77838`
+(Day 17's own commits) — no code commits and no owner decisions since
+Day 17. Phase 4/5 build work did **not** start; Day 18 work was a
+read-only full-testing audit, `docs/TESTING_AUDIT.md`.
+
+- **Fresh evidence (base `ce77838`):** CI — dependency-scan SUCCESS
+  (30 Nov 18:53 UTC) and secret-scan SUCCESS (30 Nov 19:49 UTC), both on
+  `ce77838`; keepalive last SUCCESS 09:24 UTC 30 Nov. Live probes —
+  frontend 200 (1.59 s); classifier `/health` 200 after a 60 s cold-start
+  timeout (model_loaded true, v3_real, v2.2.1); **backend DOWN — see L1**.
+  Test inventory (static classification of all 59 test/verify files):
+  21 node:test backend files + 28 ad-hoc verify/E2E scripts + 6 Python
+  tests + **0 frontend tests + 0 E2E framework + 0 CI test workflow**.
+  Phase 6 E2E map: **0 of 20 steps covered end-to-end** (15 partial at
+  unit/script level, 5 with no automation at all). Last measured suite
+  remains Day 12's 167/169 (25 Nov) — **NOT re-measured today**.
+- **Run limitation (stated plainly):** no local test, build, install or
+  scan run happened this turn — the local clone content failed an
+  execution-risk check at run start, so no git/npm command ran inside
+  it; a fresh scratch clone failed the same check on arrival and was
+  deleted unused. Test counts cited are Day 12's fresh evidence and
+  static classification — labelled as such, not re-measured today.
+- **L1 (CRITICAL, live, new): backend has no running instance.**
+  `secureguard.onrender.com` returns Render's edge 404
+  (`x-render-routing: no-server`) on every path (`/health` ×3, `/`,
+  `/api/auth/me`, 01:05–01:12 IST) — the request never reaches Express,
+  though the `/health` route exists in code at `ce77838` (server.js:103)
+  and returned 200 at 14:54 IST 30 Nov (last keepalive success). No code
+  changed since. Cause undetermined from read-only evidence; needs the
+  Render dashboard (service status, deploy logs, free-hours usage).
+  Until restored, no live API test, login, or scan is possible. The
+  static pages hide it: a Chromium smoke test (01:14–01:16 IST) found
+  homepage, `/login`, `/signup`, `/privacy` all rendering fully with no
+  visible error — those pages fire no API call on render, so the outage
+  is invisible until a form is submitted. No DevTools console/network
+  log was available in that browser run, so no verbatim console-error
+  list exists; Firefox/Safari/Edge unverified. L1 does not change the
+  gate counts (no checklist item maps to a live backend outage), but it
+  is the top Day 19 item: restore the backend first.
+- **Day 18 audit — `docs/TESTING_AUDIT.md`:** findings T1–T10 (no
+  `test` script in either package.json; no CI test workflow; zero
+  frontend tests; 0/20 E2E steps; 2 jest-style fixture files unrunnable
+  with no jest installed; 28 verify scripts are not a suite; Python
+  tests have no CI runner and no recorded run; keepalive canary fires
+  ~3×/day against a 10-minute config and missed the outage by ~10 h;
+  `security_audit_test.js` cannot run in CI as written; classification
+  is static-only). Day 19 must carry: backend restore, a `test` script
+  + CI test workflow, the fixture-file fix, and a keepalive-cadence fix
+  — and must re-measure the full suite fresh before Day 20's final
+  audit, so the final report does not cite 6-day-old test evidence.
+
+Still blocked on the owner: history-rewrite word + Atlas MFA code
+(SEC-03), SEC-31 Step E decisions (backup-first, extra tables,
+export-feedback 503 design), classifier-copy deletion approval
+(SEC-06), 2 mailboxes for the live matrix. **New from Day 18: backend
+restore (L1) needs a Render dashboard check — service status, deploy
+logs, free-hours usage — then a re-probe of `/health`.** Day 19 (2 Dec)
+is production hardening; it starts by restoring the backend.
