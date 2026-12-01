@@ -6,15 +6,43 @@ name: keepalive
 # hours (01:00-20:50 UTC = 06:30-02:20 IST) so the service stays warm
 # when people actually use it, without burning the free instance-hour
 # budget overnight.
+#
+# DAY 19 CORRECTION — the configured cadence is NOT what happens.
+# Observed 20 Nov – 1 Dec 2026 (34 runs, GitHub Actions API): ~2–4
+# runs/day, irregular gaps — e.g. 13.5 h with zero runs 09:24 → 22:49
+# UTC on 30 Nov, spanning the backend outage that Day 18 found. The
+# first probe after the gap took ~31 s (cold start), so the service was
+# NOT being kept warm. Cause undetermined from outside the platform;
+# do not "fix" by editing the cron expression blind. The mitigations
+# in this file are: (1) ping the classifier too, so its outages are
+# also seen; (2) open a GitHub issue on failure (deduplicated by title)
+# so a dead backend is noticed within minutes, not ~10 h. The durable
+# fix is an external monitor (UptimeRobot, 5-min checks, free tier) —
+# an owner step, see docs/PRODUCTION_HARDENING.md §4.
 
 on:
   schedule:
     - cron: '3,13,23,33,43,53 1-20 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   ping:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - name: Ping backend health
         run: curl -fsS -m 90 https://securegaurd.onrender.com/health
+      - name: Ping classifier health
+        run: curl -fsS -m 120 https://secureguard-classifier.onrender.com/health
+      - name: Open an issue if any ping failed
+        if: failure()
+        run: |
+          TITLE="Backend health check failing (keepalive)"
+          if ! gh issue list --state open --limit 100 --json title --jq '.[].title' | grep -Fxq "$TITLE"; then
+            gh issue create --title "$TITLE" --body "The keepalive workflow failed to reach a production health endpoint (backend https://securegaurd.onrender.com/health and/or classifier https://secureguard-classifier.onrender.com/health). Check the Render dashboard: service status, deploy logs, free-hours usage. Last known-good was the previous successful keepalive run. Close this issue once /health returns 200 again."
+          fi

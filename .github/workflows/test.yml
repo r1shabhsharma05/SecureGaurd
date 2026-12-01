@@ -1,0 +1,106 @@
+# Test suite — Day 19 (production hardening).
+#
+# Closes Day 18 findings T1 (no `test` script), T2 (no CI test workflow)
+# and T7 (Python tests have no CI runner). Runs on every push to main and
+# every pull request, and fails the build on any failure — never lowered
+# to green to make the job pass.
+#
+# SCOPE, stated honestly (see docs/PRODUCTION_HARDENING.md §2):
+# - Backend: the 10 offline unit files from the Day 12 list (see
+#   backend/package.json `test` script). The 11 DB/server-marked files
+#   (rbac, rls*, webhookInviteErrors, billingPeriod, perfFixes,
+#   deployment_config, repoUrlAllowlist, auth*) are NOT run here yet:
+#   they need a live Postgres and/or real secrets, which this job does
+#   not provision. `compliance` and `astExtraction` are not in either
+#   list (Day 12 ran 21 files / 169 tests; the Day 18 audit could not
+#   reconcile which 21 — see the hardening doc). Wiring the DB-marked
+#   files needs a Postgres service + seeded test DB first.
+# - The two `tests/fixtures/*.test.js` files are NOT renamed or moved:
+#   they are scanner INPUTS (deliberately vulnerable snippets) generated
+#   by `tests/generateFixtures.js`, and `node --test tests/` whole-
+#   directory is never run, so they cannot break this job. T5 is closed
+#   by the explicit allowlist, not by touching the fixtures.
+# - Python: fp-classifier + severity-ranker `unittest` suites.
+# - Frontend: build + lint (no test framework exists yet — T3 stays
+#   open; the root `test` script is build+lint until real tests exist).
+#
+# VERIFICATION STATUS: this workflow was written from the repo state at
+# 19cc2c7 without a local run — the VM cannot execute the clone (see the
+# hardening doc). Its first run on main IS the verification: if any job
+# goes red, the failure is real signal, not a workflow bug to paper
+# over — fix the code or the job scope, do not weaken the gate.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backend-unit:
+    name: backend unit tests (node:test)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: SecureGaurd-main/backend
+    env:
+      # Dummy values only so config/env.js validateEnv() passes at
+      # require time. These tests must not touch a real database or
+      # real secrets; if a test starts needing either, it belongs in
+      # the DB-marked suite, not here.
+      JWT_SECRET: ci-only-dummy-jwt-secret-not-a-real-secret
+      JWT_REFRESH_SECRET: ci-only-dummy-refresh-secret-not-a-real-secret
+      ENCRYPTION_KEY: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+      DATABASE_URL: postgresql://test:test@localhost:5432/test
+      NODE_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install backend dependencies
+        run: npm ci
+      - name: Generate Prisma client
+        run: npm run build
+      - name: Run backend unit suite
+        run: npm test
+
+  python-tests:
+    name: classifier + ranker tests (unittest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install classifier dependencies
+        run: pip install --no-cache-dir --require-hashes -r backend/services/fp-classifier/requirements.txt
+        working-directory: SecureGaurd-main
+      - name: Run fp-classifier tests
+        run: python -m unittest discover -p 'test_*.py' -v
+        working-directory: SecureGaurd-main/backend/services/fp-classifier
+      - name: Run severity-ranker tests
+        run: python -m unittest discover -p 'test_*.py' -v
+        working-directory: SecureGaurd-main/backend/services/severity-ranker
+
+  frontend-build:
+    name: frontend build + lint
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: SecureGaurd-main
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install frontend dependencies
+        run: npm ci
+      - name: Build frontend
+        run: npm run build
+      - name: Lint frontend
+        run: npm run lint

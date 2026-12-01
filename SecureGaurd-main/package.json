@@ -11,7 +11,8 @@
     "dev:all": "concurrently \"npm run dev\" \"npm run dev --prefix backend\"",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "npm run build && npm run lint"
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
