@@ -828,3 +828,12 @@ is production hardening; it starts by restoring the backend.
   items: Sentry project + DSNs, UptimeRobot monitors, recurring backup
   schedule + PITR confirmation, Docker smoke test. Day 20 (3 Dec) is
   the final audit and release.
+
+## Day 20 addendum — final audit and release (2026-12-03, `docs/FINAL_AUDIT_REPORT.md`)
+
+- **Gate counts UNCHANGED: 29 PASS / 12 PARTIAL / 2 FAIL / 0 BLOCKED / 3 N/A.** No owner decisions since Day 19; SEC-03 and SEC-31 still FAIL, both owner-gated. The program ends with the gate NOT PASSED and the release recommendation NO-GO.
+- **CI verdict at program end (runs 46744473270 / 46744473433 / 46744473330, head `2ac2a4a`):** test.yml FAILURE — backend-unit SUCCESS (first automated green run), frontend-build FAILURE (12 ESLint errors, all `react-hooks/set-state-in-effect`, sites in `FINAL_AUDIT_REPORT.md` §3.2), python-tests FAILURE (36/37 — `test_shap.py:44` stale `feature_cols` import). Dependency-scan FAILURE — 1 CRITICAL, cross-spawn 7.0.0–7.0.6 (GHSA-ghv9-86vm-4v8m). Secret-scan SUCCESS. Keepalive latest run 2 Dec 14:18 UTC SUCCESS (cadence still ~2–4×/day).
+- **F-CI-02 fixed in the Day 20 push** (`test_shap.py:44`: `from feature_schema import FEATURE_COLS as feature_cols` — same list `predict.py` uses; verification is the post-push test.yml run, verdict in the Day 20 run log). F-CI-01 (12 lint sites) and F-CI-03 (cross-spawn) NOT fixed — no local execution environment exists to verify behaviour-preserving frontend changes or regenerate lockfiles; exact fix procedures are in `FINAL_AUDIT_REPORT.md` §3.2/§3.3 and `RELEASE_CHECKLIST.md`. Recorded as documented limitations, not as PASS.
+- **SEC-13 caveat (new):** its PASS rests on OSV (0 findings, 25 Nov) and is contradicted by the 1 Dec npm audit (1 critical). SEC-13 needs re-verification (fresh OSV + npm audit after the fix) before being cited again.
+- **Live probes 3 Dec ~01:00 IST:** frontend 200, backend `/health` 200 `db: up`, classifier `/health` 200 `model_loaded: true` v3_real 2.2.1. L1 (30 Nov backend outage) stays resolved; cause undetermined.
+- **Program close-out:** `FINAL_AUDIT_REPORT.md`, `RELEASE_CHECKLIST.md`, `PRODUCTION_READINESS_REPORT.md`, `FINAL_PROJECT_REPORT.md`, updated `README.md`, new `CHANGELOG.md` pushed Day 20; the `secureguard-20day-daily` cron is disabled at program end. The unblock list for a real release is `RELEASE_CHECKLIST.md` § "Release blockers".
