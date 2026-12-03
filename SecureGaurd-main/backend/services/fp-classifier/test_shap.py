@@ -41,7 +41,7 @@ class TestShapExplainability(unittest.TestCase):
         X_row["cwe_id_enc"] = 0
         
         # Ensure only the 18 expected feature columns are present
-        from predict import feature_cols
+        from feature_schema import FEATURE_COLS as feature_cols
         X_row = X_row[feature_cols]
 
         explanation = explain_prediction_shap(X_row)
