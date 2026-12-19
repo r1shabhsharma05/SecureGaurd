@@ -1,5 +1,9 @@
 # SecureGaurd — Production Readiness Report (Day 20)
 
+> **Dated record (2026-12-03).** Numbers below are as of program end.
+> Current status (gate 30/12/1/3, SEC-31 closed, SEC-03 open, NO-GO):
+> [`docs/STATUS.md`](STATUS.md).
+
 **Date:** 2026-12-03 (Day 20, program end)
 **Base:** remote HEAD `2ac2a4a` (1 Dec 2026)
 **Overall readiness: NOT READY for a production launch.** The platform is running and substantially audited, but the security gate never passed, CI is red, E2E coverage is zero, and operations (monitoring, backups, error tracking) are incomplete. Detail: `docs/FINAL_AUDIT_REPORT.md`. Checklist: `docs/RELEASE_CHECKLIST.md`.

@@ -1,5 +1,17 @@
 # FP Classifier — Architecture, Features & Metrics
 
+> **Current model: `v3_real`** (2026-10-23), trained on **222 expert-labeled
+> real findings (38 REAL / 184 FP)** from 14 public Node.js repos, no
+> synthetic rows. Test split: 45 findings (only 8 REAL), stratified random
+> 60/20/20 — **not** split by repository. First-pass accuracy 0.9556
+> (1 missed REAL); second pass 1.0 after dev-error feedback retraining on
+> the same test split, so 1.0 is not a clean held-out result. Neither
+> number proves production accuracy. Thresholds remain the v2 calibration
+> (default 0.70). Source of truth: `model_metadata.json` +
+> `datasets/day8/evaluation_report_v3.json`; current-status summary in
+> [`docs/STATUS.md`](../../docs/STATUS.md). The v2_real section below is
+> historical.
+
 The false-positive suppression classifier: an XGBoost microservice that labels
 SAST findings **REAL** vs **FALSE_POSITIVE** so developers only triage findings
 worth their time. It never deletes a finding — a FALSE_POSITIVE label moves it
@@ -95,7 +107,7 @@ the production number. The unbiased estimate comes from `retrain.py`'s held-out
 split (its safety gate compares new vs old model on the same 20% split).
 Re-run any time: `python3 evaluate.py [--data …] [--output report.json]`.
 
-## Day-8 real-data retrain — v2_real (2026-10-23)
+## Day-8 real-data retrain — v2_real (2026-10-23, superseded by v3_real same day)
 
 `v1_synthetic` was trained on 8,000 synthetic rows. Day 8 replaced it with a
 model trained on **65 real findings** from the project's own scanner run over

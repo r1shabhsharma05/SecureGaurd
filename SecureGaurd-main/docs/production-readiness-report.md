@@ -1,5 +1,10 @@
 # SecureGuard Production Readiness Report
 
+> **SUPERSEDED (2026-12-20).** This September report's verdict no longer
+> holds. Current status: demo/staging-grade, gate **30 PASS / 12 PARTIAL /
+> 1 FAIL / 3 N/A**, release **NO-GO** (SEC-03 open). See
+> [`docs/STATUS.md`](../../docs/STATUS.md). Kept as a dated record.
+
 Date: 2026-09-07
 Canonical application: `SecureGaurd-main`
 

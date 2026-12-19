@@ -14,7 +14,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-EB5A24)
 
-> **Status: demo / staging-grade, not a production launch.** The Day 7 security gate **did not pass** — **30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A** (SEC-31 tenant RLS closed 2026-12-20) — and the release recommendation is **NO-GO** until the remaining owner-gated FAIL (git-history purge SEC-03) is closed. Billing is **Razorpay test mode only**; the subscription lifecycle is not live. Full detail: [Current status & known limits](#current-status--known-limits).
+> **Status: demo / staging-grade, not a production launch.** The Day 7 security gate **did not pass** — **30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A** (SEC-31 tenant RLS closed 2026-12-20) — and the release recommendation is **NO-GO** until the remaining owner-gated FAIL (git-history purge SEC-03) is closed. Billing is **Razorpay test mode only**; the subscription lifecycle is not live. Current status, one page: [`docs/STATUS.md`](docs/STATUS.md). Full detail: [Current status & known limits](#current-status--known-limits).
 
 ## Try it
 
@@ -38,7 +38,7 @@ Every number here is traceable to an artifact in this repo — see [Verified num
 
 | Claim | Evidence |
 |---|---|
-| Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` accuracy 0.9556 / 1.0 on the held-out 45-finding split — `SecureGaurd-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
+| Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` first-pass accuracy 0.9556 on a 45-finding random-split test (8 real; not repo-split, not production proof — see [`docs/STATUS.md`](docs/STATUS.md)) — `SecureGaurd-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
 | Ranker quality measured, not asserted | Spearman ρ 0.9446 held-out (labels are heuristic `v0`, disclosed below) — `SecureGaurd-main/backend/services/severity-ranker/severity_metadata.json` |
 | Custom rules fire on a real repo | 4 CUSTOM findings on a live NodeGoat scan (108 files); 13/13 unit + 29/29 live verification suites |
 | Gate not passed, NO-GO | 30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A (SEC-31 closed 2026-12-20; SEC-03 open) — [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
@@ -116,7 +116,7 @@ Every number below is traceable to an artifact in this repo or a recorded live v
 | Number | What it is | Source |
 |---|---|---|
 | **222** | Real findings in the classifier training/eval dataset (38 real / 184 FP) | `backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
-| **0.9556 / 1.0** | `v3_real` accuracy on the held-out 45-finding test split (first / second pass) | Same evaluation report |
+| **0.9556** | `v3_real` first-pass accuracy on the 45-finding random-split test (8 REAL; second pass 1.0 reused the same split after feedback retraining — not clean held-out, not production proof) | Same evaluation report |
 | **0.9446** | Severity ranker Spearman ρ (held-out); MAE 0.482, R² 0.9898 | `backend/services/severity-ranker/severity_metadata.json` |
 | **4 CUSTOM** | Custom-rule findings fired by a live NodeGoat scan (108 files): 3× CUSTOM-001, 1× CUSTOM-002 | Day-10 live verification, 29/29 suite |
 | **13/13 · 29/29** | Custom-rules unit suite / live verification suite | `backend/tests/phase2_day10_custom_rules_verify.js` |
