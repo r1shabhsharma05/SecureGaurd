@@ -28,7 +28,8 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
   await page.goto('/dashboard?tab=vulndb');
   const finding = page.getByText(/SQL Injection|SAST-001/i).first();
   await expect(finding).toBeVisible({ timeout: 120_000 });
-  await finding.click();
+  await page.getByTitle('View Full Details').first().click();
+  await expect(page).toHaveURL(/vulnerabilities\//, { timeout: 30_000 });
 
   // Resolve it from the detail panel.
   await page.getByRole('button', { name: /^Fixed$/ }).first().click({ timeout: 30_000 });
