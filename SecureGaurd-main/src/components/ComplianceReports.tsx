@@ -110,33 +110,40 @@ export default function ComplianceReports({ accessToken, refreshSession, repos }
   const [previewLoading, setPreviewLoading] = useState(false);
   const [activePreviewTab, setActivePreviewTab] = useState<'controls' | 'findings' | 'recommendations'>('controls');
 
-  useEffect(() => {
-    if (repos.length > 0 && selectedRepoId === '') {
-      setSelectedRepoId(repos[0].id);
-    }
-  }, [repos, selectedRepoId]);
+  // Default to the first repo once repos arrive (render-phase adjustment).
+  if (repos.length > 0 && selectedRepoId === '') {
+    setSelectedRepoId(repos[0].id);
+  }
 
   // Memoized so the fetch effect can safely list it as a dependency (react-hooks/exhaustive-deps)
-  const fetchReports = useCallback(async () => {
+  const fetchReports = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!accessToken) return;
-    setLoading(true);
     try {
       const res = await orgFetch('/api/compliance/reports');
       if (res.ok) {
         const data = await res.json();
-        setReports(data);
+        if (isCurrent()) setReports(data);
       }
     } catch (err) {
       console.error('Error fetching compliance reports:', err);
     } finally {
-      setLoading(false);
+      if (isCurrent()) setLoading(false);
     }
   }, [accessToken, orgFetch]);
 
+  const reportsKey = `${activeOrgId ?? ''}:${accessToken ? 'in' : 'out'}`;
+  const [prevReportsKey, setPrevReportsKey] = useState(reportsKey);
+  if (prevReportsKey !== reportsKey) {
+    setPrevReportsKey(reportsKey);
+    setLoading(true);
+  }
+
   useEffect(() => {
-    if (accessToken && activeOrgId) {
-      fetchReports();
-    }
+    if (!accessToken || !activeOrgId) return;
+    let ignore = false;
+    async function start() { await fetchReports(() => !ignore); }
+    start();
+    return () => { ignore = true; };
   }, [accessToken, activeOrgId, fetchReports]);
 
   const handleGenerateReport = async (e: React.FormEvent) => {

@@ -1,9 +1,9 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, useInView, animate } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from '../utils/reducedMotion';
-import { Shield, ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Play } from 'lucide-react';
 import './Hero.css';
 
 const MotionLink = motion.create(Link);
@@ -20,40 +20,6 @@ const BADGE_VARIANTS = {
   hidden: { opacity: 0, y: 20 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
-
-// Animated count-up: 0 → target with easeOutExpo when scrolled into view
-function CountUp({ to, decimals = 0, prefix = '', suffix = '', duration = 1.8 }: {
-  to: number; decimals?: number; prefix?: string; suffix?: string; duration?: number;
-}) {
-  const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-40px' });
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    if (!inView) return;
-    const controls = animate(0, to, {
-      duration,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v: number) => setVal(v),
-    });
-    return () => controls.stop();
-  }, [inView, to, duration]);
-
-  return (
-    <span ref={ref}>
-      {prefix}
-      {val.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })}
-      {suffix}
-    </span>
-  );
-}
-
-const STATS: { to: number; decimals?: number; prefix?: string; suffix?: string; lbl: string }[] = [
-  { to: 10, suffix: 'M+', lbl: 'Vulnerabilities Found' },
-  { to: 50, suffix: 'K+', lbl: 'Repos Protected' },
-  { to: 99.9, decimals: 1, suffix: '%', lbl: 'Uptime SLA' },
-  { to: 50, prefix: '<', suffix: 'ms', lbl: 'Avg Scan Time' },
-];
 
 export default function Hero() {
   const lineRef = useRef(null);
@@ -97,7 +63,7 @@ export default function Hero() {
         <div className="hero-content">
           <div className="hero-badge">
             <span className="badge-dot" />
-            AI-Powered Security · Real-Time Scanning
+            Demo / work in progress · Not production-ready
           </div>
 
           <h1 className="hero-headline">
@@ -106,8 +72,9 @@ export default function Hero() {
           </h1>
 
           <p className="hero-sub">
-            SecureGuard uses advanced AI to scan every commit, detect vulnerabilities,
-            exposed secrets, and misconfigurations in milliseconds — not hours.
+            SecureGaurd is a working demo for scanning connected repositories,
+            ranking findings, and reviewing fixes. The release gate is still
+            NO-GO, so treat this deployment as evaluation software.
           </p>
 
           <div className="hero-cta">
@@ -128,7 +95,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
             >
               <div className="btn-shimmer" />
-              Start Free Trial
+              Try the demo
               <ArrowRight size={16} />
             </MotionLink>
 
@@ -149,7 +116,7 @@ export default function Hero() {
               whileTap={{ scale: 0.95 }}
             >
               <Play size={14} className="play-icon" />
-              Watch Demo
+              See how it works
             </motion.a>
           </div>
         </div>
@@ -165,10 +132,10 @@ export default function Hero() {
                 <span style={{ background: '#f59e0b' }} />
                 <span style={{ background: '#10b981' }} />
               </div>
-              <span className="scan-title">secureguard scan --watch</span>
+              <span className="scan-title">sample scan output</span>
               <div className="scan-live">
                 <span className="live-dot" />
-                LIVE
+                SAMPLE
               </div>
             </div>
 
@@ -196,7 +163,7 @@ export default function Hero() {
                 transition={{ delay: 3.2 }}
               >
                 <span className="scan-indicator">›</span>
-                <span className="scan-cursor blink">Analyzing 1,247 files...</span>
+                <span className="scan-cursor blink">Analyzing repository...</span>
               </motion.div>
             </div>
 
@@ -218,47 +185,9 @@ export default function Hero() {
             </div>
           </div>
 
-          {/* Floating badges */}
-          <motion.div
-            className="floating-badge fb-top"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-          >
-            <Shield size={14} />
-            Zero-day protection
-          </motion.div>
-
-          <motion.div
-            className="floating-badge fb-bottom"
-            animate={{ y: [0, 8, 0] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
-          >
-            ⚡ &lt;50ms scan time
-          </motion.div>
         </div>
       </div>
 
-      {/* Stats bar */}
-      <motion.div
-        className="hero-stats container"
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 2.2, duration: 0.6 }}
-      >
-        {STATS.map(s => (
-          <div key={s.lbl} className="stat-item">
-            <span className="stat-value">
-              <CountUp
-                to={s.to}
-                decimals={s.decimals ?? 0}
-                prefix={s.prefix ?? ''}
-                suffix={s.suffix ?? ''}
-              />
-            </span>
-            <span className="stat-label">{s.lbl}</span>
-          </div>
-        ))}
-      </motion.div>
     </section>
   );
 }

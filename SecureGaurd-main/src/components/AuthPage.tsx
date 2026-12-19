@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { ArrowLeft, Eye, EyeOff, Loader2, Mail, ArrowRight } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { requestPasswordReset, resetPassword } from '../services/authService';
@@ -48,11 +48,16 @@ const AuthPage: React.FC<AuthPageProps> = ({ defaultMode }) => {
     ? (oauthErrorMessages[oauthErrorCode] || 'Sign-in with your provider failed. Please try again.')
     : '';
 
-  useEffect(() => {
+  // Reset to the route's default mode during render when the route
+  // changes (React's adjust-state-on-prop-change pattern, no effect).
+  const routeKey = `${defaultMode}:${location.pathname}`;
+  const [prevRouteKey, setPrevRouteKey] = useState(routeKey);
+  if (prevRouteKey !== routeKey) {
+    setPrevRouteKey(routeKey);
     setMode(defaultMode);
     setError('');
     setSuccess('');
-  }, [defaultMode, location.pathname]);
+  }
 
   // ── Forgot Password ─────────────────────────────────────────────────────────
   const handleForgotSubmit = async (e: React.FormEvent) => {

@@ -26,13 +26,13 @@ export default function CTA() {
           </div>
 
           <h2 className="cta-title">
-            Ready to Ship<br />
-            <span className="text-gradient">Vulnerability-Free?</span>
+            Try the SecureGaurd<br />
+            <span className="text-gradient">demo</span>
           </h2>
 
           <p className="cta-sub">
-            Join developers who've made security part of their workflow.
-            Set up in under 60 seconds. No credit card required.
+            Create an account, connect a repository, and inspect the findings.
+            SecureGaurd is still a work in progress, so expect rough edges.
           </p>
 
           <div className="cta-actions">
@@ -52,11 +52,11 @@ export default function CTA() {
               whileHover={{ scale: 1.05, boxShadow: '0 0 40px rgba(37,99,235,0.6)' }}
               whileTap={{ scale: 0.95 }}
             >
-              Start Free Trial
+              Try the demo
               <ArrowRight size={16} />
             </MotionLink>
             <Link to="/contact" className="cta-link">
-              Talk to Sales →
+              Contact →
             </Link>
           </div>
 

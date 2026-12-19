@@ -83,7 +83,7 @@ export default function Navbar() {
                   e.currentTarget.style.transform = `translate(0px, 0px)`;
                 }}
               >
-                Start Free Trial
+                Try the demo
               </Link>
             </>
           )}

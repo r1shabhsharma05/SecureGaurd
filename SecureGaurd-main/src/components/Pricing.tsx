@@ -40,7 +40,7 @@ const PLANS = [
       'Compliance reports (SOC 2)',
       'PR block rules',
     ],
-    cta: 'Start Free Trial',
+    cta: 'Try the demo',
     popular: true,
   },
   {
@@ -52,14 +52,14 @@ const PLANS = [
     color: '#8b5cf6',
     features: [
       'Everything in Pro',
-      'SSO / SAML & SCIM',
+      'SSO (OIDC); SAML planned',
       'Dedicated deployment',
       'Audit logs & SIEM export',
-      'SLA guarantee',
+      'Roadmap: support terms',
       'Custom AI rules',
-      '24/7 SRE support',
+      'Roadmap: deployment options',
     ],
-    cta: 'Contact Sales',
+    cta: 'Ask about the roadmap',
     popular: false,
   },
 ];
@@ -78,13 +78,13 @@ export default function Pricing() {
     <section id="pricing" className="pricing-section section-padding">
       <div className="container">
         <div className="pricing-header">
-          <span className="landing-section-eyebrow">Pricing</span>
+          <span className="landing-section-eyebrow">Demo pricing</span>
           <h2 className="landing-section-title">
-            Simple, Transparent<br />
-            <span className="text-gradient">Pricing for Every Team</span>
+            Draft pricing,<br />
+            <span className="text-gradient">not live billing</span>
           </h2>
           <p className="landing-section-sub">
-            Start free. Scale as you grow. No hidden fees, no vendor lock-in.
+            SecureGaurd is a work in progress. These tiers show the intended direction; paid checkout, SLA, and support commitments are not live.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export default function Pricing() {
         </div>
 
         <p className="pricing-note">
-          All plans include a 14-day free trial. No credit card required.
+          Demo only: no paid checkout is live, and no SLA or support commitment applies yet.
         </p>
       </div>
     </section>

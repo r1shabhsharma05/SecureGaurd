@@ -194,10 +194,14 @@ export default function Dashboard() {
   const [editLastName, setEditLastName] = useState('');
   const [savingName, setSavingName] = useState(false);
   const [nameError, setNameError] = useState('');
-  useEffect(() => {
+  // Sync the edit fields only when the saved name itself changes, so a
+  // session refresh cannot wipe an in-progress edit.
+  const savedName = user ? `${user.firstName}\n${user.lastName}` : '';
+  const [prevSavedName, setPrevSavedName] = useState(savedName);
+  if (prevSavedName !== savedName) {
+    setPrevSavedName(savedName);
     if (user) { setEditFirstName(user.firstName); setEditLastName(user.lastName); }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [user?.firstName, user?.lastName]);
+  }
 
   const handleSaveName = async () => {
     if (!accessToken) return;
@@ -229,24 +233,38 @@ export default function Dashboard() {
   const [creatingKey, setCreatingKey] = useState(false);
   const [newKeySecret, setNewKeySecret] = useState('');
 
-  const fetchApiKeys = useCallback(async () => {
+  const fetchApiKeys = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!accessToken) return;
-    setApiKeysLoading(true);
-    setApiKeysError('');
     try {
       const res = await orgFetch('/api/api-keys');
       if (!res.ok) throw new Error(`Failed to load API keys (${res.status})`);
-      setApiKeys(await res.json());
+      const data = await res.json();
+      if (isCurrent()) setApiKeys(data);
     } catch (err) {
-      setApiKeysError(err instanceof Error ? err.message : 'Failed to load API keys.');
+      if (isCurrent()) setApiKeysError(err instanceof Error ? err.message : 'Failed to load API keys.');
     } finally {
-      setApiKeysLoading(false);
+      if (isCurrent()) setApiKeysLoading(false);
     }
   }, [accessToken, orgFetch]);
 
-  // Load lazily when the Settings tab opens.
+  // Load lazily when the Settings tab opens. Loading flags reset during
+  // render when the tab/org changes; the effect only fetches.
+  const apiKeysKey = activeNav === 'settings' ? `${activeOrgId ?? ''}` : '';
+  const [prevApiKeysKey, setPrevApiKeysKey] = useState(apiKeysKey);
+  if (prevApiKeysKey !== apiKeysKey) {
+    setPrevApiKeysKey(apiKeysKey);
+    if (activeNav === 'settings') {
+      setApiKeysLoading(true);
+      setApiKeysError('');
+    }
+  }
+
   useEffect(() => {
-    if (activeNav === 'settings') void fetchApiKeys();
+    if (activeNav !== 'settings') return;
+    let ignore = false;
+    async function start() { await fetchApiKeys(() => !ignore); }
+    start();
+    return () => { ignore = true; };
   }, [activeNav, fetchApiKeys]);
 
   const handleCreateApiKey = async () => {
@@ -431,9 +449,8 @@ export default function Dashboard() {
 
   // Fetch initial repositories and stats whenever activeOrgId or token changes
   // Memoized so effects can safely list it as a dependency (react-hooks/exhaustive-deps)
-  const fetchData = useCallback(async () => {
+  const fetchData = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!accessToken) return;
-    setDataLoading(true);
     try {
       // The five loads are independent — run them in parallel. They used
       // to await one after another, so every dashboard load paid five
@@ -452,6 +469,7 @@ export default function Dashboard() {
       // 1. Repositories
       if (reposRes?.ok) {
         const reposData = await reposRes.json();
+        if (!isCurrent()) return;
         setRepos(reposData);
         if (reposData.length > 0) {
           setSelectedRepo(reposData[0]);
@@ -463,6 +481,7 @@ export default function Dashboard() {
       // 2. Stats
       if (statsRes?.ok) {
         const statsData = await statsRes.json();
+        if (!isCurrent()) return;
         setStats({
           critical: statsData.critical,
           high: statsData.high,
@@ -480,6 +499,7 @@ export default function Dashboard() {
       // the unpaged total for pagination.
       if (vulnsRes?.ok) {
         const vulnsData = await vulnsRes.json();
+        if (!isCurrent()) return;
         setVulnTotal(Number(vulnsRes.headers.get('X-Total-Count') || vulnsData.length));
         setVulns(vulnsData);
         if (vulnsData.length > 0) {
@@ -496,19 +516,21 @@ export default function Dashboard() {
       // 4. Scan logs
       if (scansRes?.ok) {
         const scansData = await scansRes.json();
+        if (!isCurrent()) return;
         setScans(scansData);
       }
 
       // 5. Integration tokens status
       if (tokensRes?.ok) {
         const tokensData = await tokensRes.json();
+        if (!isCurrent()) return;
         setHasGithubToken(tokensData.hasGithub);
         setHasGitlabToken(tokensData.hasGitlab);
       }
     } catch (err) {
       console.error('Error fetching dashboard data:', err);
     } finally {
-      setDataLoading(false);
+      if (isCurrent()) setDataLoading(false);
     }
   }, [accessToken, orgFetch, filterStatus]);
 
@@ -542,40 +564,53 @@ export default function Dashboard() {
     }
   };
 
-  const fetchRemoteRepos = useCallback(async (platform: 'github' | 'gitlab') => {
+  const fetchRemoteRepos = useCallback(async (platform: 'github' | 'gitlab', isCurrent: () => boolean = () => true) => {
     if (!accessToken) return;
-    setLoadingRemote(true);
-    setRemoteRepos([]);
     try {
       const res = await orgFetch(`/api/integration/repos?platform=${platform}`);
       if (res.ok) {
         const data = await res.json();
-        setRemoteRepos(data);
+        if (isCurrent()) setRemoteRepos(data);
       }
     } catch (err) {
       console.error(err);
     } finally {
-      setLoadingRemote(false);
+      if (isCurrent()) setLoadingRemote(false);
     }
   }, [accessToken, orgFetch]);
 
-  useEffect(() => {
-    if (user && accessToken && activeOrgId) {
-      fetchData();
-    }
-  }, [user, accessToken, activeOrgId, fetchData]);
+  const dataKey = `${activeOrgId ?? ''}:${filterStatus}:${accessToken ? 'in' : 'out'}`;
+  const [prevDataKey, setPrevDataKey] = useState(dataKey);
+  if (prevDataKey !== dataKey) {
+    setPrevDataKey(dataKey);
+    if (user && accessToken && activeOrgId) setDataLoading(true);
+  }
 
   useEffect(() => {
-    if (isConnectModalOpen && (newRepoPlatform === 'github' || newRepoPlatform === 'gitlab')) {
-      const hasToken = newRepoPlatform === 'github' ? hasGithubToken : hasGitlabToken;
-      if (hasToken) {
-        fetchRemoteRepos(newRepoPlatform);
-      } else {
-        setRemoteRepos([]);
-      }
-    } else {
-      setRemoteRepos([]);
-    }
+    if (!user || !accessToken || !activeOrgId) return;
+    let ignore = false;
+    async function start() { await fetchData(() => !ignore); }
+    start();
+    return () => { ignore = true; };
+  }, [user, accessToken, activeOrgId, fetchData]);
+
+  const remoteHasToken = newRepoPlatform === 'github' ? hasGithubToken : hasGitlabToken;
+  const remoteKey = `${isConnectModalOpen}:${newRepoPlatform}:${remoteHasToken}:${activeOrgId ?? ''}`;
+  const [prevRemoteKey, setPrevRemoteKey] = useState(remoteKey);
+  if (prevRemoteKey !== remoteKey) {
+    setPrevRemoteKey(remoteKey);
+    setRemoteRepos([]);
+    setLoadingRemote(isConnectModalOpen && (newRepoPlatform === 'github' || newRepoPlatform === 'gitlab') && remoteHasToken);
+  }
+
+  useEffect(() => {
+    if (!isConnectModalOpen || (newRepoPlatform !== 'github' && newRepoPlatform !== 'gitlab')) return;
+    const hasToken = newRepoPlatform === 'github' ? hasGithubToken : hasGitlabToken;
+    if (!hasToken) return;
+    let ignore = false;
+    async function start() { await fetchRemoteRepos(newRepoPlatform, () => !ignore); }
+    start();
+    return () => { ignore = true; };
   }, [isConnectModalOpen, newRepoPlatform, hasGithubToken, hasGitlabToken, fetchRemoteRepos]);
 
   const handleLogout = async () => {

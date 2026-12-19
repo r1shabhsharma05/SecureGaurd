@@ -16,7 +16,8 @@
   },
   "overrides": {
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.1"
+      "minimatch": "^11.0.1",
+      "semver": "^7.8.6"
     }
   },
   "dependencies": {

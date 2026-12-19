@@ -70,21 +70,19 @@ export default function SbomPage({ selectedRepoId }: { selectedRepoId?: number }
   const [activeComponent, setActiveComponent] = useState<any | null>(null);
 
   // Memoized so the load effect can safely list them as dependencies (react-hooks/exhaustive-deps)
-  const fetchSbomDetails = useCallback(async (id: number) => {
+  const fetchSbomDetails = useCallback(async (id: number, isCurrent: () => boolean = () => true) => {
     try {
       const res = await orgFetch(`/api/sboms/${id}`);
       if (res.ok) {
         const data = await res.json();
-        setSelectedSbom(data);
+        if (isCurrent()) setSelectedSbom(data);
       }
     } catch (err) {
       console.error('Error fetching SBOM detail:', err);
     }
   }, [orgFetch]);
 
-  const fetchSboms = useCallback(async () => {
-    setLoading(true);
-    setError(null);
+  const fetchSboms = useCallback(async (isCurrent: () => boolean = () => true) => {
     try {
       // Always load the org-wide list: the per-repo endpoint returns only
       // the LATEST SBOM for one repo, which hid every other repo's SBOM
@@ -94,16 +92,17 @@ export default function SbomPage({ selectedRepoId }: { selectedRepoId?: number }
       if (res.ok) {
         const data = await res.json();
         const list = Array.isArray(data) ? data : [data];
+        if (!isCurrent()) return;
         setSboms(list);
         if (list.length > 0) {
           const preferred = selectedRepoId
             ? list.find((s) => s.repository?.id === selectedRepoId) || list[0]
             : list[0];
-          fetchSbomDetails(preferred.id);
+          fetchSbomDetails(preferred.id, isCurrent);
         } else {
           setSelectedSbom(null);
         }
-      } else {
+      } else if (isCurrent()) {
         // A real failure is not "no SBOMs" — say so instead of rendering
         // the empty state for an error.
         setSboms([]);
@@ -112,14 +111,25 @@ export default function SbomPage({ selectedRepoId }: { selectedRepoId?: number }
       }
     } catch (err: unknown) {
       console.error('Failed to load SBOMs:', err);
-      setError('Unable to load Software Bill of Materials.');
+      if (isCurrent()) setError('Unable to load Software Bill of Materials.');
     } finally {
-      setLoading(false);
+      if (isCurrent()) setLoading(false);
     }
   }, [selectedRepoId, orgFetch, fetchSbomDetails]);
 
+  const sbomKey = `${activeOrgId ?? ''}:${selectedRepoId ?? ''}`;
+  const [prevSbomKey, setPrevSbomKey] = useState(sbomKey);
+  if (prevSbomKey !== sbomKey) {
+    setPrevSbomKey(sbomKey);
+    setLoading(true);
+    setError(null);
+  }
+
   useEffect(() => {
-    fetchSboms();
+    let ignore = false;
+    async function start() { await fetchSboms(() => !ignore); }
+    start();
+    return () => { ignore = true; };
   }, [activeOrgId, fetchSboms]);
 
   const handleDownloadSpdx = async () => {

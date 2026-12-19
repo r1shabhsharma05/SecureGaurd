@@ -60,15 +60,15 @@ interface OrganizationContextType {
   createOrganization: (name: string) => Promise<Organization>;
   updateOrgName: (name: string) => Promise<void>;
   deleteOrganization: () => Promise<void>;
-  fetchMembers: () => Promise<void>;
+  fetchMembers: (isCurrent?: () => boolean) => Promise<void>;
   updateMemberRole: (memberId: number, role: string) => Promise<void>;
   removeMember: (memberId: number) => Promise<void>;
   leaveOrganization: () => Promise<void>;
   transferOwnership: (memberId: number) => Promise<void>;
-  fetchInvitations: () => Promise<void>;
+  fetchInvitations: (isCurrent?: () => boolean) => Promise<void>;
   inviteMember: (email: string, role: string) => Promise<{ token: string; invitationUrl: string }>;
   revokeInvitation: (invitationId: number) => Promise<void>;
-  fetchAuditLogs: () => Promise<void>;
+  fetchAuditLogs: (isCurrent?: () => boolean) => Promise<void>;
   orgFetch: (url: string, options?: RequestInit) => Promise<Response>;
 }
 
@@ -125,18 +125,14 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
     [accessToken, activeOrgId, activeOrg?.id, refreshSession]
   );
 
-  const fetchOrganizations = useCallback(async () => {
-    if (!user) {
-      setOrganizations([]);
-      setLoadingOrgs(false);
-      return;
-    }
+  const fetchOrganizations = useCallback(async (isCurrent: () => boolean = () => true) => {
+    if (!user) return;
 
     try {
-      setLoadingOrgs(true);
       const res = await orgFetch('/api/organizations');
       if (res.ok) {
         const data: Organization[] = await res.json();
+        if (!isCurrent()) return;
         setOrganizations(data);
 
         // If no active org selected or selected org no longer exists, select first available
@@ -151,12 +147,29 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
     } catch (err) {
       console.error('Failed to fetch organizations:', err);
     } finally {
-      setLoadingOrgs(false);
+      if (isCurrent()) setLoadingOrgs(false);
     }
   }, [user, activeOrgId, orgFetch]);
 
+  // Clear/loading resets happen during render when the user or active
+  // org changes; the effect below only fetches.
+  const orgsKey = `${user?.id ?? ''}:${activeOrgId ?? ''}`;
+  const [prevOrgsKey, setPrevOrgsKey] = useState(orgsKey);
+  if (prevOrgsKey !== orgsKey) {
+    setPrevOrgsKey(orgsKey);
+    if (!user) {
+      setOrganizations([]);
+      setLoadingOrgs(false);
+    } else {
+      setLoadingOrgs(true);
+    }
+  }
+
   useEffect(() => {
-    fetchOrganizations();
+    let ignore = false;
+    async function start() { await fetchOrganizations(() => !ignore); }
+    start();
+    return () => { ignore = true; };
   }, [fetchOrganizations]);
 
   const setActiveOrgId = (id: number) => {
@@ -207,7 +220,7 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
 
   // Memoized (referentially stable) so consumers can list these in effect
   // dependency arrays without re-running effects on every render.
-  const fetchMembers = useCallback(async () => {
+  const fetchMembers = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!activeOrg) return;
     // One retry: a transient backend failure used to leave the members
     // list silently empty ("Members (0)") with no way to tell.
@@ -216,7 +229,7 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
         const res = await orgFetch(`/api/organizations/${activeOrg.id}/members`);
         if (res.ok) {
           const data = await res.json();
-          setMembers(Array.isArray(data) ? data : []);
+          if (isCurrent()) setMembers(Array.isArray(data) ? data : []);
           return;
         }
       } catch (err) {
@@ -281,13 +294,13 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
     await fetchOrganizations();
   };
 
-  const fetchInvitations = useCallback(async () => {
+  const fetchInvitations = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!activeOrg || (activeRole !== 'OWNER' && activeRole !== 'ADMIN')) return;
     try {
       const res = await orgFetch(`/api/organizations/${activeOrg.id}/invitations`);
       if (res.ok) {
         const data = await res.json();
-        setInvitations(data);
+        if (isCurrent()) setInvitations(data);
       }
     } catch (err) {
       console.error('Failed to fetch invitations:', err);
@@ -320,13 +333,13 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
     await fetchInvitations();
   };
 
-  const fetchAuditLogs = useCallback(async () => {
+  const fetchAuditLogs = useCallback(async (isCurrent: () => boolean = () => true) => {
     if (!activeOrg || (activeRole !== 'OWNER' && activeRole !== 'ADMIN')) return;
     try {
       const res = await orgFetch(`/api/organizations/${activeOrg.id}/audit-logs`);
       if (res.ok) {
         const data = await res.json();
-        setAuditLogs(data);
+        if (isCurrent()) setAuditLogs(data);
       }
     } catch (err) {
       console.error('Failed to fetch audit logs:', err);

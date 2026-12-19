@@ -29,7 +29,7 @@ interface AlertLogRow {
 // URL itself is never displayed back (the API only reports a masked form),
 // and test buttons report the provider's actual outcome.
 export default function AlertsSettings() {
-  const { orgFetch, activeRole } = useOrganization();
+  const { orgFetch, activeRole, activeOrgId } = useOrganization();
   const canEdit = activeRole === 'OWNER' || activeRole === 'ADMIN';
 
   const [setting, setSetting] = useState<AlertSetting | null>(null);
@@ -46,28 +46,44 @@ export default function AlertsSettings() {
   const [notifyComplete, setNotifyComplete] = useState(true);
   const [notifyCritical, setNotifyCritical] = useState(true);
 
-  const load = useCallback(async () => {
-    setLoading(true);
-    setError('');
+  const load = useCallback(async (isCurrent: () => boolean = () => true) => {
     try {
       const [sRes, lRes] = await Promise.all([orgFetch('/api/alerts/settings'), orgFetch('/api/alerts/logs')]);
       if (sRes.ok) {
         const data: AlertSetting = await sRes.json();
+        if (!isCurrent()) return;
         setSetting(data);
         setSlackEnabled(data.slackEnabled);
         setEmailEnabled(data.emailEnabled);
         setNotifyComplete(data.notifyOnScanComplete);
         setNotifyCritical(data.notifyOnNewCritical);
       }
-      if (lRes.ok) setLogs(await lRes.json());
+      if (lRes.ok) {
+        const logData = await lRes.json();
+        if (isCurrent()) setLogs(logData);
+      }
     } catch {
-      setError('Failed to load alert settings.');
+      if (isCurrent()) setError('Failed to load alert settings.');
     } finally {
-      setLoading(false);
+      if (isCurrent()) setLoading(false);
     }
   }, [orgFetch]);
 
-  useEffect(() => { load(); }, [load]);
+  // Reset the loading state during render when the org changes, so the
+  // effect below only fetches (no synchronous setState inside it).
+  const [loadedOrgId, setLoadedOrgId] = useState(activeOrgId);
+  if (loadedOrgId !== activeOrgId) {
+    setLoadedOrgId(activeOrgId);
+    setLoading(true);
+    setError('');
+  }
+
+  useEffect(() => {
+    let ignore = false;
+    async function start() { await load(() => !ignore); }
+    start();
+    return () => { ignore = true; };
+  }, [load]);
 
   const save = async () => {
     setSaving(true);

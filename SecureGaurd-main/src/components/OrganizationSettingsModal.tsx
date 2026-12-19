@@ -104,51 +104,68 @@ export const OrganizationSettingsModal: React.FC<Props> = ({ isOpen, onClose, in
   const [deleting, setDeleting] = useState(false);
 
   // Memoized so the load effect can safely list it as a dependency (react-hooks/exhaustive-deps)
-  const fetchBillingUsage = useCallback(async () => {
-    setLoadingBilling(true);
+  const fetchBillingUsage = useCallback(async (isCurrent: () => boolean = () => true) => {
     try {
       const res = await orgFetch('/api/billing/usage');
       if (res.ok) {
         const data = await res.json();
-        setBillingData(data);
+        if (isCurrent()) setBillingData(data);
       }
     } catch (err) {
       console.error('Error fetching billing data:', err);
     } finally {
-      setLoadingBilling(false);
+      if (isCurrent()) setLoadingBilling(false);
     }
   }, [orgFetch]);
 
   // Invoices come straight from Razorpay (no local copy); OWNER/ADMIN only,
   // matching the API gate. A failed fetch leaves the list empty, never fake.
-  const fetchBillingInvoices = useCallback(async () => {
-    setLoadingInvoices(true);
+  const fetchBillingInvoices = useCallback(async (isCurrent: () => boolean = () => true) => {
     try {
       const res = await orgFetch('/api/billing/invoices');
       if (res.ok) {
         const data = await res.json();
-        setInvoices(Array.isArray(data.invoices) ? data.invoices : []);
+        if (isCurrent()) setInvoices(Array.isArray(data.invoices) ? data.invoices : []);
       }
     } catch (err) {
       console.error('Error fetching billing invoices:', err);
     } finally {
-      setLoadingInvoices(false);
+      if (isCurrent()) setLoadingInvoices(false);
     }
   }, [orgFetch]);
 
-  useEffect(() => {
+  // Sync form fields and loading flags during render when the modal
+  // opens for an org; the effect below only fetches. Keyed by org id so
+  // a background org refresh cannot wipe an in-progress name edit.
+  const modalKey = isOpen && activeOrg ? `${activeOrg.id}:${initialTab ?? ''}:${activeRole ?? ''}` : '';
+  const [prevModalKey, setPrevModalKey] = useState(modalKey);
+  if (prevModalKey !== modalKey) {
+    setPrevModalKey(modalKey);
     if (isOpen && activeOrg) {
       if (initialTab) setActiveTab(initialTab);
       setOrgNameInput(activeOrg.name);
       setMembersLoading(true);
-      fetchMembers().finally(() => setMembersLoading(false));
-      fetchBillingUsage();
-      if (activeRole === 'OWNER' || activeRole === 'ADMIN') {
-        fetchInvitations();
-        fetchAuditLogs();
-        fetchBillingInvoices();
-      }
+      setLoadingBilling(true);
+      setLoadingInvoices(activeRole === 'OWNER' || activeRole === 'ADMIN');
     }
+  }
+
+  useEffect(() => {
+    if (!isOpen || !activeOrg) return;
+    let ignore = false;
+    const isCurrent = () => !ignore;
+    async function start() {
+      const loads = [
+        fetchMembers(isCurrent).finally(() => { if (isCurrent()) setMembersLoading(false); }),
+        fetchBillingUsage(isCurrent),
+      ];
+      if (activeRole === 'OWNER' || activeRole === 'ADMIN') {
+        loads.push(fetchInvitations(isCurrent), fetchAuditLogs(isCurrent), fetchBillingInvoices(isCurrent));
+      }
+      await Promise.all(loads);
+    }
+    start();
+    return () => { ignore = true; };
   }, [isOpen, activeOrg, activeRole, initialTab, fetchMembers, fetchBillingUsage, fetchInvitations, fetchAuditLogs, fetchBillingInvoices]);
 
   if (!isOpen || !activeOrg) return null;

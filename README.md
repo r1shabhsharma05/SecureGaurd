@@ -1,6 +1,6 @@
 # SecureGaurd
 
-**Application security for code repositories — scan, triage, and fix vulnerabilities with measured, auditable results.**
+**Application security for code repositories: scan, triage, and fix vulnerabilities with measured, auditable results.**
 
 ![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
@@ -194,13 +194,13 @@ npm run dev                  # Vite frontend → http://localhost:5173
 npm run dev --prefix backend # Express API → http://localhost:5000
 ```
 
-`GET http://localhost:5000/health` returns a readiness response. Verify with `npm run lint`, `npm run build`, and `node --test backend/tests/*.test.js`.
+`GET http://localhost:5000/health` returns a readiness response. Verify with `npm run lint`, `npm run build`, and `npm test --prefix backend` (unit suite plus one API-level end-to-end scan test).
 
 **Deploy:** frontend on Vercel with `SecureGaurd-main/` as project root (`VITE_API_URL` → backend URL); backend on Render from `render.yaml` (set `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, `WEBHOOK_SECRET`, `FRONTEND_URL` in the dashboard). Full deployment steps: [`SecureGaurd-main/README.md`](SecureGaurd-main/README.md).
 
 ## Current status & known limits
 
-Phase 2+3 is complete (Day 10, 2 Nov 2026). The 20-day transformation program (14 Nov – 3 Dec 2026) is **complete**: its Day 7 security gate **did not pass** (29 PASS / 12 PARTIAL / 2 FAIL / 3 N/A — the 2 FAILs are owner-gated: git-history purge (SEC-03), tenant RLS policies (SEC-31)), so Phase 4 product features never started and the release recommendation is **NO-GO** — see [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and [`docs/PRODUCTION_READINESS_REPORT.md`](docs/PRODUCTION_READINESS_REPORT.md). What the program delivered: 20 audit docs, Turnstile live, strict id params, first backup + trial restore (24 Nov), CI test workflow (backend-unit green on its first run), keepalive alerting, ARTEX fixes live, and a precise unblock list for a real release. What is still red at program end: CI `test.yml` 1/3 jobs green (12 frontend ESLint errors, 1 python test error — the test fix is in this push, re-run pending), dependency-scan failing on 1 critical advisory (cross-spawn), E2E 0/20, zero frontend tests, and the live landing page's hero stats ("10M+ vulnerabilities / 50K+ repos") are fabricated — no data source. The deployment is up (frontend/backend/classifier all 200, probed 3 Dec) and usable as a demo/staging-grade deployment, not a production launch. The following are **not done** — listed here so nobody mistakes the roadmap for reality:
+Phase 2+3 is complete (Day 10, 2 Nov 2026). The 20-day transformation program (14 Nov – 3 Dec 2026) is **complete**: its Day 7 security gate **did not pass** (29 PASS / 12 PARTIAL / 2 FAIL / 3 N/A — the 2 FAILs are owner-gated: git-history purge (SEC-03), tenant RLS policies (SEC-31)), so Phase 4 product features never started and the release recommendation is **NO-GO** — see [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) and [`docs/PRODUCTION_READINESS_REPORT.md`](docs/PRODUCTION_READINESS_REPORT.md). What the program delivered: 20 audit docs, Turnstile live, strict id params, first backup + trial restore (24 Nov), CI test workflow (backend-unit green on its first run), keepalive alerting, ARTEX fixes live, and a precise unblock list for a real release. At program end CI was 1/3 jobs green, the dependency scan was failing, E2E coverage was zero, and the landing hero carried fabricated stats with no data source. A trust fix on 20 Dec 2026 removed those stats, labelled the product a demo/work in progress on the landing page and here, fixed the 12 frontend ESLint errors at the root cause (no rule disabled), patched the dependency advisories (cross-spawn, semver, minimatch, vite; OSV scan reported 0 findings after the fix), and added one API-level end-to-end scan test to the backend suite (real auth, RBAC, queue, scanner, and persisted finding against an in-memory Prisma stand-in). Browser E2E and frontend unit tests are still zero, and none of this changes the NO-GO above. The deployment is up (frontend/backend/classifier all 200, probed 3 Dec) and usable as a demo/staging-grade deployment, not a production launch. The following are **not done** — listed here so nobody mistakes the roadmap for reality:
 
 - **Billing (Razorpay) lifecycle is incomplete** — `planPrices` returns null and create-subscription returns 502 on fresh organizations. Test-mode plans exist; the lifecycle is not live.
 - **Mobile layout (~390px) is not verified.**
@@ -210,7 +210,7 @@ Phase 2+3 is complete (Day 10, 2 Nov 2026). The 20-day transformation program (1
 - **Backups are manual-only** — first backup taken 24 Nov 2026 + trial restore passed (row counts matched), but there is no recurring schedule, the last backup is 9 days old, and PITR is unverified.
 - **Rate limiting is per-instance in-memory** — a shared-store decision is still open, so the effective limit scales with instance count.
 - **Ranker labels are heuristic, not analyst-labeled** (`label_source: heuristic_v0`) — the serving contract is fixed so analyst-labeled weights can drop in later.
-- **12 ESLint errors** remain in the codebase (CI run 1 Dec 2026, all `react-hooks/set-state-in-effect`; sites listed in [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md) §3.2).
+- **No browser E2E or frontend unit tests.** The one end-to-end test is API-level; the frontend gate is build + lint.
 
 Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnerability reporting, scan scope/limitations, and the SEC-03/SEC-31 blockers. One end-to-end scan test (`backend/tests/e2eScan.test.js` — real scanner over a throwaway vulnerable + safe project, asserting the SQLi finding and a clean safe file) runs in the CI backend suite; broader E2E coverage is still open.
 
