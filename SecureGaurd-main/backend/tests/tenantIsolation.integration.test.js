@@ -181,7 +181,8 @@ function runSuite() {
   });
 
   test.after(async () => {
-    if (server) server.close();
+    if (server) { server.closeAllConnections(); server.close(); }
+    try { await require('../prismaClient').$disconnect(); } catch { /* already closed */ }
     if (admin) await admin.end();
   });
 
@@ -286,7 +287,7 @@ function runSuite() {
 
   test('api: org A token cannot update/delete org B objects; B org header is 403', async () => {
     const patch = await fetch(`${base}/api/vulnerabilities/${B.vuln}/status`, {
-      method: 'PATCH', headers: headersA(), body: JSON.stringify({ status: 'resolved' }),
+      method: 'PATCH', headers: headersA(), body: JSON.stringify({ status: 'fixed' }),
     });
     assert.ok([403, 404].includes(patch.status), `patch vuln got ${patch.status}`);
     for (const p of [`/api/repos/${B.repo}`, `/api/api-keys/${B.key}`, `/api/compliance/reports/${B.report}`]) {
