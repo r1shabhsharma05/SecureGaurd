@@ -37,12 +37,17 @@ decision, and the `User` table has no RLS by design (login lookup).
 
 ## Tests (2026-12-20)
 
-- Backend offline suite: **96/96** (`npm test`).
+- Backend offline suite: **97/97** (`npm test`).
 - Tenant isolation: **7/7** in CI on real PostgreSQL (two orgs, SQL +
   API layers: repos, scans, findings, reports, SBOMs, API keys).
 - Classifier unit tests **37/37**, severity ranker **12/12**.
-- Frontend: lint + build green in CI; **no frontend unit tests and no
-  browser E2E yet** — that gap is open, not hidden.
+- Auth integration suite (register/verify/login/refresh/logout, RBAC,
+  API-key scopes) runs in CI against disposable PostgreSQL; first CI
+  run pending at time of writing — not yet evidence.
+- Browser core journey (Playwright: sign in -> scan -> resolve ->
+  rescan, seeded repo row; connect step substituted, see
+  backend/tests/journeySeed.js) runs in CI; first CI run pending.
+- Frontend unit tests: still none; lint + build green in CI.
 - The API-level scan E2E test uses an in-memory Prisma stand-in; the
   tenant suite above is the real-database coverage.
 
@@ -89,7 +94,7 @@ points here for current state.
 ## Known residuals
 
 - SEC-03 open (above) — the gate blocker.
-- No frontend tests, no browser journey tests yet.
+- No frontend unit tests; auth + browser journey suites await first CI run.
 - Classifier is suggestion-only (above); auto-hide returns only after
   independently labeled, repo-split evaluation earns it.
 - Export-feedback 503 under RLS; `User` table without RLS by design.
