@@ -6,8 +6,11 @@
 # to green to make the job pass.
 #
 # SCOPE, stated honestly (see docs/PRODUCTION_HARDENING.md §2):
-# - Backend: the 10 offline unit files from the Day 12 list (see
-#   backend/package.json `test` script). The 11 DB/server-marked files
+# - Backend: the 10 offline unit files from the Day 12 list plus one
+#   API-level end-to-end scan test (tests/e2eScan.test.js: real auth,
+#   RBAC, queue, scanner and persistence against an in-memory Prisma
+#   stand-in; no Postgres, classifier fail-safe). See the backend
+#   package.json `test` script. The 11 DB/server-marked files
 #   (rbac, rls*, webhookInviteErrors, billingPeriod, perfFixes,
 #   deployment_config, repoUrlAllowlist, auth*) are NOT run here yet:
 #   they need a live Postgres and/or real secrets, which this job does
