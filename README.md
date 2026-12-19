@@ -212,6 +212,8 @@ Phase 2+3 is complete (Day 10, 2 Nov 2026). The 20-day transformation program (1
 - **Ranker labels are heuristic, not analyst-labeled** (`label_source: heuristic_v0`) — the serving contract is fixed so analyst-labeled weights can drop in later.
 - **12 ESLint errors** remain in the codebase (CI run 1 Dec 2026, all `react-hooks/set-state-in-effect`; sites listed in [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md) §3.2).
 
+Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnerability reporting, scan scope/limitations, and the SEC-03/SEC-31 blockers. One end-to-end scan test (`backend/tests/e2eScan.test.js` — real scanner over a throwaway vulnerable + safe project, asserting the SQLi finding and a clean safe file) runs in the CI backend suite; broader E2E coverage is still open.
+
 ## Docs
 
 - [SecureGaurd-main/README.md](SecureGaurd-main/README.md) — full technical docs: setup, deployment, verification, security checklist.
