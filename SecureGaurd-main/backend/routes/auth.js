@@ -116,7 +116,7 @@ function generateAccessToken(userId) {
 }
 
 function generateRefreshToken(userId) {
-  return jwt.sign({ id: userId }, process.env.JWT_REFRESH_SECRET, { expiresIn: REFRESH_EXPIRY });
+  return jwt.sign({ id: userId, jti: crypto.randomUUID() }, process.env.JWT_REFRESH_SECRET, { expiresIn: REFRESH_EXPIRY });
 }
 
 // One-way hash for bearer tokens stored at rest (password-reset and

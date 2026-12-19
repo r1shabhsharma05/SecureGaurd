@@ -205,7 +205,10 @@ function runSuite() {
     });
     assert.ok([400, 401, 403].includes(early.status), `unverified login got ${early.status}`);
 
-    const mail = smtp.messages.join('\n');
+    // nodemailer sends quoted-printable: undo soft line breaks and =XX.
+    const mail = smtp.messages.join('\n')
+      .replace(/=\r?\n/g, '')
+      .replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16)));
     const tokenMatch = mail.match(/verify-email\?token=([a-f0-9]+)/);
     assert.ok(tokenMatch, 'verification token present in captured email');
     const verify = await call('POST', '/api/auth/verify-email', { body: { token: tokenMatch[1] } });
