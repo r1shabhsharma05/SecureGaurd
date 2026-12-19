@@ -12,13 +12,31 @@
 const prisma = require('../prismaClient');
 const authMiddleware = require('./auth');
 const { hashApiKey } = require('../utils/apiKeys');
+const { withOrgContext } = require('../utils/rlsContext');
+
+// SEC-31: under enforced RLS the ApiKey table is tenant-scoped, so a
+// plain findUnique by keyHash (no org context yet — that is what we are
+// trying to discover) returns zero rows. The SECURITY DEFINER resolver
+// app_api_key_by_hash (20261116_rls_policies §5) takes the hash — the
+// secret itself — and returns only auth fields. Pre-migration databases
+// lack the function; fall back to the direct lookup there (permissive
+// policies still in place, behaviour unchanged).
+async function lookupApiKey(keyHash) {
+  try {
+    const rows = await prisma.$queryRaw`SELECT * FROM app_api_key_by_hash(${keyHash})`;
+    return rows[0] || null;
+  } catch (err) {
+    if (!/app_api_key_by_hash|\$queryRaw|does not exist/.test(String(err && err.message))) throw err;
+    return prisma.apiKey.findUnique({ where: { keyHash } });
+  }
+}
 
 function authenticateRequest({ allowTrigger = false, triggerPaths = ['/trigger'], readScopes = ['read'] } = {}) {
   return async (req, res, next) => {
     const presented = req.headers['x-api-key'];
     if (!presented || typeof presented !== 'string') return authMiddleware(req, res, next);
     try {
-      const record = await prisma.apiKey.findUnique({ where: { keyHash: hashApiKey(presented) } });
+      const record = await lookupApiKey(hashApiKey(presented));
       if (!record || record.revokedAt || (record.expiresAt && record.expiresAt <= new Date())) {
         return res.status(401).json({ message: 'Invalid or expired API key' });
       }
@@ -30,8 +48,11 @@ function authenticateRequest({ allowTrigger = false, triggerPaths = ['/trigger']
       req.userId = record.userId;
       req.apiKeyOrgId = record.organizationId;
       req.apiKey = { id: record.id, scopes: record.scopes };
-      // Last-used touch must never fail the request it measures.
-      prisma.apiKey.update({ where: { id: record.id }, data: { lastUsedAt: new Date() } }).catch(() => {});
+      // Last-used touch must never fail the request it measures. Runs
+      // inside the key's org context so RLS permits the update.
+      withOrgContext(record.organizationId, record.userId, (tx) =>
+        tx.apiKey.update({ where: { id: record.id }, data: { lastUsedAt: new Date() } }),
+      ).catch(() => {});
       return next();
     } catch {
       return res.status(401).json({ message: 'Invalid API key' });

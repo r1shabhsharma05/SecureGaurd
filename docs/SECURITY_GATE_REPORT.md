@@ -103,6 +103,20 @@ Full procedure: `docs/DATABASE_SECURITY.md` §6.1. The scans
 export-feedback operator path 503s under RLS (no service-role path)
 — design decision still owed before apply. The role creation +
 repoint is a production change — not done unattended.
+**Update 2026-12-20 (SEC-31 close-out, code+CI evidence only):**
+the migration is now self-contained (§0 drops the 20 permissive
+`app_full_access` policies and disables RLS on the 6 non-tenant
+tables before creating the 17 tenant policies) and tracked in git;
+`app_api_key_by_hash` SECURITY DEFINER resolver added so API-key
+auth survives enforcement. `tests/tenantIsolation.integration.test.js`
+proves two-org isolation at SQL layer (every tenant table,
+SELECT/UPDATE/DELETE, no-context fail-closed) and API layer
+(read/update/delete/download, lists, org-header spoof, API-key
+scoping) against a real Postgres 17 service in CI
+(`tenant-isolation` job). **SEC-31 stays FAIL** until: (1) that CI
+job is green on main, (2) the migration is applied to prod
+(Step E), and (3) the live two-org matrix passes against prod.
+CI evidence alone never marks this PASS.
 
 ### SEC-32 — Database backups (PASS, closed 2026-11-24)
 First backup taken + trial restore passed. Owner picked the free

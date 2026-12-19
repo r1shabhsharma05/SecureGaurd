@@ -44,7 +44,12 @@ CREATE TABLE "Subscription" (id serial PRIMARY KEY, "organizationId" integer NOT
 CREATE TABLE "AlertSetting" (id serial PRIMARY KEY, "organizationId" integer NOT NULL);
 CREATE TABLE "AlertLog" (id serial PRIMARY KEY, "organizationId" integer NOT NULL);
 CREATE TABLE "CustomRule" (id serial PRIMARY KEY, "organizationId" integer NOT NULL);
-CREATE TABLE "ApiKey" (id serial PRIMARY KEY, "organizationId" integer NOT NULL, "userId" integer NOT NULL, "keyHash" text UNIQUE);
+CREATE TABLE "ApiKey" (id serial PRIMARY KEY, "organizationId" integer NOT NULL, "userId" integer NOT NULL, "keyHash" text UNIQUE, scopes text[] NOT NULL DEFAULT '{}', "revokedAt" timestamptz, "expiresAt" timestamptz);
+CREATE TABLE "StripeWebhookEvent" (id serial PRIMARY KEY);
+CREATE TABLE "RazorpayWebhookEvent" (id serial PRIMARY KEY);
+CREATE TABLE "WebhookDelivery" (id serial PRIMARY KEY);
+CREATE TABLE "AnalyticsEvent" (id serial PRIMARY KEY);
+CREATE TABLE "ContactMessage" (id serial PRIMARY KEY);
 CREATE TABLE "Repository" (id serial PRIMARY KEY, "organizationId" integer, "userId" integer, "fullName" text, platform text);
 CREATE TABLE "Scan" (id serial PRIMARY KEY, "organizationId" integer, "userId" integer, "repositoryId" integer);
 CREATE TABLE "ComplianceReport" (id serial PRIMARY KEY, "organizationId" integer, "userId" integer, "repositoryId" integer);
@@ -115,6 +120,15 @@ test.before(async () => {
     SELECT setval(pg_get_serial_sequence('"OrganizationMembership"', 'id'), (SELECT max(id) FROM "OrganizationMembership"));
     SELECT setval(pg_get_serial_sequence('"OrganizationInvitation"', 'id'), (SELECT max(id) FROM "OrganizationInvitation"));
     SELECT setval(pg_get_serial_sequence('"AuditLog"', 'id'), (SELECT max(id) FROM "AuditLog"));`);
+  // Prod shape before SEC-31 close-out: permissive app_full_access
+  // policies + RLS enabled on non-tenant tables. §0 must remove both.
+  await db.exec(`
+    INSERT INTO "ApiKey" ("organizationId", "userId", "keyHash", scopes) VALUES (1, 1, 'hash-org1', ARRAY['read']);
+    ALTER TABLE "Repository" ENABLE ROW LEVEL SECURITY;
+    CREATE POLICY "app_full_access" ON "Repository" USING (true) WITH CHECK (true);
+    ALTER TABLE "User" ENABLE ROW LEVEL SECURITY;
+    CREATE POLICY "app_full_access" ON "User" USING (true) WITH CHECK (true);
+  `);
   await db.exec(fs.readFileSync(MIGRATION, 'utf8'));
   await db.exec(`CREATE ROLE app_user NOLOGIN;
     GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO app_user;
@@ -259,4 +273,24 @@ test('resolver migration 20261128 applies over §5: NULL on miss, ids on hit', a
     ['nobody/nothing', 'GITHUB']);
   assert.equal(miss[0].org, null);
   assert.equal(miss[0].usr, null);
+});
+
+test('§0: permissive policies dropped, non-tenant RLS disabled, api-key resolver works', async () => {
+  const permissive = await db.query(
+    `SELECT count(*)::int AS n FROM pg_policies WHERE schemaname = 'public' AND policyname = 'app_full_access'`,
+  );
+  assert.equal(permissive.rows[0].n, 0);
+  const userRls = await db.query(
+    `SELECT relrowsecurity FROM pg_class WHERE relname = 'User'`,
+  );
+  assert.equal(userRls.rows[0].relrowsecurity, false);
+  // No org context: direct ApiKey read is denied, resolver still resolves.
+  const direct = await asApp({}, `SELECT id FROM "ApiKey"`);
+  assert.equal(direct.length, 0);
+  const resolved = await asApp({}, `SELECT * FROM app_api_key_by_hash($1)`, ['hash-org1']);
+  assert.equal(resolved.length, 1);
+  assert.equal(resolved[0].organizationId, 1);
+  assert.deepEqual(resolved[0].scopes, ['read']);
+  const miss = await asApp({}, `SELECT * FROM app_api_key_by_hash($1)`, ['nope']);
+  assert.equal(miss.length, 0);
 });

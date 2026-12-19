@@ -212,7 +212,7 @@ Phase 2+3 is complete (Day 10, 2 Nov 2026). The 20-day transformation program (1
 - **Ranker labels are heuristic, not analyst-labeled** (`label_source: heuristic_v0`) — the serving contract is fixed so analyst-labeled weights can drop in later.
 - **No browser E2E or frontend unit tests.** The one end-to-end test is API-level; the frontend gate is build + lint.
 
-Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnerability reporting, scan scope/limitations, and the SEC-03/SEC-31 blockers. One end-to-end scan test (`backend/tests/e2eScan.test.js` — real scanner over a throwaway vulnerable + safe project, asserting the SQLi finding and a clean safe file) runs in the CI backend suite; broader E2E coverage is still open.
+Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnerability reporting, scan scope/limitations, and the SEC-03/SEC-31 blockers. One end-to-end scan test (`backend/tests/e2eScan.test.js` — real scanner over a throwaway vulnerable + safe project, asserting the SQLi finding and a clean safe file) runs in the CI backend suite; broader E2E coverage is still open. SEC-31 tenant isolation: the RLS migration is now self-contained (drops permissive policies, 17 tenant policies on 14 tables) with a two-organization real-Postgres integration suite in CI (`tenant-isolation` job); production enforcement still pending the Step E apply + live matrix, so the gate remains NO-GO.
 
 ## Docs
 
