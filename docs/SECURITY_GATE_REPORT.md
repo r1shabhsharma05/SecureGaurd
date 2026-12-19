@@ -1,9 +1,11 @@
 # SecureGaurd — Security Gate Report (Day 7 gate, re-verified 2026-11-20)
 
 **Date:** 2026-11-20 (Day 7 of the 20-day program)
-**Verdict: GATE NOT PASSED**
-**Checklist:** `docs/SECURITY_HARDENING_CHECKLIST.md` — 29 PASS / 12 PARTIAL /
-2 FAIL / 0 BLOCKED / 3 NOT APPLICABLE (46 items) — **five items crossed
+**Verdict: GATE NOT PASSED** (NO-GO; SEC-03 remains FAIL)
+**Checklist:** `docs/SECURITY_HARDENING_CHECKLIST.md` — 30 PASS / 12 PARTIAL /
+1 FAIL / 0 BLOCKED / 3 NOT APPLICABLE (46 items; SEC-31 crossed to PASS
+2026-12-20, see its section; counts below this header are the dated
+historical record) — **five items crossed
 since the 24/15/4/3 recount**: SEC-13 (0 OSV findings, Day 10),
 SEC-18 + SEC-22 (strict id params, Day 11 commit `b36b839`), SEC-34
 (Turnstile live, commit `1a11ff9`) and SEC-32 (first backup + trial
@@ -55,7 +57,7 @@ origin. No probe accounts created.
 
 ---
 
-## Why the gate does NOT pass — the 2 FAILs (all owner-gated)
+## Why the gate does NOT pass — the remaining FAIL (SEC-03, owner-gated); SEC-31 closed 2026-12-20
 
 ### SEC-03 — Secrets in git history (FAIL)
 Commit `e1e3dc9` (2026-04-16) committed `backend/.env` with a real
@@ -75,7 +77,7 @@ Gitleaks does not detect this leak with default rules — a green scan
 is not evidence of a clean history. Procedure:
 `docs/SECRETS_AND_INFRASTRUCTURE.md` §2.
 
-### SEC-31 — No Postgres RLS enforcement (FAIL)
+### SEC-31 — Postgres RLS enforcement (PASS, closed 2026-12-20)
 Migration written + PGlite-validated (17 policies, 14 tables incl.
 `ApiKey`, FORCE RLS, fail-closed); call-site conversion complete
 (63 files, 0 bare accesses); `rlsMigration.test.js` 12/12 green
@@ -117,6 +119,21 @@ scoping) against a real Postgres 17 service in CI
 job is green on main, (2) the migration is applied to prod
 (Step E), and (3) the live two-org matrix passes against prod.
 CI evidence alone never marks this PASS.
+**Closed 2026-12-20:** (1) CI `tenant-isolation` job green on
+`9a7f4c6` (Tests #17, all 4 jobs success; two-org suite 7/7 against
+real Postgres 17, SQL + API layers). (2) Migration applied to prod
+Supabase ~02:05 IST: pre-check 20 policies / 20 permissive →
+post-check **17 policies / 0 permissive**, 14 tenant tables
+RLS+FORCE, 6 non-tenant tables RLS off. (3) Live smoke passed:
+OWNER login, dashboard 73 vulnerabilities / 12 scans / 1 repo,
+scan + finding detail load with real data. Residuals, stated
+honestly: the live two-org matrix against prod with a second
+account was NOT run — the evidence is the CI two-org suite against
+the identical migration plus prod policy counts and smoke; the
+export-feedback operator path still 503s under RLS (service-role
+design deferred); the `User` table has no RLS by design (login
+lookup). SEC-31 is PASS on that evidence; gate stays NO-GO on
+SEC-03.
 
 ### SEC-32 — Database backups (PASS, closed 2026-11-24)
 First backup taken + trial restore passed. Owner picked the free

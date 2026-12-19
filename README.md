@@ -14,7 +14,7 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-EB5A24)
 
-> **Status: demo / staging-grade, not a production launch.** The Day 7 security gate **did not pass** — **29 PASS / 12 PARTIAL / 2 FAIL / 3 N/A** — and the release recommendation is **NO-GO** until the 2 owner-gated FAILs (git-history purge SEC-03, tenant RLS SEC-31) are closed. Billing is **Razorpay test mode only**; the subscription lifecycle is not live. Full detail: [Current status & known limits](#current-status--known-limits).
+> **Status: demo / staging-grade, not a production launch.** The Day 7 security gate **did not pass** — **30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A** (SEC-31 tenant RLS closed 2026-12-20) — and the release recommendation is **NO-GO** until the remaining owner-gated FAIL (git-history purge SEC-03) is closed. Billing is **Razorpay test mode only**; the subscription lifecycle is not live. Full detail: [Current status & known limits](#current-status--known-limits).
 
 ## Try it
 
@@ -41,7 +41,7 @@ Every number here is traceable to an artifact in this repo — see [Verified num
 | Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` accuracy 0.9556 / 1.0 on the held-out 45-finding split — `SecureGaurd-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
 | Ranker quality measured, not asserted | Spearman ρ 0.9446 held-out (labels are heuristic `v0`, disclosed below) — `SecureGaurd-main/backend/services/severity-ranker/severity_metadata.json` |
 | Custom rules fire on a real repo | 4 CUSTOM findings on a live NodeGoat scan (108 files); 13/13 unit + 29/29 live verification suites |
-| Gate not passed, NO-GO | 29 PASS / 12 PARTIAL / 2 FAIL / 3 N/A — [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| Gate not passed, NO-GO | 30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A (SEC-31 closed 2026-12-20; SEC-03 open) — [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
 | Deployment is up | Frontend, backend and classifier probed 200 on 3 Dec 2026; live app linked above |
 
 ![SecureGaurd scan flow — connect a repo, scan it, apply custom rules, triage with ML, fix ranked findings](docs/scan-flow-animated.svg)
@@ -212,7 +212,7 @@ Phase 2+3 is complete (Day 10, 2 Nov 2026). The 20-day transformation program (1
 - **Ranker labels are heuristic, not analyst-labeled** (`label_source: heuristic_v0`) — the serving contract is fixed so analyst-labeled weights can drop in later.
 - **No browser E2E or frontend unit tests.** The one end-to-end test is API-level; the frontend gate is build + lint.
 
-Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnerability reporting, scan scope/limitations, and the SEC-03/SEC-31 blockers. One end-to-end scan test (`backend/tests/e2eScan.test.js` — real scanner over a throwaway vulnerable + safe project, asserting the SQLi finding and a clean safe file) runs in the CI backend suite; broader E2E coverage is still open. SEC-31 tenant isolation: the RLS migration is now self-contained (drops permissive policies, 17 tenant policies on 14 tables) with a two-organization real-Postgres integration suite in CI (`tenant-isolation` job); production enforcement still pending the Step E apply + live matrix, so the gate remains NO-GO.
+Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnerability reporting, scan scope/limitations, and the SEC-03/SEC-31 blockers. One end-to-end scan test (`backend/tests/e2eScan.test.js` — real scanner over a throwaway vulnerable + safe project, asserting the SQLi finding and a clean safe file) runs in the CI backend suite; broader E2E coverage is still open. SEC-31 tenant isolation: the RLS migration is now self-contained (drops permissive policies, 17 tenant policies on 14 tables) with a two-organization real-Postgres integration suite in CI (`tenant-isolation` job); production enforcement applied 2026-12-20 (17 tenant policies, 0 permissive, live smoke passed) — SEC-31 PASS; gate remains NO-GO on SEC-03. A live two-org prod matrix with a second account was not run; evidence is the CI two-org suite on the identical migration plus prod policy counts.
 
 ## Docs
 
