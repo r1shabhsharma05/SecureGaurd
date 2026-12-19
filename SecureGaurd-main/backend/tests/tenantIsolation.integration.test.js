@@ -80,7 +80,7 @@ function runSuite() {
 
     // Fresh schema from the real Prisma schema (admin/owner connection).
     await admin.query('DROP SCHEMA public CASCADE; CREATE SCHEMA public;');
-    execFileSync('npx', ['prisma', 'db', 'push', '--skip-generate'], {
+    execFileSync('npx', ['prisma', 'db', 'push', '--accept-data-loss'], {
       cwd: path.join(__dirname, '..'),
       env: { ...process.env, DATABASE_URL: ADMIN_URL },
       stdio: 'pipe',
