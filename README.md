@@ -14,7 +14,35 @@
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
 ![XGBoost](https://img.shields.io/badge/XGBoost-EB5A24)
 
-🌐 **Live app:** https://secureguard-main.vercel.app
+> **Status: demo / staging-grade, not a production launch.** The Day 7 security gate **did not pass** — **29 PASS / 12 PARTIAL / 2 FAIL / 3 N/A** — and the release recommendation is **NO-GO** until the 2 owner-gated FAILs (git-history purge SEC-03, tenant RLS SEC-31) are closed. Billing is **Razorpay test mode only**; the subscription lifecycle is not live. Full detail: [Current status & known limits](#current-status--known-limits).
+
+## Try it
+
+🌐 **Live app: https://secureguard-main.vercel.app** — open it, create an account or sign in, connect a GitHub or GitLab repository, and run a scan to see ranked findings in the dashboard. The backend/classifier run on free-tier hosting, so a first request after idle can be slow.
+
+## What works now
+
+- **Repository scanning** — AST-based SAST, hardcoded-secret detection, IaC (Terraform, Kubernetes, Docker, CloudFormation), API-spec scanning, and SBOM generation (CycloneDX + SPDX) with NVD enrichment.
+- **Custom YAML rules** — per-workspace rules that fire as `CUSTOM-*` findings no ML model can suppress, with test-scan before enabling.
+- **Measured ML triage** — XGBoost false-positive classifier plus a severity-priority ranker ordering the fix queue; secret findings skip ML and are always kept (fail-safe).
+- **Workspaces, RBAC and SSO/OIDC** — multi-tenant organizations, roles, invitations, and Google/GitHub/GitLab login with PKCE (fail-closed when not configured).
+- **AI remediation + reports** — Gemini-suggested fixes applied only on analyst confirmation, PDF compliance reports, and an analyst feedback loop feeding retraining.
+
+## What Rishabh built
+
+Built by [Rishabh Sharma](https://github.com/r1shabhsharma05) end to end: the React 19 + TypeScript frontend, the Express 5 / Prisma 7 / PostgreSQL API and scanning engine, the Python FastAPI + XGBoost classifier and ranker services, the Vercel + Render deployment, and the 20-day audit/hardening program whose gate result is quoted above — including publishing the NO-GO verdict instead of hiding it.
+
+## Evidence for the claims above
+
+Every number here is traceable to an artifact in this repo — see [Verified numbers](#verified-numbers) for sources.
+
+| Claim | Evidence |
+|---|---|
+| Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` accuracy 0.9556 / 1.0 on the held-out 45-finding split — `SecureGaurd-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
+| Ranker quality measured, not asserted | Spearman ρ 0.9446 held-out (labels are heuristic `v0`, disclosed below) — `SecureGaurd-main/backend/services/severity-ranker/severity_metadata.json` |
+| Custom rules fire on a real repo | 4 CUSTOM findings on a live NodeGoat scan (108 files); 13/13 unit + 29/29 live verification suites |
+| Gate not passed, NO-GO | 29 PASS / 12 PARTIAL / 2 FAIL / 3 N/A — [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| Deployment is up | Frontend, backend and classifier probed 200 on 3 Dec 2026; live app linked above |
 
 ![SecureGaurd scan flow — connect a repo, scan it, apply custom rules, triage with ML, fix ranked findings](docs/scan-flow-animated.svg)
 
