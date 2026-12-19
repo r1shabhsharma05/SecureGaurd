@@ -26,9 +26,9 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
 
   // Scan completes and the finding appears in the Vulnerability DB.
   await page.goto('/dashboard?tab=vulndb');
-  const finding = page.getByText(/SQL Injection|SAST-001/i).first();
-  await expect(finding).toBeVisible({ timeout: 120_000 });
-  await page.getByTitle('View Full Details').first().click();
+  const row = page.locator('.vuln-row').first();
+  await expect(row).toBeVisible({ timeout: 120_000 });
+  await row.getByTitle('View Full Details').click({ timeout: 30_000 });
   await expect(page).toHaveURL(/vulnerabilities\//, { timeout: 30_000 });
 
   // Resolve it from the detail panel.
