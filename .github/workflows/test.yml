@@ -145,4 +145,4 @@ jobs:
       - name: Generate Prisma client
         run: npm run build
       - name: Run tenant isolation suite (two orgs, real RLS policies)
-        run: node --test tests/tenantIsolation.integration.test.js
+        run: node --test --test-force-exit tests/tenantIsolation.integration.test.js
