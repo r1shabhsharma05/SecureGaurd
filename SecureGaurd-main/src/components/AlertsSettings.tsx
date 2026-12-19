@@ -11,6 +11,11 @@ interface AlertSetting {
   notifyOnNewCritical: boolean;
   hasSlackWebhook: boolean;
   slackWebhookMasked: string | null;
+  jiraEnabled: boolean;
+  jiraSiteUrl: string | null;
+  jiraEmail: string | null;
+  jiraProjectKey: string | null;
+  hasJiraApiToken: boolean;
 }
 
 interface AlertLogRow {
@@ -41,6 +46,11 @@ export default function AlertsSettings() {
   const [error, setError] = useState('');
 
   const [slackUrl, setSlackUrl] = useState('');
+  const [jiraEnabled, setJiraEnabled] = useState(false);
+  const [jiraSiteUrl, setJiraSiteUrl] = useState('');
+  const [jiraEmail, setJiraEmail] = useState('');
+  const [jiraProjectKey, setJiraProjectKey] = useState('');
+  const [jiraApiToken, setJiraApiToken] = useState('');
   const [slackEnabled, setSlackEnabled] = useState(false);
   const [emailEnabled, setEmailEnabled] = useState(false);
   const [notifyComplete, setNotifyComplete] = useState(true);
@@ -54,6 +64,10 @@ export default function AlertsSettings() {
         if (!isCurrent()) return;
         setSetting(data);
         setSlackEnabled(data.slackEnabled);
+        setJiraEnabled(Boolean(data.jiraEnabled));
+        setJiraSiteUrl(data.jiraSiteUrl || '');
+        setJiraEmail(data.jiraEmail || '');
+        setJiraProjectKey(data.jiraProjectKey || '');
         setEmailEnabled(data.emailEnabled);
         setNotifyComplete(data.notifyOnScanComplete);
         setNotifyCritical(data.notifyOnNewCritical);
@@ -90,13 +104,15 @@ export default function AlertsSettings() {
     setNotice('');
     setError('');
     try {
-      const body: Record<string, unknown> = { slackEnabled, emailEnabled, notifyOnScanComplete: notifyComplete, notifyOnNewCritical: notifyCritical };
+      const body: Record<string, unknown> = { slackEnabled, emailEnabled, notifyOnScanComplete: notifyComplete, notifyOnNewCritical: notifyCritical, jiraEnabled, jiraSiteUrl: jiraSiteUrl.trim() || null, jiraEmail: jiraEmail.trim() || null, jiraProjectKey: jiraProjectKey.trim() || null };
       if (slackUrl.trim()) body.slackWebhookUrl = slackUrl.trim();
+      if (jiraApiToken.trim()) body.jiraApiToken = jiraApiToken.trim();
       const res = await orgFetch('/api/alerts/settings', { method: 'PUT', body: JSON.stringify(body) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Failed to save settings');
       setSetting(data);
       setSlackUrl('');
+      setJiraApiToken('');
       setNotice('Alert settings saved.');
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : 'Failed to save settings');
@@ -156,6 +172,13 @@ export default function AlertsSettings() {
           placeholder={setting?.hasSlackWebhook ? 'Webhook stored (masked: ' + (setting.slackWebhookMasked || '') + ') — paste a new one to replace it' : 'https://hooks.slack.com/services/T…/B…/…'}
           style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', color: '#fff', marginBottom: '0.75rem' }}
         />
+        <label style={{ display: 'block', fontSize: '0.8rem', marginBottom: '0.5rem' }}>
+          <input type="checkbox" checked={jiraEnabled} disabled={!canEdit} onChange={(e) => setJiraEnabled(e.target.checked)} /> Jira issues for critical/high findings
+        </label>
+        <input type="url" value={jiraSiteUrl} onChange={(e) => setJiraSiteUrl(e.target.value)} disabled={!canEdit} placeholder="https://your-site.atlassian.net" style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', color: '#fff', marginBottom: '0.5rem' }} />
+        <input type="email" value={jiraEmail} onChange={(e) => setJiraEmail(e.target.value)} disabled={!canEdit} placeholder="Jira account email" style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', color: '#fff', marginBottom: '0.5rem' }} />
+        <input type="text" value={jiraProjectKey} onChange={(e) => setJiraProjectKey(e.target.value)} disabled={!canEdit} placeholder="Project key (e.g. SG)" style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', color: '#fff', marginBottom: '0.5rem' }} />
+        <input type="password" value={jiraApiToken} onChange={(e) => setJiraApiToken(e.target.value)} disabled={!canEdit} placeholder={setting?.hasJiraApiToken ? 'API token stored — paste a new one to replace it' : 'Atlassian API token'} style={{ width: '100%', padding: '0.6rem', borderRadius: '6px', border: '1px solid var(--border-color)', background: 'var(--bg-card)', color: '#fff', marginBottom: '0.75rem' }} />
         <label style={{ display: 'block', fontSize: '0.8rem', marginBottom: '0.5rem' }}>
           <input type="checkbox" checked={emailEnabled} disabled={!canEdit} onChange={(e) => setEmailEnabled(e.target.checked)} /> Email alerts (Brevo, to all org members)
         </label>
