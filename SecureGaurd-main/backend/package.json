@@ -7,7 +7,7 @@
     "build": "prisma generate --schema prisma/schema.prisma",
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "test": "node --test tests/validation.test.js tests/validationParams.test.js tests/purgeRetention.test.js tests/retestFixes.test.js tests/retest2Fixes.test.js tests/startup_routes.test.js tests/aiFixEngine.test.js tests/apiKeys.test.js tests/e2eFixes.test.js tests/scanQueueCache.test.js tests/e2eScan.test.js tests/ciIntegration.test.js tests/jiraIntegration.test.js"
+    "test": "node --test tests/validation.test.js tests/validationParams.test.js tests/purgeRetention.test.js tests/retestFixes.test.js tests/retest2Fixes.test.js tests/startup_routes.test.js tests/aiFixEngine.test.js tests/apiKeys.test.js tests/e2eFixes.test.js tests/scanQueueCache.test.js tests/e2eScan.test.js tests/classifierSuggestion.test.js tests/ciIntegration.test.js tests/jiraIntegration.test.js"
   },
   "keywords": [],
   "author": "",

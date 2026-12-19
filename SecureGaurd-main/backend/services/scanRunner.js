@@ -246,7 +246,11 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
 
         return {
           ...f,
-          status: pred === 'FALSE_POSITIVE' ? 'ignored' : 'open',
+          // Suggestion-only (2026-12-20): the classifier has not earned
+          // auto-hide trust (222 labels, random split, no repo-split eval).
+          // Every finding stays open/visible; ml_prediction is a hint the
+          // user acts on. Only a human sets ignored/false_positive.
+          status: 'open',
           mlFeatures: {
             ...f.mlFeatures,
             ml_prediction: pred,
@@ -312,9 +316,9 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
         lineStart: f.lineStart,
         lineEnd: f.lineEnd,
         codeSnippet: f.codeSnippet,
-        // Persist the classifier outcome: suppressed FPs stay 'ignored' so
-        // list views and stats (which count open only) agree with counters.
-        status: f.status || 'open',
+        // Suggestion-only: classifier verdict lives in mlFeatures, never
+        // in status. Counts include ML-suggested FPs until a human triages.
+        status: 'open',
         mlFeatures: f.mlFeatures ? f.mlFeatures : null,
         // The prod column is NOT NULL with no DB default, and createMany
         // omits unlisted fields — send it explicitly or every insert fails.

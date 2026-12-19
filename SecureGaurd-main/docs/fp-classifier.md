@@ -12,10 +12,14 @@
 > [`docs/STATUS.md`](../../docs/STATUS.md). The v2_real section below is
 > historical.
 
-The false-positive suppression classifier: an XGBoost microservice that labels
-SAST findings **REAL** vs **FALSE_POSITIVE** so developers only triage findings
-worth their time. It never deletes a finding — a FALSE_POSITIVE label moves it
-to `ignored` status; on any classifier failure the finding stays `open` (fail-safe).
+The false-positive classifier: an XGBoost microservice that labels
+SAST findings **REAL** vs **FALSE_POSITIVE** as a triage suggestion.
+**Suggestion-only since 2026-12-20:** a FALSE_POSITIVE verdict is attached
+as `ml_prediction` and the finding stays `open`/visible until a human
+triages it — the model never sets status or hides a finding
+(leave-one-repo-out recall 0.632, 14/38 REAL missed; see
+[`docs/CLASSIFIER_EVALUATION.md`](../../docs/CLASSIFIER_EVALUATION.md)).
+On classifier failure the finding likewise stays `open` (fail-safe).
 
 > **Legacy note:** `classifier model/` at the repo root is the original prototype
 > (smaller model, standalone scripts). The production service is

@@ -69,7 +69,7 @@ Most scanners drown teams in findings. SecureGaurd attacks that problem from thr
 1. **Connect a repository** — GitHub or GitLab, via webhooks or a manual scan trigger. Multi-tenant workspaces keep organizations, repos, and findings isolated.
 2. **Scan** — the engine extracts AST features (Babel), runs SAST, secret, IaC, and API-spec rules, and generates an SBOM.
 3. **Custom rules fire** — your validated YAML rules run against the same tree. Matches become `CUSTOM-*` findings. A rule that fails to compile is skipped with a log line — one bad rule never fails a scan.
-4. **ML triage** — findings with ML features are sent to the Python classifier service (`/classify/batch`): `REAL` stays open, `FALSE_POSITIVE` is auto-ignored. Secrets (`SEC-*`) skip ML entirely and are always kept as `REAL` — fail-safe by design.
+4. **ML triage** — findings with ML features are sent to the Python classifier service (`/classify/batch`): the verdict is attached as a **suggestion only** — every finding stays open and visible until a human triages it (classifier has not earned auto-hide trust; see `docs/CLASSIFIER_EVALUATION.md`). Secrets (`SEC-*`) skip ML entirely.
 5. **Rank** — the severity ranker blends CWE tier, exposure context, and P(REAL) into a 0–100 priority score (`0.6 × severity + 0.4 × P(REAL) × 100`).
 6. **Review in the dashboard** — findings in severity or AI-Priority order, with rule, file, line, ML features, and analyst labels. Confirm, ignore, or apply the Gemini-powered AI fix.
 7. **Close the loop** — every Confirm/Ignore/Apply Fix writes a label back to the database, feeding the next retraining round.

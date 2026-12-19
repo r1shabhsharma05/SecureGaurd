@@ -67,9 +67,13 @@ Source of truth:
   retraining with dev-error feedback — the same test split was reused,
   so 1.0 is **not** a clean held-out result.
 - **Neither number is proof of production accuracy.** The dataset is
-  small, single-labeler, and random-split. Treat the classifier as a
-  triage/ranking signal until it has independently labeled data and a
-  repository-level evaluation split with per-rule precision/recall.
+  small, single-labeler, and random-split.
+- **Suggestion-only since 2026-12-20:** verdicts attach as
+  `ml_prediction` hints; findings always stay open until a human
+  triages. Leave-one-repo-out evaluation
+  ([`docs/CLASSIFIER_EVALUATION.md`](CLASSIFIER_EVALUATION.md)): recall
+  0.632 [0.473, 0.766], precision 0.727 [0.558, 0.849], **14 of 38 REAL
+  findings missed** on unseen repos — auto-hide would bury real issues.
 
 The older `v2_real` (65-finding dataset) numbers in
 `SecureGaurd-main/docs/fp-classifier.md` are historical; that file now
@@ -86,8 +90,8 @@ points here for current state.
 
 - SEC-03 open (above) — the gate blocker.
 - No frontend tests, no browser journey tests yet.
-- Classifier limits as stated above; auto-ignore behavior is under
-  review until the evaluation earns it.
+- Classifier is suggestion-only (above); auto-hide returns only after
+  independently labeled, repo-split evaluation earns it.
 - Export-feedback 503 under RLS; `User` table without RLS by design.
 - Free-tier cold starts; keepalive unreliable; no uptime monitor.
 - Jira/CI integrations exist in code but are paused and not

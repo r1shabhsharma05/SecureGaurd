@@ -238,7 +238,7 @@ router.post('/webhook/:platform', webhookLimiter, async (req, res) => {
         const CLASSIFIER_URL = process.env.FP_CLASSIFIER_URL || "http://localhost:8001";
         // T11: the manual scan path (routes/scans.js) sends
         // X-SecureGuard-Key; this webhook path did not, so the classifier
-        // rejected the call and FP suppression silently never ran on
+        // rejected the call and the ML suggestion silently never ran on
         // webhook-triggered scans. Same header, same fail-closed rule:
         // without the key the classifier refuses and findings stay REAL.
         // The key itself is never logged.
@@ -255,16 +255,20 @@ router.post('/webhook/:platform', webhookLimiter, async (req, res) => {
 
         if (response.ok) {
           const { results } = await response.json();
-          const realSastFindings = sastFindings.filter((f, idx) => {
-            // Never suppress IaC/API findings via the SAST-only classifier.
-            if (f.mlFeatures.isIaC || f.mlFeatures.isApi) return true;
-            const pred = results[idx]?.prediction;
-            return pred === 'REAL' || !pred;
+          // Suggestion-only (2026-12-20): never drop a finding on the
+          // classifier's word. Attach the verdict as a hint; status stays
+          // open until a human triages. IaC/API findings get no verdict
+          // (SAST-trained model has no signal for them).
+          const annotated = sastFindings.map((f, idx) => {
+            const isNonSast = !!(f.mlFeatures.isIaC || f.mlFeatures.isApi);
+            const pred = isNonSast ? 'REAL' : (results[idx]?.prediction || 'REAL');
+            return { ...f, mlFeatures: { ...f.mlFeatures, ml_prediction: pred,
+              ml_confidence: results[idx]?.confidence ?? 1.0,
+              ml_explanation: results[idx]?.explanations || [] } };
           });
-          
           finalFindings = [
             ...scanResult.findings.filter(f => !f.mlFeatures),
-            ...realSastFindings
+            ...annotated
           ];
         }
       } catch (err) {
@@ -324,6 +328,7 @@ router.post('/webhook/:platform', webhookLimiter, async (req, res) => {
         lineEnd: f.lineEnd,
         codeSnippet: f.codeSnippet,
         status: 'open',
+        mlFeatures: f.mlFeatures ? f.mlFeatures : null,
         // The prod column is NOT NULL with no DB default, and createMany
         // omits unlisted fields — send it explicitly or every insert fails.
         detectedInScanIds: [scan.id]

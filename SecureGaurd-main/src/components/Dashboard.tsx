@@ -1477,7 +1477,7 @@ export default function Dashboard() {
                           <Shield size={14} /> ML FP Suppressor
                         </span>
                         <span className={`status-badge status-badge--${selectedVuln.mlFeatures.ml_prediction === 'FALSE_POSITIVE' ? 'ignored' : 'open'}`} style={{ fontSize: '0.7rem', padding: '2px 6px' }}>
-                          {selectedVuln.mlFeatures.ml_prediction === 'FALSE_POSITIVE' ? 'SUPPRESSED (FP)' : 'CONFIRMED REAL'}
+                          {selectedVuln.mlFeatures.ml_prediction === 'FALSE_POSITIVE' ? 'ML: LIKELY FP (suggestion)' : 'ML: LIKELY REAL'}
                         </span>
                       </div>
                       <p style={{ fontSize: '0.75rem', color: 'rgba(255,255,255,0.7)', margin: '0 0 0.5rem 0' }}>
