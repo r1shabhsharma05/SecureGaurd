@@ -31,7 +31,7 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
   await finding.click();
 
   // Resolve it from the detail panel.
-  await page.getByRole('button', { name: /Resolve/ }).first().click();
+  await page.getByRole('button', { name: /^Fixed$/ }).first().click({ timeout: 30_000 });
   await expect(page.getByText(/fixed/i).first()).toBeVisible({ timeout: 30_000 });
 
   // Rescan: a second scan runs to completion.
