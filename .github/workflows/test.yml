@@ -146,3 +146,53 @@ jobs:
         run: npm run build
       - name: Run tenant isolation suite (two orgs, real RLS policies)
         run: node --test --test-force-exit tests/tenantIsolation.integration.test.js
+
+      - name: Run auth integration suite (real Postgres)
+        run: node --test --test-force-exit tests/authIntegration.integration.test.js
+
+  browser-journey:
+      name: browser core journey (Playwright, disposable Postgres)
+      runs-on: ubuntu-latest
+      services:
+        postgres:
+          image: postgres:17
+          env:
+            POSTGRES_USER: postgres
+            POSTGRES_PASSWORD: postgres
+            POSTGRES_DB: secureguard_test
+          ports:
+            - 5432:5432
+          options: >-
+            --health-cmd "pg_isready -U postgres"
+            --health-interval 5s
+            --health-timeout 5s
+            --health-retries 10
+      env:
+        TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/secureguard_test
+        JWT_SECRET: ci-test-jwt-secret
+        JWT_REFRESH_SECRET: ci-test-jwt-refresh-secret
+        SCAN_LOCAL_BASE: /tmp/sg-fixture
+        NODE_ENV: test
+      steps:
+        - uses: actions/checkout@v4
+        - uses: actions/setup-node@v4
+          with:
+            node-version: '22'
+        - name: Install backend dependencies
+          working-directory: SecureGaurd-main/backend
+          run: npm ci
+        - name: Generate Prisma client
+          working-directory: SecureGaurd-main/backend
+          run: npm run build
+        - name: Seed journey database and fixture repo
+          working-directory: SecureGaurd-main/backend
+          run: node tests/journeySeed.js
+        - name: Install frontend dependencies
+          working-directory: SecureGaurd-main
+          run: npm ci
+        - name: Install Playwright chromium
+          working-directory: SecureGaurd-main
+          run: npx playwright install --with-deps chromium
+        - name: Run core journey (sign in, scan, resolve, rescan)
+          working-directory: SecureGaurd-main
+          run: npx playwright test
