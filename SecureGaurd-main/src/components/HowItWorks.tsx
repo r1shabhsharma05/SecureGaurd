@@ -12,29 +12,29 @@ const STEPS = [
     icon: GitCommit,
     num: '01',
     title: 'Connect Your Repo',
-    desc: 'Install the SecureGuard GitHub App or CLI in under 60 seconds. No system access, no config files.',
-    detail: 'Supports GitHub, GitLab, Bitbucket, and Azure DevOps. OAuth-based, zero friction.',
+    desc: 'Connect GitHub or GitLab with OAuth and add the webhook. No config files.',
+    detail: 'Supports GitHub and GitLab. OAuth-based, zero friction.',
   },
   {
     icon: ScanSearch,
     num: '02',
-    title: 'AI Scans Every Commit',
-    desc: 'Our engine analyzes your diff, full history, and dependency tree on every push automatically.',
-    detail: '17 vulnerability categories, SAST + SCA + secrets detection — all in one pass.',
+    title: 'Scan on Every Push',
+    desc: 'A webhook triggers a full-repository scan on push — code and dependency tree included.',
+    detail: 'SAST + SCA + secrets detection — all in one pass.',
   },
   {
     icon: Bell,
     num: '03',
     title: 'Get Actionable Alerts',
-    desc: 'Receive prioritized findings in your PR as inline comments, Slack, or Jira tickets.',
-    detail: 'Each alert includes a root-cause explanation, a code fix suggestion, and remediation docs.',
+    desc: 'Receive prioritized findings via Slack or email alerts.',
+    detail: 'Each alert includes an explanation, an AI fix suggestion, and remediation docs.',
   },
   {
     icon: CheckCircle,
     num: '04',
     title: 'Ship With Confidence',
-    desc: 'Gate your deployments with security quality checks. Merge only when the code is truly safe.',
-    detail: 'Set thresholds by severity. Block, warn, or auto-remediate — your rules, your pipeline.',
+    desc: 'Post scan verdicts as GitHub check runs and decide merges with real findings in view.',
+    detail: 'Set thresholds by severity, then warn or block in your own branch protection rules.',
   },
 ];
 
@@ -74,7 +74,7 @@ export default function HowItWorks() {
           <span className="landing-section-eyebrow">Simple by Design</span>
           <h2 className="landing-section-title">
             From Zero to<br />
-            <span className="text-gradient">Fully Secured in 4 Steps</span>
+            <span className="text-gradient">Scanning in 4 Steps</span>
           </h2>
         </div>
 

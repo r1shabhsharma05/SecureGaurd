@@ -12,26 +12,26 @@ const FEATURES = [
   {
     icon: Zap,
     color: '#F59E0B',
-    title: 'Real-Time AI Scanning',
-    desc: 'Every commit triggers an instant AI-powered scan. Vulnerabilities are flagged before code ever merges.',
+    title: 'Webhook-Triggered Scanning',
+    desc: 'GitHub & GitLab webhooks trigger a scan on push, so findings surface before code merges.',
   },
   {
     icon: Eye,
     color: '#8B5CF6',
     title: 'Secret Detection',
-    desc: 'Automatically identify exposed API keys, tokens, and credentials across your entire codebase history.',
+    desc: 'Automatically identify exposed API keys, tokens, and credentials across your codebase.',
   },
   {
     icon: Lock,
     color: '#10B981',
-    title: 'Zero-Day Intelligence',
-    desc: 'Our AI classifies vulnerabilities and threat patterns, keeping you protected against emerging exploits.',
+    title: 'ML False-Positive Filtering',
+    desc: 'Findings ranked by severity with ML false-positive filtering, so real issues are not buried in noise.',
   },
   {
     icon: GitBranch,
     color: '#0055FF',
     title: 'CI/CD Integration',
-    desc: 'Native plugins for GitHub Actions, GitLab CI, Jenkins, and CircleCI. Block merges on critical findings.',
+    desc: 'GitHub & GitLab webhooks trigger scans on push; verdicts can post as GitHub check runs.',
   },
   {
     icon: Bell,
@@ -43,7 +43,7 @@ const FEATURES = [
     icon: Shield,
     color: '#06B6D4',
     title: 'Compliance Reporting',
-    desc: 'Auto-generate SOC 2, ISO 27001, and OWASP compliance reports with one click.',
+    desc: 'Auto-generate SOC 2, HIPAA, PCI-DSS, and GDPR compliance reports with one click.',
   },
 ];
 
