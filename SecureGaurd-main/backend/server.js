@@ -35,6 +35,7 @@ const billingRoutes = require('./routes/billing');
 const sbomRoutes = require('./routes/sboms');
 const apiKeyRoutes = require('./routes/apiKeys');
 const alertRoutes = require('./routes/alerts');
+const ciRoutes = require('./routes/ci');
 const customRulesRoutes = require('./routes/customRules');
 const publicRoutes = require('./routes/public');
 const prisma = require('./prismaClient');
@@ -141,6 +142,7 @@ app.use('/api/billing', billingRoutes);
 app.use('/api/sboms', sbomRoutes);
 app.use('/api/api-keys', apiKeyRoutes);
 app.use('/api/alerts', alertRoutes);
+app.use('/api/ci', ciRoutes);
 app.use('/api/custom-rules', customRulesRoutes);
 app.use('/api', publicRoutes);
 

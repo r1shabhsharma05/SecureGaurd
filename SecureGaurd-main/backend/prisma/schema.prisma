@@ -342,6 +342,11 @@ model AlertSetting {
   organizationId       Int      @unique
   slackWebhookUrl      String?
   slackEnabled         Boolean  @default(false)
+  jiraSiteUrl          String?
+  jiraEmail            String?
+  jiraApiToken         String? // encrypted at rest, never returned
+  jiraProjectKey       String?
+  jiraEnabled          Boolean  @default(false)
   emailEnabled         Boolean  @default(false)
   notifyOnScanComplete Boolean  @default(true)
   notifyOnNewCritical  Boolean  @default(true)

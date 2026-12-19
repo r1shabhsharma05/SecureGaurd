@@ -13,7 +13,7 @@ const prisma = require('../prismaClient');
 const authMiddleware = require('./auth');
 const { hashApiKey } = require('../utils/apiKeys');
 
-function authenticateRequest({ allowTrigger = false } = {}) {
+function authenticateRequest({ allowTrigger = false, triggerPaths = ['/trigger'], readScopes = ['read'] } = {}) {
   return async (req, res, next) => {
     const presented = req.headers['x-api-key'];
     if (!presented || typeof presented !== 'string') return authMiddleware(req, res, next);
@@ -22,9 +22,9 @@ function authenticateRequest({ allowTrigger = false } = {}) {
       if (!record || record.revokedAt || (record.expiresAt && record.expiresAt <= new Date())) {
         return res.status(401).json({ message: 'Invalid or expired API key' });
       }
-      const isTrigger = allowTrigger && req.method === 'POST' && req.path === '/trigger';
-      const needed = isTrigger ? 'scan:trigger' : req.method === 'GET' ? 'read' : null;
-      if (!needed || !record.scopes.includes(needed)) {
+      const isTrigger = allowTrigger && req.method === 'POST' && triggerPaths.includes(req.path);
+      const needed = isTrigger ? ['scan:trigger'] : req.method === 'GET' ? readScopes : null;
+      if (!needed || !needed.some((scope) => record.scopes.includes(scope))) {
         return res.status(403).json({ message: 'API key lacks the required scope' });
       }
       req.userId = record.userId;

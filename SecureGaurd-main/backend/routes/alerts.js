@@ -8,6 +8,7 @@ const { encrypt, decrypt } = require('../utils/cryptoUtils');
 const { sendMail, isMailConfigured } = require('../utils/mailer');
 const { isValidSlackWebhookUrl, maskWebhookUrl } = require('../utils/alertPayload');
 const { sendSlackAlert } = require('../utils/scanAlerts');
+const { isValidJiraSiteUrl, normalizeJiraSiteUrl } = require('../utils/jira');
 // SEC-31: AlertSetting/AlertLog are RLS tables — every read/write runs
 // in a context. The User lookup in the email test needs none (no RLS).
 const { withRequestOrgContext } = require('../utils/rlsContext');
@@ -27,6 +28,11 @@ function publicSetting(setting) {
       notifyOnNewCritical: true,
       hasSlackWebhook: false,
       slackWebhookMasked: null,
+      jiraEnabled: false,
+      jiraSiteUrl: null,
+      jiraEmail: null,
+      jiraProjectKey: null,
+      hasJiraApiToken: false,
     };
   }
   return {
@@ -37,6 +43,12 @@ function publicSetting(setting) {
     notifyOnNewCritical: setting.notifyOnNewCritical,
     hasSlackWebhook: Boolean(setting.slackWebhookUrl),
     slackWebhookMasked: setting.slackWebhookUrl ? maskWebhookUrl(decrypt(setting.slackWebhookUrl)) : null,
+    // Jira token is never returned, only whether one is stored.
+    jiraEnabled: Boolean(setting.jiraEnabled),
+    jiraSiteUrl: setting.jiraSiteUrl || null,
+    jiraEmail: setting.jiraEmail || null,
+    jiraProjectKey: setting.jiraProjectKey || null,
+    hasJiraApiToken: Boolean(setting.jiraApiToken),
   };
 }
 
@@ -54,7 +66,7 @@ router.get('/settings', async (req, res) => {
 // PUT /api/alerts/settings — OWNER/ADMIN only. A Slack URL is accepted
 // only for hooks.slack.com/services/*; anything else is a 400, never stored.
 router.put('/settings', requireOrgRole(['OWNER', 'ADMIN']), validateBody(alertSettingsSchema), async (req, res) => {
-  const { slackWebhookUrl, slackEnabled, emailEnabled, notifyOnScanComplete, notifyOnNewCritical } = req.body || {};
+  const { slackWebhookUrl, slackEnabled, emailEnabled, notifyOnScanComplete, notifyOnNewCritical, jiraSiteUrl, jiraEmail, jiraApiToken, jiraProjectKey, jiraEnabled } = req.body || {};
   const bool = (v, d) => (typeof v === 'boolean' ? v : d);
   try {
     const existing = await withRequestOrgContext(req, (tx) => tx.alertSetting.findUnique({ where: { organizationId: req.organizationId } }));
@@ -69,7 +81,41 @@ router.put('/settings', requireOrgRole(['OWNER', 'ADMIN']), validateBody(alertSe
         storedUrl = encrypt(trimmed);
       }
     }
+    // Jira fields: same keep/clear/replace semantics as the Slack URL.
+    // Site URL is allowlisted to https://*.atlassian.net (SSRF guard);
+    // the API token is encrypted at rest and never echoed back.
+    let storedJiraToken = existing ? existing.jiraApiToken : null;
+    if (jiraApiToken !== undefined) {
+      const trimmed = typeof jiraApiToken === 'string' ? jiraApiToken.trim() : '';
+      storedJiraToken = trimmed === '' ? null : encrypt(trimmed);
+    }
+    const pick = (value, fallback) => {
+      if (value === undefined) return fallback;
+      const trimmed = typeof value === 'string' ? value.trim() : '';
+      return trimmed === '' ? null : trimmed;
+    };
+    const jira = {
+      jiraSiteUrl: pick(jiraSiteUrl, existing ? existing.jiraSiteUrl : null),
+      jiraEmail: pick(jiraEmail, existing ? existing.jiraEmail : null),
+      jiraApiToken: storedJiraToken,
+      jiraProjectKey: pick(jiraProjectKey, existing ? existing.jiraProjectKey : null),
+      jiraEnabled: bool(jiraEnabled, existing ? existing.jiraEnabled : false),
+    };
+    if (jira.jiraSiteUrl) {
+      if (!isValidJiraSiteUrl(jira.jiraSiteUrl)) {
+        return res.status(400).json({ message: 'Jira site URL must be https://<your-site>.atlassian.net' });
+      }
+      jira.jiraSiteUrl = normalizeJiraSiteUrl(jira.jiraSiteUrl);
+    }
+    if (jira.jiraProjectKey && !/^[A-Z][A-Z0-9_]{0,9}$/.test(jira.jiraProjectKey)) {
+      return res.status(400).json({ message: 'Jira project key must be uppercase letters/digits (e.g. SEC)' });
+    }
+    if (jira.jiraEnabled && !(jira.jiraSiteUrl && jira.jiraEmail && jira.jiraApiToken && jira.jiraProjectKey)) {
+      return res.status(400).json({ message: 'Jira cannot be enabled without site URL, email, API token, and project key' });
+    }
+
     const data = {
+      ...jira,
       slackWebhookUrl: storedUrl,
       slackEnabled: bool(slackEnabled, existing ? existing.slackEnabled : false),
       emailEnabled: bool(emailEnabled, existing ? existing.emailEnabled : false),
@@ -83,7 +129,7 @@ router.put('/settings', requireOrgRole(['OWNER', 'ADMIN']), validateBody(alertSe
       ? tx.alertSetting.update({ where: { organizationId: req.organizationId }, data })
       : tx.alertSetting.create({ data: { organizationId: req.organizationId, ...data } }));
     await createAuditLog(req.organizationId, req.userId, 'ALERT_SETTINGS_UPDATED', 'ORGANIZATION', String(req.organizationId), {
-      slackEnabled: data.slackEnabled, emailEnabled: data.emailEnabled,
+      slackEnabled: data.slackEnabled, emailEnabled: data.emailEnabled, jiraEnabled: data.jiraEnabled,
     });
     res.json(publicSetting(setting));
   } catch (err) {

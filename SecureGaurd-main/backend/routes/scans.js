@@ -6,12 +6,12 @@ const path = require('path');
 const prisma = require('../prismaClient');
 const authMiddleware = require('../middleware/auth');
 const { authenticateRequest } = require('../middleware/apiKeyAuth');
-const { requireOrgContext, requireOrgRole, createAuditLog } = require('../middleware/rbac');
-const { checkCanTriggerScan } = require('../services/billingService');
+const { requireOrgContext, requireOrgRole } = require('../middleware/rbac');
+const { queueScan } = require('../services/scanTrigger');
 const { fetchPublicSpec, MAX_SPEC_BYTES } = require('../utils/ssrfGuard');
 const { scanAPISpecFile } = require('../utils/apiSpecScanner');
 const { validateBody, validateQuery, scanTriggerSchema, apiSpecSchema, zPagination, parseIdParam } = require('../utils/validation');
-const { enqueueScan, getQueueStats } = require('../queues/scanQueue');
+const { getQueueStats } = require('../queues/scanQueue');
 const cache = require('../utils/cache');
 // SEC-31: Scan/Vulnerability/Sbom/CustomRule/Repository are RLS tables.
 // Plain handlers run through withRequestOrgContext (tx replaces prisma).
@@ -197,72 +197,10 @@ const scanTriggerLimiter = rateLimit({
 router.post('/trigger', scanTriggerLimiter, requireOrgRole(['OWNER', 'ADMIN', 'DEVELOPER']), validateBody(scanTriggerSchema), async (req, res) => {
   // validateBody(scanTriggerSchema) already proved repositoryId a positive
   // integer; it arrives here as a number, never "12abc".
-  const { repositoryId } = req.body;
-
   try {
-    // Entitlement Check: Monthly Scan Limit (own short RLS context —
-    // the limit counts are tenant-table reads and must not run free).
-    const limitCheck = await withRequestOrgContext(req, (tx) => checkCanTriggerScan(req.organizationId, tx));
-    if (!limitCheck.allowed) {
-      await createAuditLog(
-        req.organizationId,
-        req.userId,
-        'USAGE_LIMIT_REACHED',
-        'ORGANIZATION',
-        String(req.organizationId),
-        { resource: 'SCAN', limit: limitCheck.usage?.limit }
-      );
-      return res.status(403).json({
-        error: limitCheck.reason,
-        message: limitCheck.message,
-        usage: limitCheck.usage
-      });
-    }
-
-    // Verify repo belongs to active organization
-    const repo = await withRequestOrgContext(req, (tx) => tx.repository.findFirst({
-      where: { id: parseInt(repositoryId), organizationId: req.organizationId },
-    }));
-    if (!repo) return res.status(404).json({ message: 'Repository not found in active organization' });
-
-    // Create the queued scan row first — the worker picks it up by id and
-    // moves it queued → running → completed/failed. The row is the poll
-    // handle: GET /api/scans/:id is what the dashboard already polls.
-    const scan = await withRequestOrgContext(req, (tx) => tx.scan.create({
-      data: {
-        userId: req.userId,
-        organizationId: req.organizationId,
-        repositoryId: repo.id,
-        status: 'queued',
-        branch: 'main',
-      },
-    }));
-    await createAuditLog(
-      req.organizationId,
-      req.userId,
-      'SCAN_QUEUED',
-      'SCAN',
-      String(scan.id),
-      { repoName: repo.name }
-    );
-
-    // Enqueue: the worker resolves the repo source (clone/local path),
-    // scans, classifies, persists findings + SBOM, and invalidates the
-    // cache on completion. A clone/resolve failure marks the scan
-    // 'failed' in the worker — the trigger itself only fails if the job
-    // cannot be queued at all.
-    try {
-      await enqueueScan({ scanId: scan.id, organizationId: req.organizationId, userId: req.userId, repositoryId: repo.id });
-    } catch (queueErr) {
-      console.error('Error queueing scan:', queueErr);
-      await withRequestOrgContext(req, (tx) => tx.scan.update({
-        where: { id: scan.id },
-        data: { status: 'failed', completedAt: new Date(), errorMessage: 'Scan could not be queued. Please try again.' },
-      }));
-      return res.status(503).json({ message: 'Scan could not be queued. Please try again.', scanId: scan.id });
-    }
-
-    return res.status(202).json({ scan, message: `Scan queued. Poll GET /api/scans/${scan.id} for progress.` });
+    const result = await queueScan({ req, repositoryId: req.body.repositoryId });
+    if (result.status !== 202) return res.status(result.status).json(result.body);
+    return res.status(202).json({ scan: result.scan, message: `Scan queued. Poll GET /api/scans/${result.scan.id} for progress.` });
   } catch (err) {
     console.error('Error queueing scan:', err);
     res.status(500).json({ message: 'Server error' });

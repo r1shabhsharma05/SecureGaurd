@@ -219,6 +219,8 @@ Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnera
 - [SecureGaurd-main/README.md](SecureGaurd-main/README.md) — full technical docs: setup, deployment, verification, security checklist.
 - [SecureGaurd-main/docs/production-readiness-report.md](SecureGaurd-main/docs/production-readiness-report.md) — readiness review.
 - [SecureGaurd-main/docs/OAUTH_SSO.md](SecureGaurd-main/docs/OAUTH_SSO.md) — SSO/OIDC setup.
+- [SecureGaurd-main/docs/CI_INTEGRATION.md](SecureGaurd-main/docs/CI_INTEGRATION.md) — CI pipeline integration (Jenkins/CircleCI/GitHub Actions via API key, not native plugins).
+- [SecureGaurd-main/docs/JIRA_INTEGRATION.md](SecureGaurd-main/docs/JIRA_INTEGRATION.md) — Jira issue creation on scan completion (implemented + unit-tested; live verification pending owner Jira credentials).
 - [SecureGaurd-main/docs/ON_PREM.md](SecureGaurd-main/docs/ON_PREM.md) — self-hosting.
 - [SecureGaurd-main/docs/BACKUP_AND_RESTORE.md](SecureGaurd-main/docs/BACKUP_AND_RESTORE.md) — backup procedure.
 - [SecureGaurd-main/docs/severity-ranker.md](SecureGaurd-main/docs/severity-ranker.md) — ranker design and upgrade path.

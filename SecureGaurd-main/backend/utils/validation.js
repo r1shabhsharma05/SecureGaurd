@@ -88,6 +88,18 @@ const scanTriggerSchema = z.object({
   repositoryId: zIntId,
 });
 
+// CI integration: same trigger, plus the severity threshold the pipeline
+// verdict fails on. failOn is echoed back in the status URL so a pipeline
+// only has to poll one link.
+const ciScanSchema = z.object({
+  repositoryId: zIntId,
+  failOn: z.enum(['critical', 'high', 'medium', 'low']).default('high'),
+});
+
+const ciVerdictQuerySchema = z.looseObject({
+  failOn: z.enum(['critical', 'high', 'medium', 'low']).default('high'),
+});
+
 // Auth (Day 6, SEC-18 / SEC-22): the shared library now covers the auth
 // routes too. Each schema mirrors the inline check it replaces — same
 // 400, same boundary — so wiring it in changes no accepted input, only
@@ -174,6 +186,11 @@ const alertSettingsSchema = z.looseObject({
   emailEnabled: z.boolean().optional(),
   notifyOnScanComplete: z.boolean().optional(),
   notifyOnNewCritical: z.boolean().optional(),
+  jiraSiteUrl: z.string().nullish(),
+  jiraEmail: z.string().nullish(),
+  jiraApiToken: z.string().nullish(),
+  jiraProjectKey: z.string().nullish(),
+  jiraEnabled: z.boolean().optional(),
 });
 
 const alertTestSchema = z.looseObject({
@@ -342,6 +359,8 @@ module.exports = {
   zPagination,
   contactSchema,
   scanTriggerSchema,
+  ciScanSchema,
+  ciVerdictQuerySchema,
   registerSchema,
   loginSchema,
   emailOnlySchema,

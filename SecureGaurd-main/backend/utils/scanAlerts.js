@@ -10,6 +10,7 @@ const prisma = require('../prismaClient');
 const { decrypt } = require('./cryptoUtils');
 const { sendMail, isMailConfigured } = require('./mailer');
 const { isValidSlackWebhookUrl, maskWebhookUrl, buildSlackPayload, buildEmailAlert } = require('./alertPayload');
+const { dispatchJiraIssues } = require('./jira');
 
 // SEC-31: AlertLog/AlertSetting/Organization(Membership) are RLS tables.
 // Callers inside an RLS transaction pass tx; without one the plain client
@@ -75,6 +76,15 @@ async function dispatchScanAlerts({ organizationId, scan, repository, tx = null 
     return results;
   }
   if (!setting) return results;
+
+  // Jira runs regardless of the slack/email event gate below: issue
+  // creation is its own opt-in (jiraEnabled), deduped by label.
+  try {
+    const jiraResults = await dispatchJiraIssues({ organizationId, scan, repository, setting, db, logAttempt });
+    results.push(...jiraResults);
+  } catch (err) {
+    console.error('[scanAlerts] jira dispatch failed:', err.message);
+  }
 
   const criticalCount = scan.criticalCount || 0;
   const event = criticalCount > 0 && setting.notifyOnNewCritical
