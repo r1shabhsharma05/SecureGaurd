@@ -1,7 +1,7 @@
 # SecureGaurd — Production Readiness Report (Day 20)
 
 > **Dated record (2026-12-03).** Numbers below are as of program end.
-> Current status (gate 30/12/1/3, SEC-31 closed, SEC-03 open, NO-GO):
+> Current status (gate 31/12/0/3, SEC-31 and SEC-03 closed 2026-12-20, still NO-GO for production):
 > [`docs/STATUS.md`](STATUS.md).
 
 **Date:** 2026-12-03 (Day 20, program end)

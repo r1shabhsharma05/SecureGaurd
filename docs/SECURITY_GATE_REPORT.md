@@ -1,10 +1,10 @@
 # SecureGaurd — Security Gate Report (Day 7 gate, re-verified 2026-11-20)
 
 **Date:** 2026-11-20 (Day 7 of the 20-day program)
-**Verdict: GATE NOT PASSED** (NO-GO; SEC-03 remains FAIL)
-**Checklist:** `docs/SECURITY_HARDENING_CHECKLIST.md` — 30 PASS / 12 PARTIAL /
-1 FAIL / 0 BLOCKED / 3 NOT APPLICABLE (46 items; SEC-31 crossed to PASS
-2026-12-20, see its section; counts below this header are the dated
+**Verdict: GATE NOT PASSED for production** (NO-GO on PARTIALs + staging hosting; zero FAIL)
+**Checklist:** `docs/SECURITY_HARDENING_CHECKLIST.md` — 31 PASS / 12 PARTIAL /
+0 FAIL / 0 BLOCKED / 3 NOT APPLICABLE (46 items; SEC-31 and SEC-03 crossed to PASS
+2026-12-20, see their sections; counts below this header are the dated
 historical record) — **five items crossed
 since the 24/15/4/3 recount**: SEC-13 (0 OSV findings, Day 10),
 SEC-18 + SEC-22 (strict id params, Day 11 commit `b36b839`), SEC-34
@@ -57,9 +57,16 @@ origin. No probe accounts created.
 
 ---
 
-## Why the gate does NOT pass — the remaining FAIL (SEC-03, owner-gated); SEC-31 closed 2026-12-20
+## Why the gate does NOT pass for production — 12 PARTIALs + staging hosting; zero FAIL (SEC-03 and SEC-31 closed 2026-12-20)
 
-### SEC-03 — Secrets in git history (FAIL)
+### SEC-03 — Secrets in git history (PASS, closed 2026-12-20)
+**Closure evidence (2026-12-20):** both leaked credentials are dead —
+the JWT secret was rotated 2026-11-08, and the legacy MongoDB user
+`glanexus_admin` was deleted in Atlas along with its paused
+`gla-nexus` cluster (the app runs on Supabase PostgreSQL; MongoDB was
+never used by SecureGaurd). Residual: the dead values remain visible
+in git history; the owner declined a history rewrite, so they are
+inert but not erased. The dated record below is kept as history.
 Commit `e1e3dc9` (2026-04-16) committed `backend/.env` with a real
 `JWT_SECRET` (rotated 2026-11-08) and a dev MongoDB credential
 (`glanexus_admin`). Forks check done (0 forks).

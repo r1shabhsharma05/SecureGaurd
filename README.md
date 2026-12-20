@@ -41,7 +41,7 @@ Every number here is traceable to an artifact in this repo — see [Verified num
 | Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` first-pass accuracy 0.9556 on a 45-finding random-split test (8 real; not repo-split, not production proof — see [`docs/STATUS.md`](docs/STATUS.md)) — `SecureGaurd-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
 | Ranker quality measured, not asserted | Spearman ρ 0.9446 held-out (labels are heuristic `v0`, disclosed below) — `SecureGaurd-main/backend/services/severity-ranker/severity_metadata.json` |
 | Custom rules fire on a real repo | 4 CUSTOM findings on a live NodeGoat scan (108 files); 13/13 unit + 29/29 live verification suites |
-| Gate not passed, NO-GO | 30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A (SEC-31 closed 2026-12-20; SEC-03 open) — [`docs/FINAL_AUDIT_REPORT.md`](docs/FINAL_AUDIT_REPORT.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
+| Gate: zero FAIL, still NO-GO for production | 31 PASS / 12 PARTIAL / 0 FAIL / 3 N/A (SEC-31 and SEC-03 both closed 2026-12-20; 12 PARTIALs + staging hosting remain) — [`docs/STATUS.md`](docs/STATUS.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
 | Deployment is up | Frontend, backend and classifier probed 200 on 3 Dec 2026; live app linked above |
 
 ![SecureGaurd scan flow — connect a repo, scan it, apply custom rules, triage with ML, fix ranked findings](docs/scan-flow-animated.svg)
