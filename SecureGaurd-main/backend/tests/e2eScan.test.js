@@ -13,7 +13,7 @@
 // path must keep the finding REAL/open. This is not browser E2E and it
 // proves nothing about production Postgres/RLS behaviour.
 //
-// Run: node --test backend/tests/e2eScan.test.js (from SecureGaurd-main)
+// Run: node --test backend/tests/e2eScan.test.js (from SecureGuard-main)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

@@ -11,7 +11,7 @@
 //     every open finding to Node just to count severities.
 // Offline: no Redis, no Postgres (prisma stubbed like rbac.test.js).
 // Run: node --test backend/tests/perfFixes.test.js
-//   from SecureGaurd-main.
+//   from SecureGuard-main.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

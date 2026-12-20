@@ -4,7 +4,7 @@ const BASE_URL = 'http://localhost:5000';
 const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_key_secureguard_change_me';
 
 async function runSecurityTests() {
-  console.log('--- SecureGaurd Automated Security Audit Verification ---');
+  console.log('--- SecureGuard Automated Security Audit Verification ---');
   let passed = 0;
   let total = 0;
 

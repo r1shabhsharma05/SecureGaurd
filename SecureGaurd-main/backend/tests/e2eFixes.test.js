@@ -2,7 +2,7 @@
 
 // E2E fix-batch regressions (19 Nov 2026). Offline: no Redis, no Postgres.
 // Run: node --test backend/tests/e2eFixes.test.js
-//   from SecureGaurd-main.
+//   from SecureGuard-main.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

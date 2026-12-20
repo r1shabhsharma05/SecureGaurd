@@ -1,6 +1,6 @@
 // Regression tests for the audit finding "rule-based AI fix returns the
 // original vulnerable code as the fix when its narrow regex does not
-// match" (SecureGaurd-main/backend/utils/aiFixEngine.js).
+// match" (SecureGuard-main/backend/utils/aiFixEngine.js).
 // Run: node --test tests/aiFixEngine.test.js (no DB, no network, no keys).
 const test = require('node:test');
 const assert = require('node:assert/strict');

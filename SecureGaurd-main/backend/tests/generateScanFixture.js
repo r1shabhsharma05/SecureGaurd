@@ -12,7 +12,7 @@
 // (AKIAIOSFODNN7EXAMPLE) and the password is a placeholder. Never replace
 // them with real credentials.
 //
-// Usage (from SecureGaurd-main):
+// Usage (from SecureGuard-main):
 //   SCAN_LOCAL_BASE=/path/to/scan-fixtures \
 //     node backend/tests/generateScanFixture.js [--force]
 //   node backend/tests/generateScanFixture.js /path/to/small-repo [--force]

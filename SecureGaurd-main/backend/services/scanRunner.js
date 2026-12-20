@@ -120,7 +120,7 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
     }
 
     // Scan the CONNECTED repository's own tree (clone/path resolution),
-    // never SecureGaurd's own checkout. No reachable source → honest failure.
+    // never SecureGuard's own checkout. No reachable source → honest failure.
     try {
       scanTarget = resolveScanTarget(repo);
     } catch (resolveErr) {
@@ -204,7 +204,7 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
       const CLASSIFIER_URL = process.env.FP_CLASSIFIER_URL || "http://localhost:8001";
       const headers = { 'Content-Type': 'application/json' };
       if (process.env.CLASSIFIER_API_KEY) {
-        headers['X-SecureGaurd-Key'] = process.env.CLASSIFIER_API_KEY;
+        headers['X-SecureGuard-Key'] = process.env.CLASSIFIER_API_KEY;
       }
 
       for (let i = 0; i < sastFindings.length; i += BATCH_SIZE) {
@@ -297,7 +297,7 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
       // on every surface diverged. A finding fixed since the last scan is
       // re-inserted (only open rows are skipped), so a regression re-opens.
       // Paths are compared normalised (wrapper segment stripped) and
-      // stored normalised, so "SecureGaurd-main/backend/..." and
+      // stored normalised, so "SecureGuard-main/backend/..." and
       // "backend/..." are one finding, not two.
       const stripPrefixes = [repo.name, `${repo.name}-main`, `${repo.name}-master`];
       const alreadyOpen = await ctx((tx) => tx.vulnerability.findMany({

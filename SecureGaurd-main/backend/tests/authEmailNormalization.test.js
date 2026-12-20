@@ -7,7 +7,7 @@
 // a case-insensitive fallback. Offline: same in-memory prisma stub and
 // stubbed Brevo fetch as authVerification.test.js. Run:
 //   node --test backend/tests/authEmailNormalization.test.js
-// from SecureGaurd-main. (Separate file because the shared authLimiter
+// from SecureGuard-main. (Separate file because the shared authLimiter
 // budget is 10 requests per IP — authVerification.test.js already uses
 // all 10, and node:test runs each file in its own process.)
 

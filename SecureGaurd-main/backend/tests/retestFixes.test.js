@@ -3,7 +3,7 @@
 // Re-test fix-batch regressions (19 Nov 2026, afternoon E2E re-test).
 // Offline: no Redis, no Postgres.
 // Run: node --test backend/tests/retestFixes.test.js
-//   from SecureGaurd-main.
+//   from SecureGuard-main.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -36,12 +36,12 @@ test('partitionFindings splits fresh from matched with existing ids', () => {
 });
 
 test('path variants of the same file dedupe (wrapper prefix, slashes, ./)', () => {
-  const stripPrefixes = ['SecureGaurd', 'SecureGaurd-main', 'SecureGaurd-master'];
+  const stripPrefixes = ['SecureGuard', 'SecureGuard-main', 'SecureGuard-master'];
   const open = [
     { id: 27, ruleId: 'SQLI', filePath: 'backend/tests/fixtures/sqli_variants.js', lineStart: 35 },
   ];
   const findings = [
-    { ruleId: 'SQLI', filePath: 'SecureGaurd-main/backend/tests/fixtures/sqli_variants.js', lineStart: 35 },
+    { ruleId: 'SQLI', filePath: 'SecureGuard-main/backend/tests/fixtures/sqli_variants.js', lineStart: 35 },
     { ruleId: 'SQLI', filePath: './backend/tests/fixtures/sqli_variants.js', lineStart: 35 },
     { ruleId: 'SQLI', filePath: 'backend\\tests\\fixtures\\sqli_variants.js', lineStart: 35 },
   ];
@@ -52,11 +52,11 @@ test('path variants of the same file dedupe (wrapper prefix, slashes, ./)', () =
 });
 
 test('normalizePath only strips a named wrapper segment', () => {
-  assert.equal(normalizePath('SecureGaurd-main/backend/a.js', ['SecureGaurd-main']), 'backend/a.js');
-  assert.equal(normalizePath('frontend/src/a.js', ['SecureGaurd-main']), 'frontend/src/a.js');
+  assert.equal(normalizePath('SecureGuard-main/backend/a.js', ['SecureGuard-main']), 'backend/a.js');
+  assert.equal(normalizePath('frontend/src/a.js', ['SecureGuard-main']), 'frontend/src/a.js');
   assert.equal(normalizePath('backend/a.js', []), 'backend/a.js');
   // A bare filename is never stripped into nothing.
-  assert.equal(normalizePath('SecureGaurd-main', ['SecureGaurd-main']), 'SecureGaurd-main');
+  assert.equal(normalizePath('SecureGuard-main', ['SecureGuard-main']), 'SecureGuard-main');
 });
 
 // ── Health score: severity mix, not saturating absolute counts ────────

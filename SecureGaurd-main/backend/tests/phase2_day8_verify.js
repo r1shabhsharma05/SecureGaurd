@@ -73,7 +73,7 @@ test('contact: filled honeypot reported as honeypot', () => {
 
 test('recipient: CONTACT_EMAIL wins; EMAIL_FROM fallback; null when none', () => {
   assert.strictEqual(resolveContactRecipient({ CONTACT_EMAIL: 'inbox@example.com', EMAIL_FROM: 'sender@example.com' }), 'inbox@example.com');
-  assert.strictEqual(resolveContactRecipient({ EMAIL_FROM: 'SecureGaurd <sender@example.com>' }), 'sender@example.com');
+  assert.strictEqual(resolveContactRecipient({ EMAIL_FROM: 'SecureGuard <sender@example.com>' }), 'sender@example.com');
   assert.strictEqual(resolveContactRecipient({ EMAIL_FROM: 'sender@example.com' }), 'sender@example.com');
   assert.strictEqual(resolveContactRecipient({}), null);
   assert.strictEqual(resolveContactRecipient({ EMAIL_FROM: 'no-reply@localhost' }), null);

@@ -1,6 +1,6 @@
 'use strict';
 // Scan performance harness — measures the REAL trigger path end to end.
-// Run from SecureGaurd-main:
+// Run from SecureGuard-main:
 //   SCAN_LOCAL_BASE=/home/hatch/workspace/tmp-work/scan-fixtures \
 //   node backend/tests/scanPerfHarness.js [before|after] [single|concurrent<N>|cache]
 //

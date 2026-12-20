@@ -11,7 +11,7 @@
 // DELETE confirmation still 400s. Offline: same in-memory prisma stub
 // and stubbed Brevo fetch as authEmailNormalization.test.js. Run:
 //   node --test backend/tests/authValidation.test.js
-// from SecureGaurd-main. (Separate file because the shared authLimiter
+// from SecureGuard-main. (Separate file because the shared authLimiter
 // budget is 10 requests per IP — authVerification.test.js and
 // authEmailNormalization.test.js already use all 10 in their processes.)
 

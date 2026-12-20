@@ -8,7 +8,7 @@
 // integer. These tests pin that behaviour with literals. Pure unit
 // tests: no DB, no network, no secrets. Run:
 //   node --test backend/tests/validationParams.test.js
-// from SecureGaurd-main.
+// from SecureGuard-main.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');

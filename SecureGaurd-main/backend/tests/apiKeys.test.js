@@ -2,7 +2,7 @@
 
 // API key management regressions (19 Nov 2026). Offline: no Redis, no Postgres.
 // Run: node --test backend/tests/apiKeys.test.js
-//   from SecureGaurd-main.
+//   from SecureGuard-main.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const crypto = require('node:crypto');

@@ -3,7 +3,7 @@
 // Re-test #2 fix-batch regressions (19 Nov 2026, evening E2E re-test).
 // Offline: no Redis, no Postgres.
 // Run: node --test backend/tests/retest2Fixes.test.js
-//   from SecureGaurd-main.
+//   from SecureGuard-main.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
@@ -119,7 +119,7 @@ test('dashboard loads its five data sets in parallel', () => {
 test('auth guards render a loading screen, not a black page', () => {
   const app = readSrc('src/App.tsx');
   assert.doesNotMatch(app, /if \(loading\) return null;/);
-  assert.match(app, /Loading SecureGaurd/);
+  assert.match(app, /Loading SecureGuard/);
 });
 
 test('vuln search matches displayed IDs (V-0068)', () => {

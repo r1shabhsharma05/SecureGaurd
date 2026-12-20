@@ -13,7 +13,7 @@
 // suggestion-only rule must still keep the finding open and visible,
 // with the verdict attached as ml_prediction. Only a human triages.
 //
-// Run: node --test backend/tests/e2eScan.test.js (from SecureGaurd-main)
+// Run: node --test backend/tests/e2eScan.test.js (from SecureGuard-main)
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');

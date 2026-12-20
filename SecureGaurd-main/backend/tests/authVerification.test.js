@@ -5,7 +5,7 @@
 // against an in-memory prisma stub (require.cache) and a stubbed Brevo
 // fetch, so no DB, no mail and no network are touched. Run:
 //   node --test backend/tests/authVerification.test.js
-// from SecureGaurd-main.
+// from SecureGuard-main.
 
 const test = require('node:test');
 const assert = require('node:assert/strict');

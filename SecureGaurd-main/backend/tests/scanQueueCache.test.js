@@ -2,7 +2,7 @@
 
 // Scan queue + cache unit tests. Offline: no Redis, no Postgres.
 // Run: node --test backend/tests/scanQueueCache.test.js
-//   from SecureGaurd-main.
+//   from SecureGuard-main.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 
