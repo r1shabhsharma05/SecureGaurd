@@ -8,13 +8,17 @@ conflict with this page, this page wins.
 
 **Demo / staging-grade. Not a production launch. Release: NO-GO.**
 
-Security gate: **30 PASS / 12 PARTIAL / 1 FAIL / 3 N/A**
-([gate report](SECURITY_GATE_REPORT.md)). The one remaining FAIL is
-**SEC-03** — credentials committed to git history in April 2026
-(`backend/.env`, commit `e1e3dc9`). The JWT secret was rotated
-2026-11-08 and is dead; a legacy MongoDB user (`glanexus_admin`) still
-has to be deleted in Atlas by the owner, after which history will be
-purged in a coordinated rewrite. Until then the gate does not pass.
+Security gate: **31 PASS / 12 PARTIAL / 0 FAIL / 3 N/A**
+([gate report](SECURITY_GATE_REPORT.md)). **SEC-03 closed
+2026-12-20**: the credentials committed to git history in April 2026
+(`backend/.env`, commit `e1e3dc9`) are both dead — the JWT secret was
+rotated 2026-11-08, and the legacy MongoDB user `glanexus_admin` was
+deleted in Atlas on 2026-12-20 along with its paused `gla-nexus`
+cluster (the app runs on Supabase PostgreSQL; MongoDB was never used
+by SecureGaurd). Residual, stated plainly: the dead values remain
+visible in git history; the owner declined a history rewrite, so the
+values are inert but not erased. No FAIL remains; the 12 PARTIALs and
+staging-grade hosting are why this is still not a production launch.
 
 SEC-31 (tenant isolation) closed 2026-12-20: two-organization
 integration suite (7/7) runs in CI against real PostgreSQL with the
@@ -94,8 +98,8 @@ points here for current state.
 
 ## Known residuals
 
-- SEC-03 open (above) — the gate blocker.
-- No frontend unit tests; auth + browser journey suites await first CI run.
+- SEC-03 dead values remain in git history (above); purge declined by owner.
+- No frontend unit tests; auth (6/6) + browser journey suites green in CI.
 - Classifier is suggestion-only (above); auto-hide returns only after
   independently labeled, repo-split evaluation earns it.
 - Export-feedback 503 under RLS; `User` table without RLS by design.
