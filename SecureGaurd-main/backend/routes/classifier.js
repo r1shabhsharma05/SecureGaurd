@@ -8,7 +8,7 @@ const CLASSIFIER_API_KEY = process.env.CLASSIFIER_API_KEY || '';
 
 const classifierHeaders = {
   'Content-Type': 'application/json',
-  ...(CLASSIFIER_API_KEY ? { 'X-SecureGaurd-Key': CLASSIFIER_API_KEY } : {}),
+  ...(CLASSIFIER_API_KEY ? { 'X-SecureGuard-Key': CLASSIFIER_API_KEY } : {}),
 };
 
 // Helper: fetch from classifier with timeout

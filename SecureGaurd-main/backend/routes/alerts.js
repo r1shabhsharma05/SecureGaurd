@@ -155,7 +155,7 @@ router.post('/test', requireOrgRole(['OWNER', 'ADMIN']), validateBody(alertTestS
         return res.status(400).json({ channel: 'slack', ok: false, error: 'No Slack webhook configured' });
       }
       const url = decrypt(setting.slackWebhookUrl);
-      const outcome = await sendSlackAlert(url, { text: ':white_check_mark: SecureGaurd test alert — your Slack alerts are wired up.' });
+      const outcome = await sendSlackAlert(url, { text: ':white_check_mark: SecureGuard test alert — your Slack alerts are wired up.' });
       await withRequestOrgContext(req, (tx) => tx.alertLog.create({
         data: { organizationId: req.organizationId, channel: 'slack', event: 'test', targetMasked: maskWebhookUrl(url), status: outcome.ok ? 'delivered' : 'failed', error: outcome.ok ? null : `Slack responded ${outcome.status} ${outcome.body}` },
       }));
@@ -170,7 +170,7 @@ router.post('/test', requireOrgRole(['OWNER', 'ADMIN']), validateBody(alertTestS
       await withRequestOrgContext(req, (tx) => tx.alertLog.create({ data: { organizationId: req.organizationId, channel: 'email', event: 'test', targetMasked: user.email, status: 'failed', error: 'No mail transport configured' } }));
       return res.status(502).json({ channel: 'email', ok: false, error: 'Mail is not configured on this server (no Brevo/SMTP transport)' });
     }
-    const providerId = await sendMail({ to: user.email, subject: '[SecureGaurd] Test alert — email alerts are wired up', text: 'This is a SecureGaurd test alert. If you received it, email alerts for your organization are working.' });
+    const providerId = await sendMail({ to: user.email, subject: '[SecureGuard] Test alert — email alerts are wired up', text: 'This is a SecureGuard test alert. If you received it, email alerts for your organization are working.' });
     const delivered = providerId !== false;
     await withRequestOrgContext(req, (tx) => tx.alertLog.create({
       data: { organizationId: req.organizationId, channel: 'email', event: 'test', targetMasked: user.email, status: delivered ? 'delivered' : 'failed', providerId: delivered && providerId !== true ? String(providerId) : null, error: delivered ? null : 'Mail transport refused the message' },

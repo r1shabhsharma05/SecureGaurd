@@ -96,7 +96,7 @@ def main():
         "Content-Type": "application/json",
     }
     if api_key:
-        headers["X-SecureGaurd-Key"] = api_key
+        headers["X-SecureGuard-Key"] = api_key
 
     print(f"[Data Collection] Fetching labeled findings from {url}...")
     req = urllib.request.Request(url, headers=headers)

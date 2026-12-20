@@ -104,7 +104,7 @@ router.post('/contact', contactLimiter, requireTurnstile(), validateBody(contact
     });
   }
   const { name, email, subject, message } = checked.value;
-  const mailSubject = `SecureGaurd contact${subject ? `: ${subject}` : ''} — from ${name}`;
+  const mailSubject = `SecureGuard contact${subject ? `: ${subject}` : ''} — from ${name}`;
   try {
     const providerId = await sendMail({
       to: recipient,

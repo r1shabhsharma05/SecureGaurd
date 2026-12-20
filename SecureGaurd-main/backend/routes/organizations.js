@@ -746,12 +746,12 @@ router.post('/:organizationId/invitations', requireOrgContext, requireOrgRole(['
       const inviterName = inviter
         ? `${inviter.firstName || ''} ${inviter.lastName || ''}`.trim() || inviter.email
         : 'A team member';
-      const orgName = req.organization ? req.organization.name : 'SecureGaurd';
+      const orgName = req.organization ? req.organization.name : 'SecureGuard';
       const mailResult = await sendMail({
         to: cleanEmail,
-        subject: `${inviterName} invited you to join ${orgName} on SecureGaurd`,
-        text: `${inviterName} has invited you to join the "${orgName}" organization on SecureGaurd as ${targetRole}.\n\nAccept the invitation here: ${invitationUrl}\n\nThis invitation expires in 7 days. If you were not expecting this invitation, you can ignore this email.`,
-        html: `<p>${inviterName} has invited you to join the "<strong>${orgName}</strong>" organization on SecureGaurd as <strong>${targetRole}</strong>.</p><p><a href="${invitationUrl}">Accept the invitation</a></p><p>This invitation expires in 7 days. If you were not expecting this invitation, you can ignore this email.</p>`
+        subject: `${inviterName} invited you to join ${orgName} on SecureGuard`,
+        text: `${inviterName} has invited you to join the "${orgName}" organization on SecureGuard as ${targetRole}.\n\nAccept the invitation here: ${invitationUrl}\n\nThis invitation expires in 7 days. If you were not expecting this invitation, you can ignore this email.`,
+        html: `<p>${inviterName} has invited you to join the "<strong>${orgName}</strong>" organization on SecureGuard as <strong>${targetRole}</strong>.</p><p><a href="${invitationUrl}">Accept the invitation</a></p><p>This invitation expires in 7 days. If you were not expecting this invitation, you can ignore this email.</p>`
       });
       mailSent = mailResult !== false;
       mailMessageId = typeof mailResult === 'string' ? mailResult : null;

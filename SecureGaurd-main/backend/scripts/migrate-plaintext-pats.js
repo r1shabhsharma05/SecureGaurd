@@ -34,7 +34,7 @@
  *                    (wrong key / tampered); left untouched and reported
  *                    (operator must ask the user to reconnect).
  *
- * USAGE (run from SecureGaurd-main/backend, with backend/.env present)
+ * USAGE (run from SecureGuard-main/backend, with backend/.env present)
  * ---------------------------------------------------------------------
  *   node scripts/migrate-plaintext-pats.js --self-test
  *       # offline self-test, no DB, no .env needed (generates a throwaway

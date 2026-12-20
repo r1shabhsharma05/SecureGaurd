@@ -1,7 +1,7 @@
 @echo off
-title SecureGaurd — FP Classifier Service
+title SecureGuard — FP Classifier Service
 echo ============================================================
-echo  SecureGaurd FP Classifier — Starting on port 8001
+echo  SecureGuard FP Classifier — Starting on port 8001
 echo ============================================================
 cd /d "%~dp0"
 

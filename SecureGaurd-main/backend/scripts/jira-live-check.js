@@ -30,8 +30,8 @@ async function main() {
   const finding = {
     id: 0,
     severity: 'high',
-    title: 'SecureGaurd live integration check',
-    description: 'Created by jira-live-check.js to verify the SecureGaurd Jira integration end to end. Safe to close.',
+    title: 'SecureGuard live integration check',
+    description: 'Created by jira-live-check.js to verify the SecureGuard Jira integration end to end. Safe to close.',
     filePath: 'live-check',
     lineStart: 0,
     ruleId: 'LIVE-CHECK',

@@ -24,7 +24,7 @@
  *   4. neither key decrypts it — leave the row untouched and report it as
  *      UNDECRYPTABLE (operator must ask the user to reconnect).
  *
- * USAGE (run from SecureGaurd-main/backend, with backend/.env present)
+ * USAGE (run from SecureGuard-main/backend, with backend/.env present)
  * ---------------------------------------------------------------------
  *   node scripts/reencrypt-pat-keys.js --dry-run   # report only, no writes
  *   node scripts/reencrypt-pat-keys.js             # perform the migration

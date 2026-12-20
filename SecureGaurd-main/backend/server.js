@@ -122,7 +122,7 @@ app.get('/health', async (req, res) => {
 // remove the env var. The global error handler below captures it.
 if (process.env.SENTRY_TEST_ROUTE === 'enabled') {
   app.get('/api/_test-error', (req, res, next) => {
-    next(new Error('SecureGaurd Sentry test error — ignore'));
+    next(new Error('SecureGuard Sentry test error — ignore'));
   });
 }
 

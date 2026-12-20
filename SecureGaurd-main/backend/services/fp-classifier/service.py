@@ -119,7 +119,7 @@ async def lifespan(app: FastAPI):
 
 # ─── App Setup ─────────────────────────────────────────────────────────────────
 app = FastAPI(
-    title="SecureGaurd FP Suppression Classifier",
+    title="SecureGuard FP Suppression Classifier",
     version=SERVICE_VERSION,
     description="ML-powered False Positive suppression for SAST findings",
     lifespan=lifespan,
@@ -148,7 +148,7 @@ def check_auth(request: Request):
         )
     key = request.headers.get("x-secureguard-key")
     if not key or key != CLASSIFIER_API_KEY:
-        raise HTTPException(status_code=401, detail="Unauthorized — missing or invalid X-SecureGaurd-Key header")
+        raise HTTPException(status_code=401, detail="Unauthorized — missing or invalid X-SecureGuard-Key header")
 
 # ─── Logging Helper ────────────────────────────────────────────────────────────
 def log_prediction(finding_dict: dict, result_dict: dict):
@@ -243,7 +243,7 @@ def health():
     """Health check — no auth required. Reports service + model versions."""
     return {
         "status": "ok",
-        "service": "SecureGaurd FP Classifier",
+        "service": "SecureGuard FP Classifier",
         "version": SERVICE_VERSION,
         "model_version": get_model_version(),
         "model_loaded": os.path.exists(os.path.join(BASE_DIR, "model.joblib")),

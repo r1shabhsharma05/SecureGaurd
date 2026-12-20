@@ -206,9 +206,9 @@ router.post('/register', authLimiter, requireTurnstile(), validateBody(registerS
     try {
       await sendMail({
         to: cleanEmail,
-        subject: 'Verify your SecureGaurd email',
-        text: `Welcome to SecureGaurd. Verify your email address: ${verifyUrl}`,
-        html: `<p>Welcome to SecureGaurd.</p><p><a href="${verifyUrl}">Verify your email address</a></p>`,
+        subject: 'Verify your SecureGuard email',
+        text: `Welcome to SecureGuard. Verify your email address: ${verifyUrl}`,
+        html: `<p>Welcome to SecureGuard.</p><p><a href="${verifyUrl}">Verify your email address</a></p>`,
       });
     } catch (mailErr) {
       console.error('Failed to send verification email:', mailErr);
@@ -285,8 +285,8 @@ router.post('/resend-verification', verifyLimiter, validateBody(emailOnlySchema)
       try {
         await sendMail({
           to: user.email,
-          subject: 'Verify your SecureGaurd email',
-          text: `Verify your SecureGaurd email address: ${verifyUrl}`,
+          subject: 'Verify your SecureGuard email',
+          text: `Verify your SecureGuard email address: ${verifyUrl}`,
           html: `<p><a href="${verifyUrl}">Verify your email address</a></p>`,
         });
       } catch (mailErr) {
@@ -497,9 +497,9 @@ router.post('/forgot-password', resetLimiter, requireTurnstile(), validateBody(e
       try {
         await sendMail({
           to: user.email,
-          subject: 'Reset your SecureGaurd password',
-          text: `Reset your SecureGaurd password (link expires in 1 hour): ${resetUrl}\nOr enter this token in the app: ${resetToken}`,
-          html: `<p>Reset your SecureGaurd password (link expires in 1 hour):</p><p><a href="${resetUrl}">Reset password</a></p>`,
+          subject: 'Reset your SecureGuard password',
+          text: `Reset your SecureGuard password (link expires in 1 hour): ${resetUrl}\nOr enter this token in the app: ${resetToken}`,
+          html: `<p>Reset your SecureGuard password (link expires in 1 hour):</p><p><a href="${resetUrl}">Reset password</a></p>`,
         });
       } catch (mailErr) {
         console.error('Failed to send password reset email:', mailErr);

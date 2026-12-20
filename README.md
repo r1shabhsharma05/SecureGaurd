@@ -1,4 +1,4 @@
-# SecureGaurd
+# SecureGuard
 
 **Application security for code repositories: scan, triage, and fix vulnerabilities with measured, auditable results.**
 
@@ -38,25 +38,25 @@ Every number here is traceable to an artifact in this repo — see [Verified num
 
 | Claim | Evidence |
 |---|---|
-| Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` first-pass accuracy 0.9556 on a 45-finding random-split test (8 real; not repo-split, not production proof — see [`docs/STATUS.md`](docs/STATUS.md)) — `SecureGaurd-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
-| Ranker quality measured, not asserted | Spearman ρ 0.9446 held-out (labels are heuristic `v0`, disclosed below) — `SecureGaurd-main/backend/services/severity-ranker/severity_metadata.json` |
+| Classifier trained/evaluated on real findings | 222 findings (38 real / 184 FP); `v3_real` first-pass accuracy 0.9556 on a 45-finding random-split test (8 real; not repo-split, not production proof — see [`docs/STATUS.md`](docs/STATUS.md)) — `SecureGuard-main/backend/services/fp-classifier/datasets/day8/evaluation_report_v3.json` |
+| Ranker quality measured, not asserted | Spearman ρ 0.9446 held-out (labels are heuristic `v0`, disclosed below) — `SecureGuard-main/backend/services/severity-ranker/severity_metadata.json` |
 | Custom rules fire on a real repo | 4 CUSTOM findings on a live NodeGoat scan (108 files); 13/13 unit + 29/29 live verification suites |
 | Gate: zero FAIL, still NO-GO for production | 31 PASS / 12 PARTIAL / 0 FAIL / 3 N/A (SEC-31 and SEC-03 both closed 2026-12-20; 12 PARTIALs + staging hosting remain) — [`docs/STATUS.md`](docs/STATUS.md), [`docs/RELEASE_CHECKLIST.md`](docs/RELEASE_CHECKLIST.md) |
 | Deployment is up | Frontend, backend and classifier probed 200 on 3 Dec 2026; live app linked above |
 
-![SecureGaurd scan flow — connect a repo, scan it, apply custom rules, triage with ML, fix ranked findings](docs/scan-flow-animated.svg)
+![SecureGuard scan flow — connect a repo, scan it, apply custom rules, triage with ML, fix ranked findings](docs/scan-flow-animated.svg)
 
 ## About
 
-SecureGaurd is an application-security platform built by [Rishabh Sharma](https://github.com/r1shabhsharma05). Connect a GitHub or GitLab repository, run a scan, and get a ranked list of real vulnerabilities — SAST, hardcoded secrets, IaC, API-spec and SBOM — triaged by measured ML models so teams fix what matters first, not noise.
+SecureGuard is an application-security platform built by [Rishabh Sharma](https://github.com/r1shabhsharma05). Connect a GitHub or GitLab repository, run a scan, and get a ranked list of real vulnerabilities — SAST, hardcoded secrets, IaC, API-spec and SBOM — triaged by measured ML models so teams fix what matters first, not noise.
 
 🌐 **Live app:** https://secureguard-main.vercel.app
 
 ## Overview
 
-SecureGaurd is a multi-tenant application-security platform for software teams. Connect a GitHub or GitLab repository, run a scan, and get a ranked list of real vulnerabilities — not noise.
+SecureGuard is a multi-tenant application-security platform for software teams. Connect a GitHub or GitLab repository, run a scan, and get a ranked list of real vulnerabilities — not noise.
 
-Most scanners drown teams in findings. SecureGaurd attacks that problem from three sides:
+Most scanners drown teams in findings. SecureGuard attacks that problem from three sides:
 
 1. **Deep scanning** — AST-based SAST, hardcoded-secret detection, IaC scanning (Terraform, Kubernetes, Docker, CloudFormation), API-spec scanning, and SBOM generation (CycloneDX + SPDX) with NVD enrichment.
 2. **Your own rules** — write custom YAML rules for your codebase; they fire as `CUSTOM-*` findings that no ML model can suppress.
@@ -148,16 +148,16 @@ Every number below is traceable to an artifact in this repo or a recorded live v
 - **SSO/OIDC** — Google, GitHub, GitLab login with PKCE; fail-closed when not configured.
 - **Compliance reports** — PDF reports, CycloneDX/SPDX SBOMs, NVD-enriched findings.
 - **AI remediation** — Gemini-suggested fixes, applied only on analyst confirmation.
-- **On-prem** — Docker Compose package (`SecureGaurd-main/docker-compose.yml`) for self-hosting.
+- **On-prem** — Docker Compose package (`SecureGuard-main/docker-compose.yml`) for self-hosting.
 
 ## Project structure
 
 ```text
-SecureGaurd/
+SecureGuard/
 ├── README.md                        # this file
 ├── docs/
 │   └── scan-flow-animated.svg       # animated scan-flow diagram (SMIL)
-└── SecureGaurd-main/                # canonical application root
+└── SecureGuard-main/                # canonical application root
     ├── src/                         # React 19 + Vite frontend (58 components)
     │   ├── components/              # Dashboard, CustomRulesPage, ComplianceReports, …
     │   ├── context/  services/  config/
@@ -180,7 +180,7 @@ SecureGaurd/
 Prerequisites: Node.js 20+, PostgreSQL, Python 3.11+ (only for the classifier service).
 
 ```bash
-cd SecureGaurd-main
+cd SecureGuard-main
 npm install
 npm install --prefix backend
 cp backend/.env.example backend/.env   # fill with local values; never commit .env
@@ -196,7 +196,7 @@ npm run dev --prefix backend # Express API → http://localhost:5000
 
 `GET http://localhost:5000/health` returns a readiness response. Verify with `npm run lint`, `npm run build`, and `npm test --prefix backend` (unit suite plus one API-level end-to-end scan test).
 
-**Deploy:** frontend on Vercel with `SecureGaurd-main/` as project root (`VITE_API_URL` → backend URL); backend on Render from `render.yaml` (set `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, `WEBHOOK_SECRET`, `FRONTEND_URL` in the dashboard). Full deployment steps: [`SecureGaurd-main/README.md`](SecureGaurd-main/README.md).
+**Deploy:** frontend on Vercel with `SecureGuard-main/` as project root (`VITE_API_URL` → backend URL); backend on Render from `render.yaml` (set `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, `WEBHOOK_SECRET`, `FRONTEND_URL` in the dashboard). Full deployment steps: [`SecureGuard-main/README.md`](SecureGuard-main/README.md).
 
 ## Current status & known limits
 
@@ -216,16 +216,16 @@ Update (20 Dec 2026): [`SECURITY.md`](SECURITY.md) now documents private vulnera
 
 ## Docs
 
-- [SecureGaurd-main/README.md](SecureGaurd-main/README.md) — full technical docs: setup, deployment, verification, security checklist.
-- [SecureGaurd-main/docs/production-readiness-report.md](SecureGaurd-main/docs/production-readiness-report.md) — readiness review.
-- [SecureGaurd-main/docs/OAUTH_SSO.md](SecureGaurd-main/docs/OAUTH_SSO.md) — SSO/OIDC setup.
-- [SecureGaurd-main/docs/CI_INTEGRATION.md](SecureGaurd-main/docs/CI_INTEGRATION.md) — CI pipeline integration (Jenkins/CircleCI/GitHub Actions via API key, not native plugins).
-- [SecureGaurd-main/docs/JIRA_INTEGRATION.md](SecureGaurd-main/docs/JIRA_INTEGRATION.md) — Jira issue creation on scan completion (implemented + unit-tested; live verification pending owner Jira credentials).
-- [SecureGaurd-main/docs/ON_PREM.md](SecureGaurd-main/docs/ON_PREM.md) — self-hosting.
-- [SecureGaurd-main/docs/BACKUP_AND_RESTORE.md](SecureGaurd-main/docs/BACKUP_AND_RESTORE.md) — backup procedure.
-- [SecureGaurd-main/docs/severity-ranker.md](SecureGaurd-main/docs/severity-ranker.md) — ranker design and upgrade path.
-- [SecureGaurd-main/LIMITATIONS.md](SecureGaurd-main/LIMITATIONS.md) — known ML/AST limitations and mitigations.
-- [SecureGaurd-main/project_status.md](SecureGaurd-main/project_status.md) — true final state of the Phase 2+3 program.
+- [SecureGuard-main/README.md](SecureGuard-main/README.md) — full technical docs: setup, deployment, verification, security checklist.
+- [SecureGuard-main/docs/production-readiness-report.md](SecureGuard-main/docs/production-readiness-report.md) — readiness review.
+- [SecureGuard-main/docs/OAUTH_SSO.md](SecureGuard-main/docs/OAUTH_SSO.md) — SSO/OIDC setup.
+- [SecureGuard-main/docs/CI_INTEGRATION.md](SecureGuard-main/docs/CI_INTEGRATION.md) — CI pipeline integration (Jenkins/CircleCI/GitHub Actions via API key, not native plugins).
+- [SecureGuard-main/docs/JIRA_INTEGRATION.md](SecureGuard-main/docs/JIRA_INTEGRATION.md) — Jira issue creation on scan completion (implemented + unit-tested; live verification pending owner Jira credentials).
+- [SecureGuard-main/docs/ON_PREM.md](SecureGuard-main/docs/ON_PREM.md) — self-hosting.
+- [SecureGuard-main/docs/BACKUP_AND_RESTORE.md](SecureGuard-main/docs/BACKUP_AND_RESTORE.md) — backup procedure.
+- [SecureGuard-main/docs/severity-ranker.md](SecureGuard-main/docs/severity-ranker.md) — ranker design and upgrade path.
+- [SecureGuard-main/LIMITATIONS.md](SecureGuard-main/LIMITATIONS.md) — known ML/AST limitations and mitigations.
+- [SecureGuard-main/project_status.md](SecureGuard-main/project_status.md) — true final state of the Phase 2+3 program.
 
 ## License
 

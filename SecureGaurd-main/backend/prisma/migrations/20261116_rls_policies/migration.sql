@@ -1,5 +1,5 @@
 -- ============================================================================
--- SecureGaurd RLS migration — 20261116_rls_policies
+-- SecureGuard RLS migration — 20261116_rls_policies
 -- SEC-31 (FAIL, Medium): Row Level Security. SEC-33: AuditLog append-only.
 --
 -- WHAT THIS DOES

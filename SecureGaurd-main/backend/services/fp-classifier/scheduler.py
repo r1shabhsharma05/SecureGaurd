@@ -1,5 +1,5 @@
 """
-scheduler.py - Automated Retrain Loop for SecureGaurd FP Classifier
+scheduler.py - Automated Retrain Loop for SecureGuard FP Classifier
 
 Ye script background me chal ke:
   1. Har N ghante me collect_training_data.py chalata hai (naya feedback fetch karta hai)
@@ -84,7 +84,7 @@ def run_retrain_job():
 
 if __name__ == "__main__":
     log.info("=" * 60)
-    log.info("[SCHEDULER] SecureGaurd Retrain Scheduler STARTING")
+    log.info("[SCHEDULER] SecureGuard Retrain Scheduler STARTING")
     log.info(f"   Config: Every {RETRAIN_HOURS}h | Min feedback items: {MIN_FEEDBACK}")
     log.info(f"   Log: {LOG_FILE}")
     log.info("=" * 60)
