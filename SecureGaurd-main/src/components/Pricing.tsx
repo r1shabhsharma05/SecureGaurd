@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion, Variants } from 'framer-motion';
 import { Check, Zap, Building } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import './Pricing.css';
 
 const MotionLink = motion.create(Link);
@@ -73,6 +74,7 @@ const cardVariants: Variants = {
 };
 
 export default function Pricing() {
+  const { user } = useAuth();
   return (
     <section id="pricing" className="pricing-section section-padding">
       <div className="container">
@@ -145,7 +147,7 @@ export default function Pricing() {
                 </ul>
 
                 <MotionLink
-                  to="/signup"
+                  to={user ? "/dashboard" : "/signup"}
                   className={`plan-cta ${plan.popular ? 'plan-cta--primary' : 'plan-cta--ghost'}`}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}

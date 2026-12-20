@@ -190,8 +190,8 @@ export default function Dashboard() {
 
   // Profile name edit — there was no way to fix a name typed wrong at
   // signup short of a database edit (PATCH /api/auth/me is new).
-  const [editFirstName, setEditFirstName] = useState('');
-  const [editLastName, setEditLastName] = useState('');
+  const [editFirstName, setEditFirstName] = useState(user?.firstName ?? '');
+  const [editLastName, setEditLastName] = useState(user?.lastName ?? '');
   const [savingName, setSavingName] = useState(false);
   const [nameError, setNameError] = useState('');
   // Sync the edit fields only when the saved name itself changes, so a
@@ -1197,6 +1197,7 @@ export default function Dashboard() {
                 placeholder={activeNav === 'repos' ? 'Search repos…' : 'Search files, vulns…'} 
                 value={searchQuery}
                 onChange={e => { setSearchQuery(e.target.value); setVulnPage(1); }}
+                onKeyDown={e => { if (e.key === 'Enter' && activeNav !== 'repos' && activeNav !== 'overview' && activeNav !== 'vulndb') setActiveNav('vulndb'); }}
               />
             </div>
             {activeNav === 'overview' && (
@@ -1760,8 +1761,8 @@ export default function Dashboard() {
                         <span className="status-badge status-badge--resolved">Clean Scan</span>
                       )}
                       {s.status === 'failed' && (
-                        <span className="status-badge" style={{ background: 'rgba(239,68,68,0.1)', color: 'var(--accent-red)' }} title={s.errorMessage || 'Scan failed'}>
-                          Scan failed{s.errorMessage ? ` — ${s.errorMessage}` : ''}
+                        <span className="status-badge" style={{ background: 'rgba(239,68,68,0.1)', color: 'var(--accent-red)' }} title="Scan failed — details in server logs">
+                          Scan failed — see server logs
                         </span>
                       )}
                     </td>

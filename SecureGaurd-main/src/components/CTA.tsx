@@ -1,11 +1,13 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Shield } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import './CTA.css';
 
 const MotionLink = motion.create(Link);
 
 export default function CTA() {
+  const { user } = useAuth();
   return (
     <section className="cta-section section-padding">
       <div className="container">
@@ -37,7 +39,7 @@ export default function CTA() {
 
           <div className="cta-actions">
             <MotionLink
-              to="/signup"
+              to={user ? "/dashboard" : "/signup"}
               className="cta-btn-main"
               onMouseMove={(e) => {
                 const { currentTarget, clientX, clientY } = e;

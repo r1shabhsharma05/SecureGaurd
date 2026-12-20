@@ -88,7 +88,7 @@ export default function SbomPage({ selectedRepoId }: { selectedRepoId?: number }
       // the LATEST SBOM for one repo, which hid every other repo's SBOM
       // (and all older scans) with no way to switch. The selector lists
       // every SBOM; a selected repo just pre-selects its newest.
-      const res = await orgFetch('/api/sboms');
+      const res = await orgFetch('/api/sboms', { signal: AbortSignal.timeout(20000) });
       if (res.ok) {
         const data = await res.json();
         const list = Array.isArray(data) ? data : [data];

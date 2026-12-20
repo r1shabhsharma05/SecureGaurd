@@ -111,7 +111,7 @@ test('no native window.confirm call sites remain in the UI', () => {
 
 test('SBOM page loads the org-wide list, not the per-repo latest', () => {
   const page = readSrc('src/components/SbomPage.tsx');
-  assert.match(page, /orgFetch\('\/api\/sboms'\)/);
+  assert.match(page, /orgFetch\('\/api\/sboms'/);
   assert.ok(!page.includes('/api/sboms/repository/'), 'per-repo latest-only endpoint still used');
 });
 

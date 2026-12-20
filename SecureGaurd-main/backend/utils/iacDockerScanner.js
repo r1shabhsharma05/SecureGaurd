@@ -83,7 +83,7 @@ function scanDockerfile(fullPath, relPath) {
 
     // DOCKER-001 Missing USER instruction across whole Dockerfile
     if (!hasUserInstruction && lines.length > 3) {
-      findings.push(createDockerFinding('DOCKER-001', relPath, 1, 'Missing USER instruction in Dockerfile'));
+      findings.push(createDockerFinding('DOCKER-001', relPath, 1, lines.slice(0, 5).join('\n') || 'Missing USER instruction in Dockerfile'));
     }
 
   } catch (err) {

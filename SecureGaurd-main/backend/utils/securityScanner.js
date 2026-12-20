@@ -184,6 +184,8 @@ function scanDirectory(dir, rootDir, findings = [], fileCountRef = { count: 0 },
       item === 'build' ||
       item === '.next' ||
       item === 'prisma' ||
+      item === 'fixtures' ||
+      item === '__fixtures__' ||
       relPath.endsWith('.webp') ||
       relPath.endsWith('.png') ||
       relPath.endsWith('.jpg') ||
