@@ -32,6 +32,7 @@ router.get('/', requireOrgRole(['OWNER', 'ADMIN', 'DEVELOPER', 'AUDITOR']), asyn
   try {
     const sboms = await withRequestOrgContext(req, (tx) => tx.sbom.findMany({
       where: { organizationId: req.organizationId },
+      omit: { spdxDoc: true, cycloneDxDoc: true },
       include: {
         repository: { select: { id: true, name: true, fullName: true, platform: true } },
         scan: { select: { id: true, branch: true, commitSha: true, createdAt: true } }
@@ -207,6 +208,7 @@ router.get('/repository/:repositoryId', requireOrgRole(['OWNER', 'ADMIN', 'DEVEL
   try {
     const sbom = await withRequestOrgContext(req, (tx) => tx.sbom.findFirst({
       where: { repositoryId, organizationId: req.organizationId },
+      omit: { spdxDoc: true, cycloneDxDoc: true },
       include: {
         repository: { select: { id: true, name: true, fullName: true, platform: true } },
         scan: { select: { id: true, branch: true, commitSha: true, createdAt: true } }

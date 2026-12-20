@@ -2163,7 +2163,7 @@ export default function Dashboard() {
                 </button>
               </div>
               <p style={{fontSize:'0.72rem', color:'var(--text-dim)', marginTop:'0.5rem'}}>
-                Webhook URL for auto-scans on push: <code style={{color:'var(--accent-blue)'}}>{apiUrl('/api/integration/webhook/github')}</code>
+                Webhook URL for auto-scans on push: <code style={{color:'var(--accent-blue)'}}>{`${window.location.origin}${apiUrl('/api/integration/webhook/github')}`}</code>
               </p>
             </div>
 

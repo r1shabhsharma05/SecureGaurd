@@ -131,7 +131,7 @@ export default function ProductInsights({ accessToken }: { accessToken: string |
         <>
           <div className="insights-cards">
             <div className="insights-card"><span className="insights-card-value">{totals!.signups}</span><span className="insights-card-label">Signups</span></div>
-            <div className="insights-card"><span className="insights-card-value">{totals!.scansCompleted}</span><span className="insights-card-label">Scans completed</span></div>
+            <div className="insights-card"><span className="insights-card-value">{totals!.scansCompleted}</span><span className="insights-card-label">Scans completed (tracked events, selected range)</span></div>
             <div className="insights-card"><span className="insights-card-value">{totals!.fixesApplied}</span><span className="insights-card-label">AI fixes applied</span></div>
             <div className="insights-card"><span className="insights-card-value">{totals!.pageViews}</span><span className="insights-card-label">Page views</span></div>
             <div className="insights-card"><span className="insights-card-value">{totals!.contactMessages}</span><span className="insights-card-label">Contact messages</span></div>

@@ -104,7 +104,7 @@ export default function CustomRulesPage() {
     setError(null);
     setNotice('');
     try {
-      const res = await orgFetch('/api/custom-rules', { method: 'POST', body: JSON.stringify({ yaml }) });
+      const res = await orgFetch('/api/custom-rules', { method: 'POST', body: JSON.stringify({ yaml }), signal: AbortSignal.timeout(20000) });
       const data = await res.json();
       if (!res.ok) throw new Error(data.message || 'Failed to create rule');
       setRules((prev) => [...prev, data].sort((a, b) => a.ruleId.localeCompare(b.ruleId)));

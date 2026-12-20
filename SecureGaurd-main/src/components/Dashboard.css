@@ -924,7 +924,9 @@
   cursor: pointer;
   transition: var(--transition-smooth);
 }
-.connect-repo-btn:hover { background: #1a6fff; }
+.connect-repo-btn:hover:not(:disabled) { background: #1a6fff; }
+.connect-repo-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+button:disabled { cursor: not-allowed; }
 
 .repos-grid {
   display: grid;

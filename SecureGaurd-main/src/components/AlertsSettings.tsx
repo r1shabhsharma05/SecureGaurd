@@ -122,6 +122,10 @@ export default function AlertsSettings() {
   };
 
   const test = async (channel: 'slack' | 'email') => {
+    if (channel === 'slack' && !setting?.hasSlackWebhook && !slackUrl.trim()) {
+      setError('Add a Slack webhook URL and save settings before sending a test.');
+      return;
+    }
     setTesting(channel);
     setNotice('');
     setError('');
