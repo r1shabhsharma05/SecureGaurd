@@ -1,5 +1,5 @@
 /**
- * SecureGuard PDF Report Generator
+ * SecureGaurd PDF Report Generator
  * 
  * Generates professional multi-page PDF compliance assessment reports using PDFKit.
  */
@@ -19,8 +19,8 @@ function generateCompliancePdf(reportData) {
         margin: 40,
         bufferPages: true,
         info: {
-          Title: `SecureGuard_${reportData.report.framework}_Report_${reportData.report.repositoryName}`,
-          Author: 'SecureGuard Security Platform',
+          Title: `SecureGaurd_${reportData.report.framework}_Report_${reportData.report.repositoryName}`,
+          Author: 'SecureGaurd Security Platform',
           Subject: 'Security Compliance Assessment'
         }
       });
@@ -45,11 +45,11 @@ function generateCompliancePdf(reportData) {
       // ── Header Banner ──
       doc.rect(0, 0, 595.28, 90).fill('#0B0F19');
 
-      // SecureGuard Brand Title
+      // SecureGaurd Brand Title
       doc.fillColor('#FFFFFF')
          .fontSize(22)
          .font('Helvetica-Bold')
-         .text('SecureGuard', 40, 24);
+         .text('SecureGaurd', 40, 24);
 
       doc.fillColor('#9CA3AF')
          .fontSize(10)
@@ -290,7 +290,7 @@ function generateCompliancePdf(reportData) {
         doc.switchToPage(i);
         doc.fillColor('#9CA3AF').fontSize(8).font('Helvetica');
         doc.text(
-          `SecureGuard Security Assessment Report  |  Page ${i + 1} of ${range.count}`,
+          `SecureGaurd Security Assessment Report  |  Page ${i + 1} of ${range.count}`,
           40,
           800,
           { align: 'center', width: 515.28 }

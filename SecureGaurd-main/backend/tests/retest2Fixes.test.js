@@ -119,7 +119,7 @@ test('dashboard loads its five data sets in parallel', () => {
 test('auth guards render a loading screen, not a black page', () => {
   const app = readSrc('src/App.tsx');
   assert.doesNotMatch(app, /if \(loading\) return null;/);
-  assert.match(app, /Loading SecureGuard/);
+  assert.match(app, /Loading SecureGaurd/);
 });
 
 test('vuln search matches displayed IDs (V-0068)', () => {

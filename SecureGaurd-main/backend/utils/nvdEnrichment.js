@@ -128,7 +128,7 @@ async function queryNvd(keyword, fetchImpl = fetch) {
   lastCallAt = Date.now();
   const url = `${NVD_API}?keywordSearch=${encodeURIComponent(keyword)}&resultsPerPage=20`;
   const res = await fetchImpl(url, {
-    headers: { 'User-Agent': 'SecureGuard-ThreatIntel/1.0' },
+    headers: { 'User-Agent': 'SecureGaurd-ThreatIntel/1.0' },
     signal: AbortSignal.timeout(15000),
   });
   if (res.status === 403 || res.status === 429) {

@@ -31,8 +31,8 @@ function scanSummaryText({ repoName, scanId, criticalCount, highCount, mediumCou
 
 function buildSlackPayload({ orgName, repoName, scanId, criticalCount, highCount, mediumCount, lowCount, event }) {
   const title = event === 'new_critical'
-    ? `:rotating_light: SecureGuard: new critical findings in ${repoName}`
-    : `:white_check_mark: SecureGuard scan completed for ${repoName}`;
+    ? `:rotating_light: SecureGaurd: new critical findings in ${repoName}`
+    : `:white_check_mark: SecureGaurd scan completed for ${repoName}`;
   return {
     text: `${title}\nOrganization: ${orgName}\nScan #${scanId} — ${scanSummaryText({ repoName, scanId, criticalCount, highCount, mediumCount, lowCount })}`,
   };
@@ -40,9 +40,9 @@ function buildSlackPayload({ orgName, repoName, scanId, criticalCount, highCount
 
 function buildEmailAlert({ orgName, repoName, scanId, criticalCount, highCount, mediumCount, lowCount, event }) {
   const subject = event === 'new_critical'
-    ? `[SecureGuard] New critical findings in ${repoName} (scan #${scanId})`
-    : `[SecureGuard] Scan #${scanId} completed for ${repoName}`;
-  const text = `${orgName} — ${repoName}\nScan #${scanId} completed.\nFindings: ${scanSummaryText({ repoName, scanId, criticalCount, highCount, mediumCount, lowCount })}.\n${event === 'new_critical' ? 'This scan contains new critical findings — review them in the SecureGuard dashboard.' : ''}`;
+    ? `[SecureGaurd] New critical findings in ${repoName} (scan #${scanId})`
+    : `[SecureGaurd] Scan #${scanId} completed for ${repoName}`;
+  const text = `${orgName} — ${repoName}\nScan #${scanId} completed.\nFindings: ${scanSummaryText({ repoName, scanId, criticalCount, highCount, mediumCount, lowCount })}.\n${event === 'new_critical' ? 'This scan contains new critical findings — review them in the SecureGaurd dashboard.' : ''}`;
   return { subject, text };
 }
 

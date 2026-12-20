@@ -80,7 +80,7 @@ export default function ContactForm() {
     return (
       <div className="contact-sent" role="status">
         <h2>Message sent</h2>
-        <p>Thanks for reaching out — the SecureGuard team will reply to {email.trim()} by email.</p>
+        <p>Thanks for reaching out — the SecureGaurd team will reply to {email.trim()} by email.</p>
       </div>
     );
   }
@@ -118,7 +118,7 @@ export default function ContactForm() {
       <button type="submit" className="contact-submit" disabled={sending}>
         {sending ? 'Sending…' : 'Send message'}
       </button>
-      <p className="contact-note">Messages go to the SecureGuard team inbox and are answered by email.</p>
+      <p className="contact-note">Messages go to the SecureGaurd team inbox and are answered by email.</p>
     </form>
   );
 }

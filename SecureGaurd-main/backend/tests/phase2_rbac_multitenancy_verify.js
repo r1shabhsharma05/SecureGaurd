@@ -1,5 +1,5 @@
 /**
- * SecureGuard Phase 2 Comprehensive Test Suite
+ * SecureGaurd Phase 2 Comprehensive Test Suite
  * 
  * Verifies:
  * 1. Multi-Tenant Organization Isolation (Org A vs Org B)

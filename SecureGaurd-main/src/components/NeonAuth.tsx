@@ -6,12 +6,12 @@ import { trackEvent } from '../utils/analytics';
 import TurnstileWidget, { isTurnstileEnabled } from './TurnstileWidget';
 import './NeonAuth.css';
 
-// Neon Lamp login / signup for SecureGuard — ported from LocalKart's
+// Neon Lamp login / signup for SecureGaurd — ported from LocalKart's
 // NeonAuth (same lamp, cord, colours, sounds, particles, glass card).
-// REAL wiring only: the form submits to SecureGuard's real auth —
+// REAL wiring only: the form submits to SecureGaurd's real auth —
 // AuthContext login()/register() (POST /api/auth/login and
 // /api/auth/register, HTTP-only refresh cookie + /me session restore).
-// SecureGuard pieces that LocalKart did not have, all kept real:
+// SecureGaurd pieces that LocalKart did not have, all kept real:
 //  - First + Last Name on signup (the backend requires both)
 //  - Cloudflare Turnstile on signup when the site key is configured
 //    (the widget renders nothing when it is not; the backend enforces
@@ -62,7 +62,7 @@ export default function NeonAuth({ mode, oauthErrorText, onModeChange, onForgot 
   const [soundOn, setSoundOn] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
 
-  // Form fields (real SecureGuard auth: first + last name on signup)
+  // Form fields (real SecureGaurd auth: first + last name on signup)
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [email, setEmail] = useState('');
@@ -505,7 +505,7 @@ export default function NeonAuth({ mode, oauthErrorText, onModeChange, onForgot 
     playColorSound();
   };
 
-  // ── Login / Register (real SecureGuard auth) ──────────────────────────
+  // ── Login / Register (real SecureGaurd auth) ──────────────────────────
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
@@ -580,9 +580,9 @@ export default function NeonAuth({ mode, oauthErrorText, onModeChange, onForgot 
       <div className="ambient-glow" aria-hidden="true" />
       <canvas className="dust-canvas" ref={canvasRef} aria-hidden="true" />
 
-      <Link className="neon-brand" to="/" aria-label="SecureGuard home">
+      <Link className="neon-brand" to="/" aria-label="SecureGaurd home">
         <span className="neon-brand-badge">S</span>
-        <span>SecureGuard</span>
+        <span>SecureGaurd</span>
       </Link>
 
       <div className="quick-controls">

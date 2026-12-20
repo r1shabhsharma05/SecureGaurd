@@ -35,7 +35,7 @@ export const OAuthCallbackPage: React.FC = () => {
     <div className="auth-container">
       <div className="auth-card glass-card">
         <div className="auth-header">
-          <Link to="/" className="auth-brand">SecureGuard</Link>
+          <Link to="/" className="auth-brand">SecureGaurd</Link>
           <h1 className="auth-title">{failed ? 'Sign-in did not complete' : 'Signing you in…'}</h1>
           <p className="auth-subtitle">
             {failed

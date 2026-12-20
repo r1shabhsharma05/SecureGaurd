@@ -1,5 +1,5 @@
 /**
- * SecureGuard E2E Test Runner
+ * SecureGaurd E2E Test Runner
  * Boots the Express server in-process, runs all E2E tests, then shuts down.
  */
 require('dotenv').config({ path: require('path').resolve(__dirname, '..', '.env') });
@@ -55,7 +55,7 @@ async function get(path, headers = {}) {
 }
 
 async function runAllTests() {
-  console.log('\n══════════ SecureGuard E2E Test Suite ══════════\n');
+  console.log('\n══════════ SecureGaurd E2E Test Suite ══════════\n');
 
   // ─── 1: Signup → onboardingCompleted=false ───
   const s1 = await post('/api/auth/register', USER_A);

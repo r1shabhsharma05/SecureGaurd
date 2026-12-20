@@ -105,7 +105,7 @@ const AuthPage: React.FC<AuthPageProps> = ({ defaultMode }) => {
     }
   };
 
-  // ── Login / Signup: neon lamp design (NeonAuth) with real SecureGuard auth ──
+  // ── Login / Signup: neon lamp design (NeonAuth) with real SecureGaurd auth ──
   // NOTE: this early return MUST stay above the forgot/reset `titles`
   // destructure below — titles only has forgot/reset keys, so destructuring
   // it while mode is login/signup throws and the error boundary swallows
@@ -137,7 +137,7 @@ const AuthPage: React.FC<AuthPageProps> = ({ defaultMode }) => {
 
       <div className="auth-card glass-card">
         <div className="auth-header">
-          <Link to="/" className="auth-brand">SecureGuard</Link>
+          <Link to="/" className="auth-brand">SecureGaurd</Link>
           <h1 className="auth-title">{h}</h1>
           <p className="auth-subtitle">{sub}</p>
         </div>

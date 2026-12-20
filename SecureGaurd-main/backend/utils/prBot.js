@@ -32,25 +32,25 @@ function sanitizeMarkdownInline(value) {
 
 function buildCheckRunPayload({ commitSha, isClean, criticalCount, highCount, reportUrl }) {
   return {
-    name: 'SecureGuard',
+    name: 'SecureGaurd',
     head_sha: commitSha,
     status: 'completed',
     conclusion: isClean ? 'success' : 'failure',
     output: {
-      title: isClean ? 'SecureGuard check passed' : 'SecureGuard found vulnerabilities',
+      title: isClean ? 'SecureGaurd check passed' : 'SecureGaurd found vulnerabilities',
       summary: isClean
-        ? 'No critical or high findings in the latest SecureGuard scan.'
-        : `${criticalCount} critical and ${highCount} high findings in the latest SecureGuard scan.`,
+        ? 'No critical or high findings in the latest SecureGaurd scan.'
+        : `${criticalCount} critical and ${highCount} high findings in the latest SecureGaurd scan.`,
       text: reportUrl
         ? `Latest scan report: ${reportUrl}`
-        : 'Latest SecureGuard scan for this repository.',
+        : 'Latest SecureGaurd scan for this repository.',
     },
   };
 }
 
 function buildPrCommentBody({ repoFullName, commitSha, isClean, criticalCount, highCount, mediumCount, lowCount, reportUrl }) {
   const lines = [
-    `## SecureGuard report for \`${sanitizeMarkdownInline(repoFullName)}\``,
+    `## SecureGaurd report for \`${sanitizeMarkdownInline(repoFullName)}\``,
     `Commit: \`${sanitizeMarkdownInline(commitSha)}\``,
     '',
     isClean

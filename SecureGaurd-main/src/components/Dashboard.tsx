@@ -980,7 +980,7 @@ export default function Dashboard() {
   const filteredRepos = filterRepos(repos, searchQuery);
 
   const CI_CD_YAML = [
-    'name: SecureGuard Security Scan',
+    'name: SecureGaurd Security Scan',
     '',
     '# NOTE: the webhook verifies X-Hub-Signature-256 against the per-repo',
     '# webhook secret, shown once when the repository was connected. If the',
@@ -995,7 +995,7 @@ export default function Dashboard() {
     '    runs-on: ubuntu-latest',
     '    steps:',
     '      - uses: actions/checkout@v3',
-    '      - name: Trigger SecureGuard Scan',
+    '      - name: Trigger SecureGaurd Scan',
     '        run: |',
     `          curl -X POST ${apiUrl('/api/integration/webhook/github')} \\`,
     '            -H "Content-Type: application/json" \\',
@@ -1009,7 +1009,7 @@ export default function Dashboard() {
       <div className="dash-root" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '100vh' }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', color: 'var(--text-dim)' }}>
           <RefreshCw size={28} className="spin-icon" />
-          <span style={{ fontSize: '0.9rem' }}>Loading SecureGuard…</span>
+          <span style={{ fontSize: '0.9rem' }}>Loading SecureGaurd…</span>
         </div>
       </div>
     );
@@ -1416,7 +1416,7 @@ export default function Dashboard() {
                     <div className="vuln-empty-state" style={{padding: '3rem', textAlign: 'center'}}>
                       <CheckCircle2 size={40} style={{color: 'var(--accent-green)', marginBottom: '1rem'}} />
                       <h3>No vulnerabilities detected</h3>
-                      <p style={{color: 'var(--text-dim)', fontSize: '0.85rem', marginTop: '0.25rem'}}>Trigger a scan to run SecureGuard SAST analysis on your code.</p>
+                      <p style={{color: 'var(--text-dim)', fontSize: '0.85rem', marginTop: '0.25rem'}}>Trigger a scan to run SecureGaurd SAST analysis on your code.</p>
                     </div>
                   )}
                 </div>
