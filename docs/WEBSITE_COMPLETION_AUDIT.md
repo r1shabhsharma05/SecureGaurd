@@ -88,7 +88,7 @@ Screenshot 01: **16 PRESENT / 2 PARTIAL / 0 MISSING / 2 UNVERIFIED.**
 | 8 | Alt text + colour contrast | PARTIAL | Alt text PRESENT (01-10); contrast UNVERIFIED this run (01-13) |
 | 9 | Keyboard navigation / clear buttons | PARTIAL | `:focus-visible` styles on interactive controls; route changes scroll to top instantly (noted as better for keyboard/screen-reader users in `PageMeta.tsx`); buttons have clear labels. Missing: no skip-link, no keyboard shortcuts (Day 14 already flagged shortcuts missing) |
 | 10 | Fake review claims + legal | N/A | No testimonials, reviews, star ratings or customer claims anywhere in the product — nothing to fake, no review claims made |
-| 11 | Copyrighted images + local laws | PARTIAL | Own assets only otherwise (logo, og-image); footer "© 2026 SecureGuard. All rights reserved." BUT the 404 background is a third-party Dribbble GIF, hotlinked (W1 — someone else's artwork, 1.37 MB, no licence), and the Terms name no governing-law jurisdiction ("to the extent permitted by law" only) |
+| 11 | Copyrighted images + local laws | PARTIAL | Own assets only otherwise (logo, og-image); footer "© 2026 SecureGaurd. All rights reserved." BUT the 404 background is a third-party Dribbble GIF, hotlinked (W1 — someone else's artwork, 1.37 MB, no licence), and the Terms name no governing-law jurisdiction ("to the extent permitted by law" only) |
 
 Screenshot 05: **4 PRESENT / 5 PARTIAL / 1 MISSING / 1 N/A.**
 
@@ -103,7 +103,7 @@ Screenshot 05: **4 PRESENT / 5 PARTIAL / 1 MISSING / 1 N/A.**
 - Reduced motion: PRESENT — global `@media (prefers-reduced-motion: reduce)`
   in `index.css`, plus `MotionConfig reducedMotion="user"`, GSAP/Hero/Navbar
   checks.
-- Copyright: PRESENT — footer "© 2026 SecureGuard. All rights reserved."
+- Copyright: PRESENT — footer "© 2026 SecureGaurd. All rights reserved."
 - Contact form: PRESENT, real endpoint `POST /api/contact` (Brevo email),
   success only on 200/201, honest server errors shown.
 - Security headers: PRESENT — CSP (incl. `upgrade-insecure-requests`),

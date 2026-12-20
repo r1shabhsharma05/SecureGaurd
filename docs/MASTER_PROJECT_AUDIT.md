@@ -21,7 +21,7 @@ SecureGaurd is a real, substantial product — not a demo shell. A React 19 SPA 
 | Backend | 17 route files, 88 router routes + `GET /health`; 19 Prisma models; 7 migrations | `backend/routes/`, `backend/prisma/schema.prisma` (422 lines) |
 | ML | 2 classifier copies + severity ranker; 6 Python test files | `backend/services/fp-classifier/`, `classifier model/files/` |
 | Backend tests | 5 real `.test.js` + 2 fixture files; 24 verify/helper scripts | `backend/tests/` |
-| Docs in `docs/` | 8 files + `SecureGuard_PRD_v2.docx` + `superpowers/plans/` | `docs/` listing |
+| Docs in `docs/` | 8 files + `SecureGaurd_PRD_v2.docx` + `superpowers/plans/` | `docs/` listing |
 | `dist/` | build output, not tracked | `git ls-files` |
 
 ### Directory layout (`SecureGaurd-main/`)
@@ -45,7 +45,7 @@ SecureGaurd is a real, substantial product — not a demo shell. A React 19 SPA 
 
 **Data flow (verified in code):** SPA (Vercel) → REST `/api` (Render; in prod same-origin relative paths via `vercel.json` rewrite to `https://securegaurd.onrender.com/api/:path*`, so the session cookie stays first-party) → Express → Prisma → PostgreSQL (Supabase project `wkvvxqlflhjiqkhwxrsl`, ap-southeast-1). Scan path: `POST /api/scans/trigger` → entitlement check → clone (anonymous HTTPS, `--depth 1`) → `runSecurityScan` (regex SAST/secrets + Babel AST features) → classifier batch (`POST /classify/batch`, chunks of 50, 5 s timeout) → persist Scan + Vulnerability rows (+ `mlFeatures` JSON) + SBOM + alerts — all synchronously in the request. AI fix: rule templates first, then Gemini 1.5-flash (official API or Web2API proxy). Billing: Razorpay REST + HMAC webhook. Mail: Brevo or SMTP.
 
-**ML service:** Python 3.12 FastAPI on port 8001, XGBoost + scikit-learn, endpoints `GET /health`, `GET /model-info`, `POST /classify`, `POST /classify/batch`, `POST /v2/rank`, `POST /v2/rank/batch`, `GET /metrics`. Auth `X-SecureGuard-Key` vs `CLASSIFIER_API_KEY`, fail-closed unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1`. Model files are tracked in git (see §7).
+**ML service:** Python 3.12 FastAPI on port 8001, XGBoost + scikit-learn, endpoints `GET /health`, `GET /model-info`, `POST /classify`, `POST /classify/batch`, `POST /v2/rank`, `POST /v2/rank/batch`, `GET /metrics`. Auth `X-SecureGaurd-Key` vs `CLASSIFIER_API_KEY`, fail-closed unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1`. Model files are tracked in git (see §7).
 
 ## 3. Existing functionality — actual vs claimed
 
@@ -96,7 +96,7 @@ Status key: **WORKING** = code exists and is wired end-to-end with evidence; **P
 2. **`orgFetch` stale-token 401 retry** — `OrganizationContext.tsx:130-145`: after `refreshSession()` succeeds it re-fires with the old captured `accessToken`, not the fresh one. `authFetch` does this correctly via its `newToken` callback; `orgFetch` never uses that pattern. Org-scoped calls after token expiry retry with the expired token.
 3. **`completeOnboarding` 401 retry is a no-op** — `AuthContext.tsx:100-113`: calls `authFetch` without the `newToken` callback, then silently marks onboarding complete locally (`:107`, `:111`) even when the server call failed.
 4. **`apiRequest` drops the session cookie** — `src/services/apiClient.ts` never sets `credentials:'include'`; harmless today (only unauthenticated callers) but any future authenticated use silently drops the cookie.
-5. **Webhook scan path calls the classifier without its API key** — `routes/integration.js:206-213` sends only `Content-Type`, no `X-SecureGuard-Key`, unlike `routes/scans.js:280-294`. With the classifier fail-closed (default), every webhook-triggered scan's classifier call 401s, so FP suppression silently never runs on that path (fails safe to REAL, but inconsistent and invisible).
+5. **Webhook scan path calls the classifier without its API key** — `routes/integration.js:206-213` sends only `Content-Type`, no `X-SecureGaurd-Key`, unlike `routes/scans.js:280-294`. With the classifier fail-closed (default), every webhook-triggered scan's classifier call 401s, so FP suppression silently never runs on that path (fails safe to REAL, but inconsistent and invisible).
 6. **`index.html:59` references `/src/main.jsx`; the real file is `src/main.tsx`.** Build-at-HEAD check (this audit) passes — Vite resolves the extension — so this is latent fragility, not a broken build. Fix to `/src/main.tsx` on a later day.
 
 ### 3.4 Missing functionality (claimed or expected, absent)
@@ -229,12 +229,12 @@ Neither `package.json` (root nor backend) defines a `test` script. Tests are run
 
 | Endpoint | Result |
 |---|---|
-| `GET https://secureguard-main.vercel.app/` | **200**, 1.06 s, 4,203 B HTML, title "SecureGuard — AI-Powered Code Security Platform" |
+| `GET https://secureguard-main.vercel.app/` | **200**, 1.06 s, 4,203 B HTML, title "SecureGaurd — AI-Powered Code Security Platform" |
 | `GET https://securegaurd.onrender.com/` | **404** `Cannot GET /` (no root route — expected), 32.9 s (Render cold start) |
 | `GET https://securegaurd.onrender.com/health` | **200** `{"status":"ok"}`, 1.03 s |
 | `GET https://securegaurd.onrender.com/api/health` | **404** `Cannot GET /api/health` — no such route |
 | `GET https://secureguard-classifier.onrender.com/` | **404** `{"detail":"Not Found"}` (FastAPI, no root route — expected), 62.8 s (cold start) |
-| `GET https://secureguard-classifier.onrender.com/health` | **200**, 3.09 s — `{"status":"ok","service":"SecureGuard FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true,"severity_ranker_version":"v0_heuristic"}` |
+| `GET https://secureguard-classifier.onrender.com/health` | **200**, 3.09 s — `{"status":"ok","service":"SecureGaurd FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true,"severity_ranker_version":"v0_heuristic"}` |
 
 All three services respond. Cold-start latency (33 s backend, 63 s classifier) is a Render free-tier fact, not a code defect — but it means the first scan/webhook of the day waits over a minute before any work starts.
 
@@ -289,7 +289,7 @@ All three services respond. Cold-start latency (33 s backend, 63 s classifier) i
 | 4 | Set Turnstile keys in production (owner action) or remove the fail-open and require the key at startup | 4 |
 | 5 | Fix `requireOrgContext` to 400 on malformed org id instead of falling back to the first org | 5 |
 | 6 | Fix `orgFetch` stale-token retry; fix `completeOnboarding` silent local completion; add `credentials:'include'` to `apiRequest` | 5 / 14 |
-| 7 | Pass `X-SecureGuard-Key` on the webhook classifier call | 6 |
+| 7 | Pass `X-SecureGaurd-Key` on the webhook classifier call | 6 |
 | 8 | Authenticated private-repo clone via PAT (least-privilege, redacted, cleaned up) | 12 |
 | 9 | Real AI remediation: generate diff → human approval → branch → patch → tests → rescan → PR | 11 |
 | 10 | Take + test-restore a Supabase backup; document the procedure | 7 |

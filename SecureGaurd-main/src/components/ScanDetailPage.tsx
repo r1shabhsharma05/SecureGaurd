@@ -106,7 +106,7 @@ export default function ScanDetailPage() {
     <div className="vuln-detail-page">
       <header className="vuln-detail-navbar">
         <Link to="/dashboard?tab=scans" className="detail-back-link"><ArrowLeft size={16} /> Scan history</Link>
-        <span className="detail-brand"><Shield size={18} /> SecureGuard</span>
+        <span className="detail-brand"><Shield size={18} /> SecureGaurd</span>
       </header>
       <main className="vuln-detail-container">
         <h1>Scan #S-{String(scan.id).padStart(4, '0')} — {scan.repository.fullName}</h1>

@@ -168,7 +168,7 @@ backend down (L1), so **no live API test could run at all**.
 | Backend `secureguard.onrender.com/health` | **404 "Not Found" ×3** (01:05, 01:07, 01:09 IST), ~1 s each |
 | Backend `/` | **404 "Not Found"** |
 | Backend `/api/auth/me` | **404 "Not Found"** |
-| Classifier `secureguard-classifier.onrender.com/health` | first probe **60 s timeout** (cold start); retry **200 in 0.99 s** — `{"status":"ok","service":"SecureGuard FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` |
+| Classifier `secureguard-classifier.onrender.com/health` | first probe **60 s timeout** (cold start); retry **200 in 0.99 s** — `{"status":"ok","service":"SecureGaurd FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` |
 
 ### L1 (CRITICAL, live): backend has no running instance
 

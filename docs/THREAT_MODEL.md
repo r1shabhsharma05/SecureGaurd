@@ -76,7 +76,7 @@ not as findings.
 | 1 | Internet → SPA | Static assets only; no secrets in the bundle (only `VITE_API_URL`, `VITE_TURNSTILE_SITE_KEY`, `VITE_SENTRY_DSN`, `VITE_ENABLE_SEVERITY_RANK`) |
 | 2 | SPA → API | Bearer access token (15 min) + httpOnly `sg_refresh` cookie; `x-organization-id` header; CORS allow-list, no wildcard |
 | 3 | API → DB | Prisma parameterized queries only; org-scoped `where` on every tenant query; single `DATABASE_URL` credential |
-| 4 | API → classifier | `X-SecureGuard-Key` header; fail-closed unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1` |
+| 4 | API → classifier | `X-SecureGaurd-Key` header; fail-closed unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1` |
 | 5 | API → third parties | Per-service keys from env only; webhook HMAC verification on inbound billing/webhook calls |
 | 6 | API → git clone | Anonymous HTTPS only; host allowlist `github.com` / `gitlab.com` (+ `EXTRA_GIT_HOSTS`); credentials in URLs rejected; symlink containment; 180 s clone cap |
 
@@ -103,7 +103,7 @@ why RLS is a Day 7 item (T5-adjacent, checklist item DB-3).
 | All other `/api/*` routes (88 total) | Yes + org role | Internet | `requireOrgContext` + `requireOrgRole`; route-auth matrix stale since 2026-10-24 — full re-verification is Day 5 |
 | `GET /health` | No | Internet | Status only, no data |
 | `GET /api/_test-error` | No | Internet | Exists **only** when `SENTRY_TEST_ROUTE=enabled`; must stay unset in prod |
-| Classifier `POST /classify/batch`, `/v2/rank` | `X-SecureGuard-Key` | Internet | Fail-closed by default |
+| Classifier `POST /classify/batch`, `/v2/rank` | `X-SecureGaurd-Key` | Internet | Fail-closed by default |
 | Git clone of customer repos | N/A (outbound) | Repo content | Anonymous HTTPS; host allowlist; symlink containment; SSRF-pinned fetch for URL inputs |
 | Frontend routes (`/dashboard`, `/vulnerabilities/:id`, …) | Client-side guard only | Internet | Per-page re-implemented guards; no route-level guard; `/onboarding` has no logged-out guard |
 
@@ -150,7 +150,7 @@ why RLS is a Day 7 item (T5-adjacent, checklist item DB-3).
 
 | Threat | Assessment | Controls in place | Residual |
 |---|---|---|---|
-| Unauthenticated abuse | `X-SecureGuard-Key` required; fail-closed by default | Classifier auth | Low. Webhook scan path calls the classifier **without** the key, so FP suppression silently never runs there (T11) — fail-open to REAL, invisible |
+| Unauthenticated abuse | `X-SecureGaurd-Key` required; fail-closed by default | Classifier auth | Low. Webhook scan path calls the classifier **without** the key, so FP suppression silently never runs there (T11) — fail-open to REAL, invisible |
 | Model tampering | Model files tracked in git; stale duplicate copy exists | Git history | Low. No model-file change is allowed without documented reason + approval (standing rule) |
 | Wrong predictions presented as fact | Classifier output is a label + confidence; SEC-* rules skip ML by design | `LIMITATIONS.md` documents fail-open behaviour | Medium. Ranker trained on heuristic labels, not analyst labels; independent evaluation is Day 10. No finding may be auto-dismissed on ML alone (standing rule) |
 | Availability — classifier down / slow | 5 s timeout per 50-finding chunk; findings stay REAL on failure | Fail-open to REAL | Low for correctness; scan latency impact is Medium (serial chunk calls) |
@@ -193,7 +193,7 @@ UNVERIFIED, not given a severity.
 | T8 | Dependency vulnerability posture UNKNOWN — `npm audit` blocked on this VM; Sep 2026 report's 4 high Prisma advisories unresolved | Medium | Day 1 §7; `npm outdated` root 15 (6 major), backend 10 (2 major) | 4 |
 | T9 | No rate limit on `POST /api/auth/refresh` and `GET /api/auth/me` | Low | `routes/auth.js:259`, `:426` — no limiter attached, unlike register/login/reset | 6 |
 | T10 | Razorpay webhook idempotency check outside the transaction — concurrent duplicates can both pass; loser 500s (retried, not double-applied) | Low | `routes/billingWebhook.js:141-155` | 6 |
-| T11 | Webhook scan path calls the classifier without `X-SecureGuard-Key` — FP suppression silently never runs on webhook-triggered scans | Low | `routes/integration.js:206-213` vs `routes/scans.js:280-294` | 6 |
+| T11 | Webhook scan path calls the classifier without `X-SecureGaurd-Key` — FP suppression silently never runs on webhook-triggered scans | Low | `routes/integration.js:206-213` vs `routes/scans.js:280-294` | 6 |
 | T12 | Dev MongoDB credential string printed in a tracked doc | Low | `SECURITY_AUDIT.md:90` — redacted in this run; rotation of the dev credential still owed (owner action) | 3 (redacted) / 4 (rotate) |
 | T13 | Real `JWT_SECRET` in pushed git history (`e1e3dc9`, Apr 2026); rotation recorded done; history purge pending Rishabh's word | Low (post-rotation) | Git history; gitleaks CI now blocks future commits | 4 (purge decision) |
 | T14 | Fake scan progress — frontend animates 0–100% with random filenames before the real trigger fires; mock UX in a production flow | Low (integrity) | `Dashboard.tsx:453-492` | 14 |

@@ -370,7 +370,7 @@ below).
   Stays PARTIAL.
   **Day 7 (2026-11-20):** OAuth is now LIVE — Google (new Cloud
   project `securegaurd-515208`, client on Render) + GitHub (OAuth app
-  "SecureGuard", vars on Render), both set 19 Nov;
+  "SecureGaurd", vars on Render), both set 19 Nov;
   `GET /api/auth/oauth/providers` re-probed Day 7 → google + github.
   Stays PARTIAL: still no MFA, no per-account lockout (IP rate limit
   only). New adjacent gap recorded Day 7: auth events (login/logout/

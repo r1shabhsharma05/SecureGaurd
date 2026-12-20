@@ -24,7 +24,7 @@ is real signal, not a workflow bug to paper over.
 |---|---|---|
 | Frontend (Vercel) | `GET https://secureguard-main.vercel.app/` | **200 in 3.0 s**; `strict-transport-security: max-age=63072000; includeSubDomains; preload`, CSP + `X-Frame-Options: DENY` present |
 | Backend (Render) | `GET https://securegaurd.onrender.com/health` | **200 `{"status":"ok","db":"up"}`** — first hit 31.5 s (cold start), warm hits ~1 s; `strict-transport-security: max-age=31536000; includeSubDomains`, CSP `default-src 'none'`, `X-Frame-Options: SAMEORIGIN` present |
-| Classifier (Render) | `GET https://secureguard-classifier.onrender.com/health` | **200** `{"status":"ok","service":"SecureGuard FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` — first hit 69.4 s (cold start) |
+| Classifier (Render) | `GET https://secureguard-classifier.onrender.com/health` | **200** `{"status":"ok","service":"SecureGaurd FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` — first hit 69.4 s (cold start) |
 
 **L1 RESOLVED — backend back up.** Day 18 (1 Dec) found Render
 `x-render-routing: no-server` 404 on every path, last known-good
