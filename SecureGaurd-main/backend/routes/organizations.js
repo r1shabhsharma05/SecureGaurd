@@ -226,10 +226,20 @@ router.patch('/:organizationId', requireOrgContext, requireOrgRole(['OWNER', 'AD
   }
 
   try {
-    const updated = await withRequestOrgContext(req, (tx) => tx.organization.update({
-      where: { id: req.organizationId },
-      data: { name: name.trim() }
-    }));
+    const updated = await withRequestOrgContext(req, async (tx) => {
+      // Slug follows the name so a renamed workspace does not keep a
+      // stale slug from signup; suffix until unique (excluding self).
+      let slug = slugify(name.trim()) || `org-${req.organizationId}`;
+      let suffix = 1;
+      while (await tx.organization.findFirst({ where: { slug, NOT: { id: req.organizationId } } })) {
+        suffix += 1;
+        slug = `${slugify(name.trim())}-${suffix}`;
+      }
+      return tx.organization.update({
+        where: { id: req.organizationId },
+        data: { name: name.trim(), slug }
+      });
+    });
 
     await createAuditLog(req.organizationId, req.userId, 'ORGANIZATION_UPDATED', 'ORGANIZATION', String(req.organizationId), { newName: updated.name });
 

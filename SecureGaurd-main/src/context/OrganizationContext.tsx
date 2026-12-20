@@ -101,7 +101,7 @@ export function OrganizationProvider({ children }: { children: React.ReactNode }
         ...(targetOrgId ? { 'x-organization-id': String(targetOrgId) } : {}),
       };
 
-      let res = await fetch(apiUrl(url), { ...options, headers, credentials: 'include' });
+      let res = await fetch(apiUrl(url), { ...options, headers, credentials: 'include', signal: options.signal ?? AbortSignal.timeout(30000) });
 
       if (res.status === 401) {
         // SEC-07 — the retry must use the token refreshSession() RETURNS.
