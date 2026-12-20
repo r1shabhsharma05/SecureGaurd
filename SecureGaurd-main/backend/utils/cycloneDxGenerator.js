@@ -88,7 +88,7 @@ function generateCycloneDxDocument({ repository, scanId, components = [] }) {
     version: 1,
     metadata: {
       timestamp: new Date().toISOString(),
-      tools: [{ vendor: 'SecureGaurd', name: 'SecureGaurd-SBOMEngine', version: '2.0' }],
+      tools: [{ vendor: 'SecureGuard', name: 'SecureGuard-SBOMEngine', version: '2.0' }],
       component: {
         type: 'application',
         'bom-ref': rootRef,

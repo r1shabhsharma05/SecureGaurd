@@ -1,6 +1,6 @@
 # CI integration (Jenkins, CircleCI, GitHub Actions)
 
-SecureGaurd integrates with CI pipelines through an API key and two
+SecureGuard integrates with CI pipelines through an API key and two
 endpoints. This is **not** a native Jenkins plugin or CircleCI orb —
 it is a copy-paste pipeline step that triggers a scan, polls the
 verdict, and fails the build when findings at or above your severity
@@ -8,7 +8,7 @@ threshold exist. It works the same in any CI that can run `curl`.
 
 ## Setup
 
-1. In SecureGaurd, connect the repository (GitHub/GitLab) and note its
+1. In SecureGuard, connect the repository (GitHub/GitLab) and note its
    repository id (shown in the dashboard URL / API).
 2. Create an API key with the `scan:trigger` scope
    (Settings → API Keys, OWNER/ADMIN). The key is pinned to its
@@ -51,21 +51,21 @@ STATUS_URL=$(echo "$RESP" | jq -r .statusUrl)
 for i in $(seq 1 60); do
   OUT=$(curl -sf "$SECUREGAURD_URL$STATUS_URL" -H "X-Api-Key: $SECUREGAURD_API_KEY")
   VERDICT=$(echo "$OUT" | jq -r .verdict)
-  echo "SecureGaurd: $OUT"
+  echo "SecureGuard: $OUT"
   case "$VERDICT" in
     pass) exit 0 ;;
     fail|error) exit 1 ;;
   esac
   sleep 10
 done
-echo "SecureGaurd scan did not finish in time" >&2
+echo "SecureGuard scan did not finish in time" >&2
 exit 1
 ```
 
 ## Jenkins (declarative pipeline)
 
 ```groovy
-stage('SecureGaurd scan') {
+stage('SecureGuard scan') {
   environment {
     SECUREGAURD_URL = 'https://securegaurd.onrender.com'
     SECUREGAURD_API_KEY = credentials('secureguard-api-key')
@@ -85,7 +85,7 @@ jobs:
     steps:
       - checkout
       - run:
-          name: SecureGaurd scan
+          name: SecureGuard scan
           command: bash secureguard-scan.sh
           environment:
             SECUREGAURD_URL: https://securegaurd.onrender.com
@@ -97,7 +97,7 @@ jobs:
 ## GitHub Actions
 
 ```yaml
-- name: SecureGaurd scan
+- name: SecureGuard scan
   env:
     SECUREGAURD_URL: https://securegaurd.onrender.com
     SECUREGAURD_API_KEY: ${{ secrets.SECUREGAURD_API_KEY }}

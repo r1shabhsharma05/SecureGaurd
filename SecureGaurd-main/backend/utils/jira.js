@@ -63,7 +63,7 @@ async function issueExists({ siteUrl, email, token, projectKey, vulnerabilityId,
 function issuePayload({ projectKey, finding, repository }) {
   const repoName = repository ? (repository.fullName || repository.name) : 'repository';
   const lines = [
-    `SecureGaurd found a ${finding.severity} severity issue in ${repoName}.`,
+    `SecureGuard found a ${finding.severity} severity issue in ${repoName}.`,
     '',
     `File: ${finding.filePath}:${finding.lineStart || 0}`,
     finding.ruleId ? `Rule: ${finding.ruleId}` : null,
@@ -75,7 +75,7 @@ function issuePayload({ projectKey, finding, repository }) {
     fields: {
       project: { key: projectKey },
       issuetype: { name: 'Bug' },
-      summary: `[SecureGaurd][${finding.severity}] ${finding.title} — ${finding.filePath}`,
+      summary: `[SecureGuard][${finding.severity}] ${finding.title} — ${finding.filePath}`,
       labels: ['secureguard', jiraLabel(finding.id)],
       description: {
         type: 'doc',

@@ -31,7 +31,7 @@ debugging, and never publish Postgres to the internet.
 ## Install
 
 ```bash
-cd SecureGaurd-main
+cd SecureGuard-main
 cp .env.onprem.example .env
 # Fill in .env: POSTGRES_PASSWORD, JWT_SECRET, JWT_REFRESH_SECRET,
 # ENCRYPTION_KEY, WEBHOOK_SECRET, CLASSIFIER_API_KEY.

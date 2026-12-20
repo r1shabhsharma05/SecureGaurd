@@ -115,7 +115,7 @@ delta; in production a HIT skips a Postgres round-trip.
 
 **XYZ bullet (from these numbers only):**
 
-> Moved SecureGaurd scans off the request thread onto a BullMQ/Redis
+> Moved SecureGuard scans off the request thread onto a BullMQ/Redis
 > queue with worker-thread execution and added a Redis read-through
 > cache, cutting 100-concurrent scan-submit p95 latency from 6,142 ms
 > to 716 ms (8.6×) with zero failed scans and a measured 95% cache hit
@@ -173,7 +173,7 @@ Raw outputs: `loadtest-{50,100,250,500,cache}.json` + sampler logs
 The harness does not ship its fixture — generate it first, one command:
 
 ```bash
-cd SecureGaurd-main
+cd SecureGuard-main
 SCAN_LOCAL_BASE=/path/to/scan-fixtures \
   node backend/tests/generateScanFixture.js
 # writes 152 files to /path/to/scan-fixtures/small-repo:
@@ -182,7 +182,7 @@ SCAN_LOCAL_BASE=/path/to/scan-fixtures \
 # password) — never replace them with real credentials.
 ```
 
-Then, from `SecureGaurd-main` (backend deps installed, `npm install` in
+Then, from `SecureGuard-main` (backend deps installed, `npm install` in
 `backend/`):
 
 ```bash

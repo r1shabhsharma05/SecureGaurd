@@ -48,11 +48,11 @@ function generateSpdxDocument({ repository, scanId, components = [], vulnerabili
     versionInfo: repository?.branch || 'main',
     downloadLocation: repository?.url || 'NOASSERTION',
     filesAnalyzed: false,
-    supplier: 'Organization: SecureGaurd',
+    supplier: 'Organization: SecureGuard',
     licenseConcluded: 'NOASSERTION',
     licenseDeclared: 'NOASSERTION',
     copyrightText: 'NOASSERTION',
-    comment: 'Root application repository scanned by SecureGaurd'
+    comment: 'Root application repository scanned by SecureGuard'
   });
 
   relationships.push({
@@ -159,8 +159,8 @@ function generateSpdxDocument({ repository, scanId, components = [], vulnerabili
     documentNamespace: docNamespace,
     creationInfo: {
       creators: [
-        'Tool: SecureGaurd-SBOMEngine-v2.0',
-        'Organization: SecureGaurd Security Platform'
+        'Tool: SecureGuard-SBOMEngine-v2.0',
+        'Organization: SecureGuard Security Platform'
       ],
       created: createdTimestamp,
       licenseListVersion: '3.19'

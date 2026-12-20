@@ -15,7 +15,7 @@ script prints a real issue key.
   guard). The API token is encrypted at rest and never returned by
   the API (`hasJiraApiToken` only) or written to logs.
 - Each issue is labelled `secureguard` + `secureguard-vuln-<id>`.
-  Before creating, SecureGaurd searches Jira for that label, so
+  Before creating, SecureGuard searches Jira for that label, so
   re-scans do not duplicate issues. At most 20 issues per scan.
 - Jira failures never fail the scan; every attempt is recorded in
   AlertLog (channel `jira`) with the issue key on success.

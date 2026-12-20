@@ -1,5 +1,5 @@
 'use strict';
-// Redis connections for SecureGaurd (queue + cache).
+// Redis connections for SecureGuard (queue + cache).
 //
 // REDIS_URL is OPTIONAL: without it the queue runs in-process and the
 // cache is bypassed, so the server still boots and scans still run (see

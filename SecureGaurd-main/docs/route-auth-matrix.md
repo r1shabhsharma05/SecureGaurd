@@ -1,4 +1,4 @@
-# SecureGaurd API — Route / Auth Matrix
+# SecureGuard API — Route / Auth Matrix
 
 Re-audited 2026-11-16 (Day 3, 20-Day Transformation program; SEC-16).
 Verified commit: `6d28ae4` — "add day 3 threat model and security checklist".

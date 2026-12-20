@@ -2,9 +2,9 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Audit and prepare the canonical `SecureGaurd-main` application for deployment while preserving locked business logic and API contracts.
+**Goal:** Audit and prepare the canonical `SecureGuard-main` application for deployment while preserving locked business logic and API contracts.
 
-**Architecture:** Treat `SecureGaurd-main` as the only canonical application root. Preserve its existing React/Vite frontend, Express/Prisma backend, scanner utilities, generated Prisma client, tests, and database schema. Apply only evidence-backed repository hygiene, deployment configuration, documentation, or security fixes; each fix must be regression-tested before broader verification.
+**Architecture:** Treat `SecureGuard-main` as the only canonical application root. Preserve its existing React/Vite frontend, Express/Prisma backend, scanner utilities, generated Prisma client, tests, and database schema. Apply only evidence-backed repository hygiene, deployment configuration, documentation, or security fixes; each fix must be regression-tested before broader verification.
 
 **Tech Stack:** React 19, Vite, Express 5, Prisma 7, PostgreSQL, Stripe, Node.js, standalone Node verification scripts, Python XGBoost classifier tests.
 
@@ -34,7 +34,7 @@
 
 - [ ] **Step 1: Record repository state**
 
-Run from `SecureGaurd-main`:
+Run from `SecureGuard-main`:
 
 ```powershell
 git status --short --branch

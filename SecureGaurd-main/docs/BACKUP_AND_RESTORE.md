@@ -56,7 +56,7 @@ production `DATABASE_URL` in the environment. Never paste the URL into chat,
 files, or logs.
 
 ```bash
-cd SecureGaurd-main/backend/scripts
+cd SecureGuard-main/backend/scripts
 DATABASE_URL='<production URL>' BACKUP_DIR=~/secureguard-backups \
   BACKUP_ENCRYPTION_PASSPHRASE='<passphrase>' ./backup-db.sh
 ```

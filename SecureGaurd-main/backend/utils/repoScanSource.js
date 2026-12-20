@@ -1,5 +1,5 @@
 // Resolve the working tree a scan should actually run over: the CONNECTED
-// repository's own source, never SecureGaurd's own checkout.
+// repository's own source, never SecureGuard's own checkout.
 //
 // Resolution order:
 //   1. A local path, but ONLY inside the explicitly allowlisted base

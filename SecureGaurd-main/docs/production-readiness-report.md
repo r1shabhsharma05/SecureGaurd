@@ -7,7 +7,7 @@
 > [`docs/STATUS.md`](../../docs/STATUS.md). Kept as a dated record.
 
 Date: 2026-09-07
-Canonical application: `SecureGaurd-main`
+Canonical application: `SecureGuard-main`
 
 ## Deployment Verdict
 

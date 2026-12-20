@@ -28,13 +28,13 @@ export default function CTA() {
           </div>
 
           <h2 className="cta-title">
-            Try the SecureGaurd<br />
+            Try the SecureGuard<br />
             <span className="text-gradient">demo</span>
           </h2>
 
           <p className="cta-sub">
             Create an account, connect a repository, and inspect the findings.
-            SecureGaurd is still a work in progress, so expect rough edges.
+            SecureGuard is still a work in progress, so expect rough edges.
           </p>
 
           <div className="cta-actions">

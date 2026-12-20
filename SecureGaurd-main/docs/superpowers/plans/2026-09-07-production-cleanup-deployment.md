@@ -4,7 +4,7 @@
 
 **Goal:** Make the canonical SecureGuard app repository clean, document production deployment, harden backend hosting configuration, and publish the verified changes.
 
-**Architecture:** Keep the newer nested `SecureGaurd-main/` application as the canonical project and preserve the outer workspace as the Git repository root. Deploy the React/Vite frontend to Vercel and prepare the Express/Prisma backend as a separate long-running web service with environment-managed secrets and explicit frontend CORS configuration.
+**Architecture:** Keep the newer nested `SecureGuard-main/` application as the canonical project and preserve the outer workspace as the Git repository root. Deploy the React/Vite frontend to Vercel and prepare the Express/Prisma backend as a separate long-running web service with environment-managed secrets and explicit frontend CORS configuration.
 
 **Tech Stack:** React, Vite, Express 5, Prisma 7, PostgreSQL, Node.js, Vercel, Render-compatible web service configuration, GitHub.
 
@@ -14,7 +14,7 @@
 
 - Do not commit `.env` files, credentials, generated dependencies, build output, or local Vercel state.
 - Preserve existing user changes and do not rewrite unrelated files.
-- Use `SecureGaurd-main/` as the application source directory.
+- Use `SecureGuard-main/` as the application source directory.
 - Backend secrets must be configured in the hosting provider dashboard.
 - Validate with lint, build, startup regression tests, and Git status before pushing.
 
@@ -26,7 +26,7 @@
 - Modify: outer `README.md` to identify the canonical app and commands.
 - Modify: outer `.gitignore` to exclude generated artifacts and local deployment state.
 - Delete from Git tracking only: obsolete outer duplicate app files after confirming they duplicate the canonical project.
-- Preserve: `SecureGaurd-main/` as the single application directory.
+- Preserve: `SecureGuard-main/` as the single application directory.
 
 - [ ] Confirm the outer duplicate contains no source that is absent from the canonical app.
 - [ ] Update ignore rules without changing the user-edited canonical `.gitignore` unexpectedly.
@@ -36,11 +36,11 @@
 ### Task 2: Add secure backend deployment configuration
 
 **Files:**
-- Modify: `SecureGaurd-main/backend/server.js` for production frontend origin configuration and safe startup behavior.
-- Modify: `SecureGaurd-main/backend/.env.example` with documented deployment variables.
-- Modify: `SecureGaurd-main/backend/package.json` with deterministic production start/build scripts.
-- Create: `SecureGaurd-main/backend/render.yaml` as a provider-neutral Render Blueprint using dashboard-managed secrets.
-- Create: `SecureGaurd-main/backend/tests/deployment_config.test.js` covering health and deployment configuration behavior.
+- Modify: `SecureGuard-main/backend/server.js` for production frontend origin configuration and safe startup behavior.
+- Modify: `SecureGuard-main/backend/.env.example` with documented deployment variables.
+- Modify: `SecureGuard-main/backend/package.json` with deterministic production start/build scripts.
+- Create: `SecureGuard-main/backend/render.yaml` as a provider-neutral Render Blueprint using dashboard-managed secrets.
+- Create: `SecureGuard-main/backend/tests/deployment_config.test.js` covering health and deployment configuration behavior.
 
 - [ ] Write the regression test for production CORS origin handling first and verify it fails for the missing behavior.
 - [ ] Implement the smallest configuration-driven CORS change and verify the test passes.
@@ -50,9 +50,9 @@
 ### Task 3: Rewrite project documentation
 
 **Files:**
-- Modify: `SecureGaurd-main/README.md` with architecture, local setup, environment setup, frontend deployment, backend deployment, security checklist, and verification commands.
+- Modify: `SecureGuard-main/README.md` with architecture, local setup, environment setup, frontend deployment, backend deployment, security checklist, and verification commands.
 - Modify: outer `README.md` with a concise repository entry point.
-- Create or modify: `SecureGaurd-main/docs/production-readiness-report.md` only where current evidence requires update.
+- Create or modify: `SecureGuard-main/docs/production-readiness-report.md` only where current evidence requires update.
 
 - [ ] Document exact Vercel frontend settings and Render backend settings.
 - [ ] Document `VITE_API_URL` and backend CORS configuration without embedding values or secrets.

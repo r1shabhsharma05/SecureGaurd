@@ -73,8 +73,8 @@ function ContactPage() {
           <Breadcrumbs items={[{ label: 'Home', to: '/' }, { label: 'Contact' }]} />
           <h1>Contact us</h1>
           <p className="contact-page-intro">
-            Questions about SecureGaurd, pricing, or a security review? Send us a message
-            and the team will reply by email. New to SecureGaurd?{' '}
+            Questions about SecureGuard, pricing, or a security review? Send us a message
+            and the team will reply by email. New to SecureGuard?{' '}
             <a href="/signup">Create a free account</a> or read{' '}
             <a href="/#features">how it works</a> first.
           </p>
@@ -117,7 +117,7 @@ function RequireAuth({ children }: { children: ReactNode }) {
   if (loading) {
     return (
       <div style={{ minHeight: '100vh', background: '#0f172a', color: '#94a3b8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.95rem' }}>
-        Loading SecureGaurd…
+        Loading SecureGuard…
       </div>
     );
   }

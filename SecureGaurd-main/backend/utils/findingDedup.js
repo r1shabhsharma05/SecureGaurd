@@ -5,7 +5,7 @@
 //
 // Two findings are the same when (ruleId, filePath, lineStart) match.
 // filePath is compared NORMALISED: scanners have produced both
-// repo-root-relative paths ("SecureGaurd-main/backend/...") and
+// repo-root-relative paths ("SecureGuard-main/backend/...") and
 // app-dir-relative ones ("backend/...") for the same file, and the raw
 // comparison let those through as duplicates. Normalisation unifies
 // separators, drops a leading "./", and drops a leading wrapper segment
