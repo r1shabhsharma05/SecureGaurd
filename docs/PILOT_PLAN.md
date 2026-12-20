@@ -1,7 +1,7 @@
 # Pilot plan — first real users, measured honestly
 
 Status: plan ready 2026-12-20. No outreach sent yet; every invite needs
-the owner's explicit approval first. SecureGaurd is demo/staging-grade
+the owner's explicit approval first. SecureGuard is demo/staging-grade
 (gate NO-GO, see STATUS.md) — pilot users must hear that up front.
 
 ## Why a pilot
@@ -61,7 +61,7 @@ medians with the raw rows visible.
 
 ## Invite draft (owner approves each send)
 
-> Hi <name> — I'm Rishabh, building SecureGaurd, a repo security
+> Hi <name> — I'm Rishabh, building SecureGuard, a repo security
 > scanner (SAST + secrets + SBOM, ML-ranked findings). It's
 > staging-grade and I'm looking for 5 small teams to try one scan on
 > their own repo and tell me what's wrong with it. 30 minutes total,

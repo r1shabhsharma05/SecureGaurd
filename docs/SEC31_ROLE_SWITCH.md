@@ -90,7 +90,7 @@ FROM pg_roles WHERE rolname = 'secureguard_app';
 
 ## Step B — repoint Render `DATABASE_URL`
 
-In the Render dashboard (service `SecureGaurd`), set `DATABASE_URL`
+In the Render dashboard (service `SecureGuard`), set `DATABASE_URL`
 to the **pooler** URL with the new role. Supabase pooler usernames
 are `<role>.<project-ref>`:
 

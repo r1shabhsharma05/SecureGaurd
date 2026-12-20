@@ -1,4 +1,4 @@
-# SecureGaurd — Security Gate Report (Day 7 gate, re-verified 2026-11-20)
+# SecureGuard — Security Gate Report (Day 7 gate, re-verified 2026-11-20)
 
 **Date:** 2026-11-20 (Day 7 of the 20-day program)
 **Verdict: GATE NOT PASSED for production** (NO-GO on PARTIALs + staging hosting; zero FAIL)
@@ -46,7 +46,7 @@ because every FAIL is owner/dashboard-gated, not code-gated:
 | Routes (SEC-16) | 92 | **97** (95 router + 2 server) | 5 new routes since 18 Nov, all behind auth + org context (code-verified). Live matrix still outstanding → PARTIAL stands. |
 | Tests | 75/77 | **147/149** | 2 fails = same pre-existing env failures (compliance: live Postgres; deployment_config: real secrets). 1 regression found + fixed Day 7 (keepalive cron literal). |
 | Secrets history (SEC-03) | 6 FP findings, purge pending | **unchanged** | Gitleaks Day 7: 210 commits, same 6 FPs, 0 real secrets detected; known `e1e3dc9` leak still undetected by default rules; purge not done. |
-| CAPTCHA (SEC-34) | 201 with no token | **PASS 24 Nov** | Widget "SecureGaurd" live; keys set on Render + Vercel (MATCH); backend 400s without a token; live `/signup` renders the widget (`1a11ff9`). |
+| CAPTCHA (SEC-34) | 201 with no token | **PASS 24 Nov** | Widget "SecureGuard" live; keys set on Render + Vercel (MATCH); backend 400s without a token; live `/signup` renders the widget (`1a11ff9`). |
 | Backups (SEC-32) | none ever | **PASS 24 Nov** | First backup taken (`secureguard-20261124-134015.dump.gz`, 20 tables) + trial restore into local PG 17 passed (row counts matched). PITR still unverified (Free plan has none). |
 
 Live probes Day 7 (read-only): frontend 200 (CSP/HSTS/nosniff/COOP),
@@ -64,14 +64,14 @@ origin. No probe accounts created.
 the JWT secret was rotated 2026-11-08, and the legacy MongoDB user
 `glanexus_admin` was deleted in Atlas along with its paused
 `gla-nexus` cluster (the app runs on Supabase PostgreSQL; MongoDB was
-never used by SecureGaurd). Residual: the dead values remain visible
+never used by SecureGuard). Residual: the dead values remain visible
 in git history; the owner declined a history rewrite, so they are
 inert but not erased. The dated record below is kept as history.
 Commit `e1e3dc9` (2026-04-16) committed `backend/.env` with a real
 `JWT_SECRET` (rotated 2026-11-08) and a dev MongoDB credential
 (`glanexus_admin`). Forks check done (0 forks).
 **Day 8 evidence (2026-11-21):** Render dashboard read-only check —
-current `JWT_SECRET` on the SecureGaurd service exists and is
+current `JWT_SECRET` on the SecureGuard service exists and is
 **128 characters**; the leaked value in `e1e3dc9` is 38 characters.
 The current secret therefore differs from the leaked one — rotation
 is confirmed (length only; the value was never printed). Atlas
@@ -161,7 +161,7 @@ record: `docs/BACKUP_AND_RESTORE.md` §2–§3. Remaining gaps (not
 blockers for PASS): archive unencrypted, no recurring schedule yet.
 
 ### SEC-34 — CAPTCHA (PASS, closed 2026-11-24)
-Cloudflare widget "SecureGaurd" (Managed, hostname
+Cloudflare widget "SecureGuard" (Managed, hostname
 `secureguard-main.vercel.app`) created; `TURNSTILE_SECRET_KEY` on Render
 (deploy Live 12:24 IST) + `VITE_TURNSTILE_SITE_KEY` on Vercel Production
 (redeploy ready 12:29 IST); site keys verified MATCH character by

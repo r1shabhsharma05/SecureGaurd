@@ -1,4 +1,4 @@
-# SecureGaurd — Release Checklist (Day 20)
+# SecureGuard — Release Checklist (Day 20)
 
 **Date:** 2026-12-03 (Day 20, program end)
 **Base:** remote HEAD `2ac2a4a` (1 Dec 2026)

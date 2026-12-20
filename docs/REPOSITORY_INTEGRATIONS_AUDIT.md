@@ -1,4 +1,4 @@
-# SecureGaurd — Repository Integrations Audit (Day 12, 2026-11-25)
+# SecureGuard — Repository Integrations Audit (Day 12, 2026-11-25)
 
 Base: commit `c8aa61c` ("strict id params, backup fix and gate docs update",
 remote HEAD verified 25 Nov 01:00 IST — Day 11 push landed). Live probes

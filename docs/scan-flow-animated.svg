@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-label="SecureGaurd scan flow: connect a repo, scan it, apply custom rules, triage with ML, and fix ranked findings">
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-label="SecureGuard scan flow: connect a repo, scan it, apply custom rules, triage with ML, and fix ranked findings">
   <defs>
     <linearGradient id="flowLine" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#6366F1"/>
@@ -13,7 +13,7 @@
 
   <!-- backdrop -->
   <rect x="0" y="0" width="1080" height="300" rx="16" fill="#0B1120"/>
-  <text x="540" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#E0E7FF">SecureGaurd scan flow</text>
+  <text x="540" y="34" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="17" font-weight="700" fill="#E0E7FF">SecureGuard scan flow</text>
   <text x="540" y="56" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#94A3B8">repo &#8594; scan &#8594; custom rules &#8594; ML triage &#8594; ranked fix list</text>
 
   <!-- connector track -->

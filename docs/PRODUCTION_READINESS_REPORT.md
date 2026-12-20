@@ -1,4 +1,4 @@
-# SecureGaurd — Production Readiness Report (Day 20)
+# SecureGuard — Production Readiness Report (Day 20)
 
 > **Dated record (2026-12-03).** Numbers below are as of program end.
 > Current status (gate 31/12/0/3, SEC-31 and SEC-03 closed 2026-12-20, still NO-GO for production):
@@ -47,7 +47,7 @@
 - **Last backup:** 24 Nov 2026 (`secureguard-20261124-134015.dump.gz`, 1.6 MB, 20 tables, UNENCRYPTED — no passphrase set). Trial restore into local Postgres 17 passed (20/20 tables, 20/20 policies, row counts matched).
 - **Current gap:** 9 days since the last backup, manual-only, no schedule, no reminder. A backup taken once is not a backup strategy (H5).
 - **PITR:** unverified. Free plan has no PITR per the gate report; dashboard confirmation is still owed (owner step).
-- **Restore procedure:** documented in `docs/BACKUP_AND_RESTORE.md` (or `SecureGaurd-main/docs/BACKUP_AND_RESTORE.md`) and demonstrated once. Script `backend/scripts/backup-db.sh` is sound (`--schema=public --inserts`, gzip + manifest, owner-only perms, optional AES-256-CBC, 30-day retention).
+- **Restore procedure:** documented in `docs/BACKUP_AND_RESTORE.md` (or `SecureGuard-main/docs/BACKUP_AND_RESTORE.md`) and demonstrated once. Script `backend/scripts/backup-db.sh` is sound (`--schema=public --inserts`, gzip + manifest, owner-only perms, optional AES-256-CBC, 30-day retention).
 
 ## 6. RTO / RPO targets (set Day 20)
 

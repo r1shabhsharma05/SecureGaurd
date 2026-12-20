@@ -128,7 +128,7 @@ secrets are necessarily set.
 
 - `npm audit` is **still BLOCKED** on this VM (registry 403
   `policy_denied` on the audit endpoint, verified 2026-11-14).
-- OSV re-run today (`SecureGaurd-main/scripts/osv-scan.mjs`,
+- OSV re-run today (`SecureGuard-main/scripts/osv-scan.mjs`,
   2026-11-17 ~01:02 IST): **569 unique packages, 15 findings —
   0 critical, 3 HIGH, 10 MODERATE, 2 LOW — identical advisory set to
   2026-11-16** (IDs compared across both raw JSON files). HIGHs:
@@ -154,7 +154,7 @@ secrets are necessarily set.
   differ from the OSV count above — different advisory data; the
   overlapping HIGHs are the same packages.) Root job: the audit step
   PASSED (no high/critical in the root package), but the upload-artifact
-  step failed on the path `SecureGaurd-main/./npm-audit.json`
+  step failed on the path `SecureGuard-main/./npm-audit.json`
   (upload-artifact rejects `.` path segments) — a workflow bug, not a
   vulnerability. Fix (one-line conditional path, commit `6324afb`)
   applied via the browser web-UI the same morning.

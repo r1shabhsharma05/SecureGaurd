@@ -1,4 +1,4 @@
-# SecureGaurd — Product Differentiation (Day 2, 20-Day Transformation)
+# SecureGuard — Product Differentiation (Day 2, 20-Day Transformation)
 
 **Date:** 2026-11-15 (Day 2 of the 20-day program)
 **Basis:** `docs/COMPETITOR_RESEARCH.md` (8 competitors, researched 2026-11-15)
@@ -9,7 +9,7 @@ are parity work, and which are non-goals — so Days 8–15 build the right thin
 
 ## Verdict in one paragraph
 
-SecureGaurd cannot win by adding more features than Snyk or Aikido in 18 days,
+SecureGuard cannot win by adding more features than Snyk or Aikido in 18 days,
 and it should not try. It has two genuine openings no competitor productizes —
 **explainable AI triage** and **verified remediation** — plus one honest
 commercial wedge — **a flat, affordable price for small teams with no metering
@@ -18,7 +18,7 @@ plan's Phase 2 is parity work that must still be done (private repos, background
 scans, reachability, continuous monitoring), because missing it disqualifies the
 product regardless of how good the differentiators are. DAST, container
 scanning, malware detection and CSPM are explicit non-goals for this program:
-three of eight competitors do them well, SecureGaurd does none of them, and
+three of eight competitors do them well, SecureGuard does none of them, and
 chasing them would consume the program without closing the gaps that actually
 lose deals.
 
@@ -37,7 +37,7 @@ analyst can see it, or publishes a holdout evaluation. The workflow — "the AI
 dismissed this, and I can see why, and I can disagree" — is underserved
 everywhere.
 
-**What SecureGaurd already has.** A real XGBoost false-positive classifier
+**What SecureGuard already has.** A real XGBoost false-positive classifier
 (v3_real, live per the Day 1 probe), a severity ranker, SHAP test coverage in
 the repo (`backend/services/fp-classifier/` tests), and findings that already
 carry `mlFeatures` JSON. No competitor in the set starts from a shipped,
@@ -66,11 +66,11 @@ one — GitHub's agentic autofix — reruns the scanner before opening the PR.
 None of them makes "verified fixed by rescan" a first-class, auditable finding
 state with the full evidence trail attached: diff, human approval, branch,
 patch, test outcome, rescan result, closure. Today a merged fix PR is taken on
-trust; a reopened vulnerability is discovered by accident. SecureGaurd's
+trust; a reopened vulnerability is discovered by accident. SecureGuard's
 compliance engine, audit-log infrastructure and deterministic scoring are the
 right substrate for an evidence trail competitors do not offer.
 
-**What SecureGaurd already has.** AI fix generation (rule templates + Gemini),
+**What SecureGuard already has.** AI fix generation (rule templates + Gemini),
 finding status transitions, audit logs, SBOM and compliance reporting. What it
 does not have — and what the Day 1 audit calls the single largest functional
 gap — is the loop itself: "apply" today only flips `aiFixApplied=true` and the
@@ -100,7 +100,7 @@ Enterprise tiers at Snyk, Socket and Aikido. Developers cannot predict cost:
 Snyk's expiring credits, Semgrep's module stacking, GHAS per-committer plus
 AI-credit metering, Mend's three licences.
 
-**SecureGaurd's position.** Pro at $29/seat/month with SBOM and compliance
+**SecureGuard's position.** Pro at $29/seat/month with SBOM and compliance
 reports included undercuts every incumbent's comparable tier — *provided the
 product actually works end to end*. Price is only a wedge if the §4 gaps in
 the research doc close (private repos, background scans, verified fixes).
@@ -119,11 +119,11 @@ be fixed on Day 16, not after launch).
 
 | # | Differentiator (plan Phase 2) | Verdict | Evidence |
 |---|---|---|---|
-| A | Unified Security Intelligence — one verified posture view (code, secrets, deps, API, IaC, SBOM, compliance, risk) | **Build to parity, lead on honesty** | Snyk, Aikido and Mend already unify this in one platform; SonarQube unifies code quality + security. SecureGaurd has most of the pieces but they are not unified — the dashboard is tab-state with no risk model and no deep links. The lead is not "unified" (everyone claims it) but *verified*: a posture number that shows its evidence instead of an arbitrary score. Day 14. |
+| A | Unified Security Intelligence — one verified posture view (code, secrets, deps, API, IaC, SBOM, compliance, risk) | **Build to parity, lead on honesty** | Snyk, Aikido and Mend already unify this in one platform; SonarQube unifies code quality + security. SecureGuard has most of the pieces but they are not unified — the dashboard is tab-state with no risk model and no deep links. The lead is not "unified" (everyone claims it) but *verified*: a posture number that shows its evidence instead of an arbitrary score. Day 14. |
 | B | Explainable AI Security Triage | **LEAD** | See Bet 1. No competitor productizes explanations, confidence, feedback or model versioning. Raw material already shipped. Day 10. |
 | C | Developer-First Remediation | **Build to parity, lead on verification** | Fix PRs are table stakes (Snyk, GHAS, Aikido, Mend, Semgrep all do them). The lead is the verified loop (Bet 2), not the fix suggestion. Day 11. |
 | D | Continuous Security Monitoring | **Build to parity** | Webhooks exist; the monitoring loop (new-CVE watch, reopened-vulnerability and regression detection) does not. Snyk, Mend and Aikido do this well. Requires background scans first (Day 13) — monitoring on top of synchronous scans is not credible. Day 13. |
-| E | Risk-Based Prioritization | **Build to parity, lead on transparency** | Everyone prioritises by CVSS/EPSS/reachability now. SecureGaurd's ranker is heuristic-trained and flag-off — effectively absent. The lead is showing the *why* (evidence trail per ranking: severity + exploitability + reachability + exposure) rather than a black-box score. Day 10 / 14. |
+| E | Risk-Based Prioritization | **Build to parity, lead on transparency** | Everyone prioritises by CVSS/EPSS/reachability now. SecureGuard's ranker is heuristic-trained and flag-off — effectively absent. The lead is showing the *why* (evidence trail per ranking: severity + exploitability + reachability + exposure) rather than a black-box score. Day 10 / 14. |
 
 ## 3. Parity requirements (must-have — missing them disqualifies the product)
 
@@ -155,7 +155,7 @@ must close them even though no customer will ever praise them.
 ## 4. Explicit non-goals for the 20-day program
 
 Decided here so Days 8–15 do not drift into them. Each is a real capability
-that competitors have and SecureGaurd lacks — and each is out of scope because
+that competitors have and SecureGuard lacks — and each is out of scope because
 building it honestly in the remaining program time would displace the parity
 work in §3 or the bets in §1.
 
@@ -175,12 +175,12 @@ work in §3 or the bets in §1.
 - **Privacy-first data-flow SAST** (Bearer's niche). Noted, not built.
 
 If a customer asks for any of these, the honest answer is "not available in
-SecureGaurd; here is what we do instead" — never a roadmap promise without a
+SecureGuard; here is what we do instead" — never a roadmap promise without a
 date and an owner.
 
 ## 5. Positioning statement (for Days 16–17 copy)
 
-> SecureGaurd is the evidence-first AppSec platform for small teams: every
+> SecureGuard is the evidence-first AppSec platform for small teams: every
 > finding shows its evidence, every AI decision shows its reasoning, and every
 > fix is proven by rescan before it is called fixed. One flat price, no
 > metering maze, no Enterprise gate on SBOM or compliance.

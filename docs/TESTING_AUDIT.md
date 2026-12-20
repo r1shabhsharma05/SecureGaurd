@@ -1,4 +1,4 @@
-# SecureGaurd full testing audit — Day 18 (2026-12-01)
+# SecureGuard full testing audit — Day 18 (2026-12-01)
 
 Base: remote HEAD `ce77838` (Day 17, docs-only; no code commits since Day 16's
 `63a1614`). Gate re-checked first: **still NOT PASSED — 29 PASS / 12 PARTIAL /
@@ -11,7 +11,7 @@ with fresh evidence where obtainable and honest gaps where it is not.
 
 No local test, build, install or scan run happened this turn. The local clone
 content failed an execution-risk check at run start (same as Days 13–17), so
-no git/npm command ran inside `~/workspace/SecureGaurd`. A fresh clone to
+no git/npm command ran inside `~/workspace/SecureGuard`. A fresh clone to
 scratch was attempted as a workaround and failed the same check on arrival;
 it was deleted unused. Work was done read-only: GitHub API reads, raw file
 reads, live HTTP probes and a live Chromium smoke test. **No test was
@@ -168,7 +168,7 @@ backend down (L1), so **no live API test could run at all**.
 | Backend `secureguard.onrender.com/health` | **404 "Not Found" ×3** (01:05, 01:07, 01:09 IST), ~1 s each |
 | Backend `/` | **404 "Not Found"** |
 | Backend `/api/auth/me` | **404 "Not Found"** |
-| Classifier `secureguard-classifier.onrender.com/health` | first probe **60 s timeout** (cold start); retry **200 in 0.99 s** — `{"status":"ok","service":"SecureGaurd FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` |
+| Classifier `secureguard-classifier.onrender.com/health` | first probe **60 s timeout** (cold start); retry **200 in 0.99 s** — `{"status":"ok","service":"SecureGuard FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` |
 
 ### L1 (CRITICAL, live): backend has no running instance
 
@@ -283,7 +283,7 @@ registry — note the audit endpoint stays blocked on the VM, install
 itself works):
 
 ```sh
-cd SecureGaurd-main/backend
+cd SecureGuard-main/backend
 npm install
 node --test tests/validation.test.js tests/validationParams.test.js \
   tests/purgeRetention.test.js tests/retestFixes.test.js \
@@ -305,7 +305,7 @@ Python classifier tests (needs the pinned deps from
 `requirements.txt`):
 
 ```sh
-cd SecureGaurd-main/backend/services/fp-classifier
+cd SecureGuard-main/backend/services/fp-classifier
 python -m unittest discover -p 'test_*.py' -v
 cd ../../severity-ranker
 python -m unittest discover -p 'test_*.py' -v
@@ -314,7 +314,7 @@ python -m unittest discover -p 'test_*.py' -v
 Frontend build + lint:
 
 ```sh
-cd SecureGaurd-main
+cd SecureGuard-main
 npm install && npm run build && npm run lint
 ```
 

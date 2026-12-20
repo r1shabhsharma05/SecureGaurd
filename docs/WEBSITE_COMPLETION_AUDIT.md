@@ -13,7 +13,7 @@ build work stays blocked — this is a read-only audit, no features built.
 - Read-only inspection of the website surface at `18d1d4f`: routes, legal pages,
   cookie consent, contact form, 404, `index.html` head, `vercel.json`,
   `public/` assets. Four key files verified byte-identical between remote
-  `18d1d4f` and the local clone (GitHub API): `SecureGaurd-main/src/components/
+  `18d1d4f` and the local clone (GitHub API): `SecureGuard-main/src/components/
   LegalPages.tsx`, `src/App.tsx`, `index.html`, `public/sitemap.xml`.
 - Live probes this run (curl): frontend 200; backend `/health` 200 `{"status":
   "ok","db":"up"}`; classifier `/health` 200 `model_loaded: true` v2.2.1 /
@@ -51,7 +51,7 @@ build work stays blocked — this is a read-only audit, no features built.
 
 | # | Item | Status | Evidence |
 |---|------|--------|----------|
-| 1 | Privacy-policy page | PRESENT | `SecureGaurd-main/src/components/LegalPages.tsx` (Day 9, real content, 8 sections, no certifications claimed); route `/privacy` in `App.tsx`; footer-linked; renders live |
+| 1 | Privacy-policy page | PRESENT | `SecureGuard-main/src/components/LegalPages.tsx` (Day 9, real content, 8 sections, no certifications claimed); route `/privacy` in `App.tsx`; footer-linked; renders live |
 | 2 | Terms and conditions page | PRESENT | Same file, `TermsOfService` (8 sections); route `/terms`; footer-linked; renders live |
 | 3 | Secrets off the front end | PRESENT | Gate-verified Days 3–4; only public config in the bundle (Turnstile site key is public by design) |
 | 4 | Force HTTPS | PRESENT | Vercel auto-HTTPS; CSP `upgrade-insecure-requests` in `vercel.json`. Minor: no `Strict-Transport-Security` header set (finding W8) |
@@ -88,7 +88,7 @@ Screenshot 01: **16 PRESENT / 2 PARTIAL / 0 MISSING / 2 UNVERIFIED.**
 | 8 | Alt text + colour contrast | PARTIAL | Alt text PRESENT (01-10); contrast UNVERIFIED this run (01-13) |
 | 9 | Keyboard navigation / clear buttons | PARTIAL | `:focus-visible` styles on interactive controls; route changes scroll to top instantly (noted as better for keyboard/screen-reader users in `PageMeta.tsx`); buttons have clear labels. Missing: no skip-link, no keyboard shortcuts (Day 14 already flagged shortcuts missing) |
 | 10 | Fake review claims + legal | N/A | No testimonials, reviews, star ratings or customer claims anywhere in the product — nothing to fake, no review claims made |
-| 11 | Copyrighted images + local laws | PARTIAL | Own assets only otherwise (logo, og-image); footer "© 2026 SecureGaurd. All rights reserved." BUT the 404 background is a third-party Dribbble GIF, hotlinked (W1 — someone else's artwork, 1.37 MB, no licence), and the Terms name no governing-law jurisdiction ("to the extent permitted by law" only) |
+| 11 | Copyrighted images + local laws | PARTIAL | Own assets only otherwise (logo, og-image); footer "© 2026 SecureGuard. All rights reserved." BUT the 404 background is a third-party Dribbble GIF, hotlinked (W1 — someone else's artwork, 1.37 MB, no licence), and the Terms name no governing-law jurisdiction ("to the extent permitted by law" only) |
 
 Screenshot 05: **4 PRESENT / 5 PARTIAL / 1 MISSING / 1 N/A.**
 
@@ -103,7 +103,7 @@ Screenshot 05: **4 PRESENT / 5 PARTIAL / 1 MISSING / 1 N/A.**
 - Reduced motion: PRESENT — global `@media (prefers-reduced-motion: reduce)`
   in `index.css`, plus `MotionConfig reducedMotion="user"`, GSAP/Hero/Navbar
   checks.
-- Copyright: PRESENT — footer "© 2026 SecureGaurd. All rights reserved."
+- Copyright: PRESENT — footer "© 2026 SecureGuard. All rights reserved."
 - Contact form: PRESENT, real endpoint `POST /api/contact` (Brevo email),
   success only on 200/201, honest server errors shown.
 - Security headers: PRESENT — CSP (incl. `upgrade-insecure-requests`),

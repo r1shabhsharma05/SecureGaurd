@@ -1,4 +1,4 @@
-# SecureGaurd — Security Hardening Checklist (Day 3, 20-Day Transformation)
+# SecureGuard — Security Hardening Checklist (Day 3, 20-Day Transformation)
 
 **Date:** 2026-11-16 (Day 3 of the 20-day program)
 **Verified commit:** `e8c7d31` — "add day 2 competitor research and differentiation"
@@ -13,7 +13,7 @@ SEC-02/03/04/05/13/26/34/42 (gitleaks full-history scan, OSV re-scan,
 render.yaml blueprint fix, live probes); detail in
 `docs/SECRETS_AND_INFRASTRUCTURE.md`. Verified commit for the Day 4
 evidence: `8ebfe75d`.
-**Repo:** `r1shabhsharma05/SecureGaurd` — app root `SecureGaurd-main/`
+**Repo:** `r1shabhsharma05/SecureGaurd` — app root `SecureGuard-main/`
 **Sources:** the seven reference screenshots supplied by Rishabh on 2026-11-13
 (transcribed in `~/workspace/goals/securegaurd-20-day-transformation/hidden_files/REFERENCE_SCREENSHOTS.md`).
 This checklist covers the **security items from screenshots 03, 06 and 07**
@@ -23,8 +23,8 @@ entry each and the source screenshots are named per item.
 
 **WARNING — read before trusting any status here:** the checkmarks (✓/✗)
 and "01/19 FIXED" shown in the reels are the creators' ILLUSTRATIVE states,
-NOT SecureGaurd's status. Every status below was verified against
-SecureGaurd's own source at the verified commit, with the evidence cited per
+NOT SecureGuard's status. Every status below was verified against
+SecureGuard's own source at the verified commit, with the evidence cited per
 item. Nothing here copies a reel's checkmark.
 
 **Status key:** PASS = verified working with evidence. FAIL = verified not
@@ -151,8 +151,8 @@ below).
 - **Status:** PASS (with an UNVERIFIED caveat — see remaining risk)
 - **Sources:** screenshot 03
 - **Files inspected:** `backend/config/env.js`, `backend/server.js`,
-  `render.yaml`, `SecureGaurd-main/.env.example`,
-  `SecureGaurd-main/backend/.env.example`
+  `render.yaml`, `SecureGuard-main/.env.example`,
+  `SecureGuard-main/backend/.env.example`
 - **Implementation evidence:** `validateEnv()` fail-fasts at startup on the
   four required secrets. `render.yaml` declares the production env (names
   only, all `sync: false`): `NODE_ENV=production`, `FRONTEND_URL`,
@@ -264,7 +264,7 @@ below).
 - **Status:** PARTIAL (credential string removed this run; rotation still owed)
 - **Sources:** screenshot 03
 - **Files inspected:** `SECURITY_AUDIT.md`, `.gitignore` (repo root +
-  `SecureGaurd-main/`), `git ls-files`
+  `SecureGuard-main/`), `git ls-files`
 - **Implementation evidence:** no `.env` tracked; `dist/` untracked and
   gitignored; `node_modules` ignored. `SECURITY_AUDIT.md:90` printed a
   dev MongoDB credential string (`glanexus_admin` + password) in plain text
@@ -317,7 +317,7 @@ below).
   Deleting the stale model copy still needs his approval per the standing
   rule.
   **Gate pass (2026-11-18):** re-verified via GitHub API —
-  `SecureGaurd-main/backend/generated/prisma/` is STILL in the repo
+  `SecureGuard-main/backend/generated/prisma/` is STILL in the repo
   (contents: `prisma`), and the stale `classifier model/files/` copy is
   still there. Both deletions still need the browser web-UI push; the
   model copy additionally needs his approval. Unchanged.
@@ -366,11 +366,11 @@ below).
   over `backend/` returns 0 hits: no MFA/TOTP/2FA code exists anywhere.
   OAuth providers exist in code (Google, GitHub, GitLab in
   `utils/oauth.js`, auth-code + PKCE + HMAC state) but none is live
-  (`docs/OAUTH_SSO.md` — file lives under `SecureGaurd-main/docs/`).
+  (`docs/OAUTH_SSO.md` — file lives under `SecureGuard-main/docs/`).
   Stays PARTIAL.
   **Day 7 (2026-11-20):** OAuth is now LIVE — Google (new Cloud
   project `securegaurd-515208`, client on Render) + GitHub (OAuth app
-  "SecureGaurd", vars on Render), both set 19 Nov;
+  "SecureGuard", vars on Render), both set 19 Nov;
   `GET /api/auth/oauth/providers` re-probed Day 7 → google + github.
   Stays PARTIAL: still no MFA, no per-account lockout (IP rate limit
   only). New adjacent gap recorded Day 7: auth events (login/logout/
@@ -486,7 +486,7 @@ below).
   the Sep 2026 "4 high Prisma advisories" claim is dead. Files:
   `.github/workflows/dependency-scan.yml` (npm audit, fails on
   high/critical, push + weekly + dispatch), `docs/DEPENDENCY_VULNERABILITIES.md`,
-  `SecureGaurd-main/scripts/osv-scan.mjs`; raw JSON kept OUT of the repo
+  `SecureGuard-main/scripts/osv-scan.mjs`; raw JSON kept OUT of the repo
   (`~/workspace/goals/securegaurd-20-day-transformation/hidden_files/osv-scan-results-2026-11-16.json`).
 - **Test evidence:** OSV scan output (measured baseline, not a PASS claim).
   The CI gate has NOT had its first run — the workflow file could NOT be
@@ -510,7 +510,7 @@ below).
   Backend job: audit gate tripped as designed — npm audit 12 vulns
   (7 moderate, 5 high: body-parser, deepmerge-ts, mysql2). Root job:
   audit step passed, but the artifact upload failed on the path
-  `SecureGaurd-main/./npm-audit.json` — workflow bug, one-line fix
+  `SecureGuard-main/./npm-audit.json` — workflow bug, one-line fix
   (conditional path) pushed via browser web-UI the same morning
   (commit `6324afb`); **second run (44006630822): root job fully green**
   (artifact `npm-audit-root` uploaded), backend job still red on the
@@ -639,7 +639,7 @@ below).
   DB (not run).
   **Fix-all run (2026-11-16):** **92/92 routes checked** (90 router + 2
   server-level), **no holes** — commit `6dac31e`. Matrix rewritten at
-  `SecureGaurd-main/docs/route-auth-matrix.md` (stale Oct 24 corrections:
+  `SecureGuard-main/docs/route-auth-matrix.md` (stale Oct 24 corrections:
   missing /alerts + /custom-rules routers, Razorpay billing, 13 new
   routes). Live cross-tenant matrix still outstanding — same blocker as
   SEC-15 (needs two verified accounts; no mailbox from this VM).
@@ -1044,7 +1044,7 @@ below).
 - **Remaining risk:** medium. This is the defence-in-depth gap behind
   SEC-15 (S3). **Rollout order (non-negotiable):** (1) deploy rlsContext
   + convert call sites (NOT done yet — call-site list in
-  `SecureGaurd-main/docs/BACKUP_AND_RESTORE.md` §5.1), (2) verify the app
+  `SecureGuard-main/docs/BACKUP_AND_RESTORE.md` §5.1), (2) verify the app
   DB user is NOT superuser (if `postgres`, create `secureguard_app` role
   + repoint Render `DATABASE_URL` — without this RLS is a no-op even with
   FORCE), (3) backfill check, (4) apply the migration via the browser SQL
@@ -1232,7 +1232,7 @@ below).
   guard to fail-closed before the keys exist — that repeats the Nov 8
   outage.
   **Day 11 close-out (2026-11-24):** PASS, verified end to end.
-  Cloudflare widget "SecureGaurd" (Managed, hostname
+  Cloudflare widget "SecureGuard" (Managed, hostname
   `secureguard-main.vercel.app`); `TURNSTILE_SECRET_KEY` set on Render
   (deploy Live 12:24 IST), `VITE_TURNSTILE_SITE_KEY` set on Vercel
   Production (redeploy ready 12:29 IST); site keys verified MATCH
@@ -1479,7 +1479,7 @@ below).
 - **Files inspected:** n/a
 - **Implementation evidence:** "Check caption" is a reel-creator
   instruction to their own viewers, not a product requirement. There is
-  nothing in SecureGaurd to verify against it.
+  nothing in SecureGuard to verify against it.
 - **Reviewer notes:** recorded so the item is accounted for, not skipped
   silently.
 
@@ -1532,7 +1532,7 @@ below).
   webhooks, tests, migration script), `25561d9` (frontend: fake-progress
   removal, mobile nav, verify-email page, CSP), `6dac31e` (docs: route
   matrix, backups, retention, dependency scan). Sync record:
-  `~/workspace/SecureGaurd.muse-github-snapshot-sync.json`.
+  `~/workspace/SecureGuard.muse-github-snapshot-sync.json`.
 - **NOT pushed (deliberate):** RLS migration
   `backend/prisma/migrations/20261116_rls_policies/migration.sql` (Render
   pre-deploy would auto-apply it before call-site conversion — see

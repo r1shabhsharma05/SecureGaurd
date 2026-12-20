@@ -1,4 +1,4 @@
-# SecureGaurd — Production Hardening (Day 19)
+# SecureGuard — Production Hardening (Day 19)
 
 **Date:** 2026-12-02 (Day 19 of the 20-day program; Day 1 = 14 Nov, Day 20 = 3 Dec)
 **Remote HEAD at run start:** `19cc2c7` (Day 18) — no commits and no owner
@@ -24,7 +24,7 @@ is real signal, not a workflow bug to paper over.
 |---|---|---|
 | Frontend (Vercel) | `GET https://secureguard-main.vercel.app/` | **200 in 3.0 s**; `strict-transport-security: max-age=63072000; includeSubDomains; preload`, CSP + `X-Frame-Options: DENY` present |
 | Backend (Render) | `GET https://securegaurd.onrender.com/health` | **200 `{"status":"ok","db":"up"}`** — first hit 31.5 s (cold start), warm hits ~1 s; `strict-transport-security: max-age=31536000; includeSubDomains`, CSP `default-src 'none'`, `X-Frame-Options: SAMEORIGIN` present |
-| Classifier (Render) | `GET https://secureguard-classifier.onrender.com/health` | **200** `{"status":"ok","service":"SecureGaurd FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` — first hit 69.4 s (cold start) |
+| Classifier (Render) | `GET https://secureguard-classifier.onrender.com/health` | **200** `{"status":"ok","service":"SecureGuard FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true}` — first hit 69.4 s (cold start) |
 
 **L1 RESOLVED — backend back up.** Day 18 (1 Dec) found Render
 `x-render-routing: no-server` 404 on every path, last known-good
@@ -51,9 +51,9 @@ Workflows at `19cc2c7` (all under `.github/workflows/`):
 | `test.yml` | **NEW today** — push to main, PR, dispatch | first run is the verification (§9) |
 
 Deploy paths (unchanged, verified from config, not re-probed end to
-end): frontend auto-deploys from main on Vercel (`SecureGaurd-main/`
+end): frontend auto-deploys from main on Vercel (`SecureGuard-main/`
 project root, `vercel.json` rewrites `/api/*` to Render); backend
-deploys from `render.yaml` (`rootDir: SecureGaurd-main/backend`,
+deploys from `render.yaml` (`rootDir: SecureGuard-main/backend`,
 `preDeployCommand: npx prisma migrate deploy`, `healthCheckPath:
  /health`); classifier is a separate Render service. No post-deploy
 smoke-test job exists in CI (finding H9).
@@ -73,13 +73,13 @@ smoke-test job exists in CI (finding H9).
     unittest discover` in `fp-classifier` and in `severity-ranker`.
   - `frontend-build`: Node 22, `npm ci`, `npm run build`, `npm run
     lint`.
-- **`SecureGaurd-main/backend/package.json`:** added `"test"` running
+- **`SecureGuard-main/backend/package.json`:** added `"test"` running
   `node --test` on the explicit 10-file allowlist:
   `validation`, `validationParams`, `purgeRetention`, `retestFixes`,
   `retest2Fixes`, `startup_routes`, `aiFixEngine`, `apiKeys`,
   `e2eFixes`, `scanQueueCache` (Day 12's offline batch, per the Day 18
   audit §9).
-- **`SecureGaurd-main/package.json`:** added `"test": "npm run build
+- **`SecureGuard-main/package.json`:** added `"test": "npm run build
   && npm run lint"` — interim only. There is no frontend test
   framework (Day 18 T3 stays open); this gates the frontend on build +
   lint until real tests exist. It is labelled as such here so nobody
@@ -115,14 +115,14 @@ smoke-test job exists in CI (finding H9).
 
 Present and structurally sound, **never runtime-verified**:
 
-- `SecureGaurd-main/Dockerfile` — frontend: Node 22-alpine build,
+- `SecureGuard-main/Dockerfile` — frontend: Node 22-alpine build,
   nginx:alpine serve, `/api/*` proxied to backend, `EXPOSE 80`.
-- `SecureGaurd-main/backend/Dockerfile` — Node 22-alpine, `npm ci`
+- `SecureGuard-main/backend/Dockerfile` — Node 22-alpine, `npm ci`
   (dev included, Prisma is a devDependency), Prisma generate at build,
   migrations at container start (never at image build).
-- `SecureGaurd-main/backend/services/fp-classifier/Dockerfile` —
+- `SecureGuard-main/backend/services/fp-classifier/Dockerfile` —
   classifier image.
-- `SecureGaurd-main/docker-compose.yml` — Postgres 16-alpine (+
+- `SecureGuard-main/docker-compose.yml` — Postgres 16-alpine (+
   healthcheck), Redis 8-alpine, classifier, backend (waits for healthy
   DB, runs `prisma migrate deploy` before serving), frontend (waits
   for healthy backend). The file itself states it was statically
@@ -247,8 +247,8 @@ configured cadence.
 
 Commit 1 — `day 19 production hardening: ci test workflow, keepalive alerting`:
 `.github/workflows/test.yml` (new), `.github/workflows/keepalive.yml`
-(classifier ping + failure issue-alert), `SecureGaurd-main/backend/package.json`
-(`test` script), `SecureGaurd-main/package.json` (`test` script).
+(classifier ping + failure issue-alert), `SecureGuard-main/backend/package.json`
+(`test` script), `SecureGuard-main/package.json` (`test` script).
 Commit 2 — `day 19 production hardening audit`:
 `docs/PRODUCTION_HARDENING.md` (this file),
 `docs/SECURITY_GATE_REPORT.md` (Day 19 addendum),

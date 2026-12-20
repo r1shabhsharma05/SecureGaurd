@@ -1,4 +1,4 @@
-# SecureGaurd — Current Status
+# SecureGuard — Current Status
 
 **Last updated: 2026-12-20.** This page is the single current-status source.
 Dated reports elsewhere in `docs/` are historical records; where they
@@ -15,7 +15,7 @@ Security gate: **31 PASS / 12 PARTIAL / 0 FAIL / 3 N/A**
 rotated 2026-11-08, and the legacy MongoDB user `glanexus_admin` was
 deleted in Atlas on 2026-12-20 along with its paused `gla-nexus`
 cluster (the app runs on Supabase PostgreSQL; MongoDB was never used
-by SecureGaurd). Residual, stated plainly: the dead values remain
+by SecureGuard). Residual, stated plainly: the dead values remain
 visible in git history; the owner declined a history rewrite, so the
 values are inert but not erased. No FAIL remains; the 12 PARTIALs and
 staging-grade hosting are why this is still not a production launch.
@@ -59,7 +59,7 @@ decision, and the `User` table has no RLS by design (login lookup).
 ## Classifier truth (traced to artifacts)
 
 Source of truth:
-`SecureGaurd-main/backend/services/fp-classifier/model_metadata.json` and
+`SecureGuard-main/backend/services/fp-classifier/model_metadata.json` and
 `datasets/day8/evaluation_report_v3.json`.
 
 - Current model: **`v3_real`**, trained 2026-10-23, binaries committed
@@ -86,7 +86,7 @@ Source of truth:
   findings missed** on unseen repos — auto-hide would bury real issues.
 
 The older `v2_real` (65-finding dataset) numbers in
-`SecureGaurd-main/docs/fp-classifier.md` are historical; that file now
+`SecureGuard-main/docs/fp-classifier.md` are historical; that file now
 points here for current state.
 
 ## Billing and compliance
