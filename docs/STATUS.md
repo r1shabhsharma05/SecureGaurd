@@ -42,11 +42,12 @@ decision, and the `User` table has no RLS by design (login lookup).
   API layers: repos, scans, findings, reports, SBOMs, API keys).
 - Classifier unit tests **37/37**, severity ranker **12/12**.
 - Auth integration suite (register/verify/login/refresh/logout, RBAC,
-  API-key scopes) runs in CI against disposable PostgreSQL; first CI
-  run pending at time of writing — not yet evidence.
+  API-key scopes) **6/6 green in CI** against disposable PostgreSQL
+  (20 Dec 2026).
 - Browser core journey (Playwright: sign in -> scan -> resolve ->
   rescan, seeded repo row; connect step substituted, see
-  backend/tests/journeySeed.js) runs in CI; first CI run pending.
+  backend/tests/journeySeed.js) **green in CI 20 Dec 2026** (Tests
+  #32, all 5 jobs success).
 - Frontend unit tests: still none; lint + build green in CI.
 - The API-level scan E2E test uses an in-memory Prisma stand-in; the
   tenant suite above is the real-database coverage.
