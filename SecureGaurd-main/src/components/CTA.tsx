@@ -63,7 +63,7 @@ export default function CTA() {
           <div className="cta-badges">
             {/* Day 8: badges name the compliance REPORTS the product generates,
                 not certifications it does not hold. */}
-            {['Compliance reports: SOC 2 · HIPAA · PCI DSS · GDPR', 'No data training'].map(b => (
+            {['Control-mapped reports: SOC 2 · HIPAA · PCI DSS · GDPR (not certification)', 'No data training'].map(b => (
               <span key={b} className="cta-badge">
                 <span className="cta-badge-dot" />
                 {b}

@@ -25,7 +25,7 @@ const FEATURES = [
     icon: Lock,
     color: '#10B981',
     title: 'ML False-Positive Filtering',
-    desc: 'Findings ranked by severity with ML false-positive filtering, so real issues are not buried in noise.',
+    desc: 'Findings ranked by severity; ML flags likely false positives as a suggestion — nothing is hidden without your call.',
   },
   {
     icon: GitBranch,
@@ -43,7 +43,7 @@ const FEATURES = [
     icon: Shield,
     color: '#06B6D4',
     title: 'Compliance Reporting',
-    desc: 'Auto-generate SOC 2, HIPAA, PCI-DSS, and GDPR compliance reports with one click.',
+    desc: 'Map findings to SOC 2, HIPAA, PCI-DSS, and GDPR controls in a PDF report. A report, not a certification.',
   },
 ];
 

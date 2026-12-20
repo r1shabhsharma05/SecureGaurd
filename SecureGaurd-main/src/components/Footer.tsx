@@ -103,7 +103,7 @@ export default function Footer() {
         <div className="footer-bottom">
           <span className="footer-copy">© 2026 SecureGuard. All rights reserved.</span>
           <div className="footer-bottom-badges">
-            <span>Compliance reports: SOC 2 · HIPAA · PCI DSS · GDPR</span>
+            <span>Control-mapped reports: SOC 2 · HIPAA · PCI DSS · GDPR (not certification)</span>
           </div>
         </div>
       </div>

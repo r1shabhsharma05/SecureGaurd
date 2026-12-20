@@ -33,11 +33,11 @@ const PLANS = [
     color: '#2563eb',
     features: [
       '25 repositories · 200 scans/month',
-      'ML false-positive filtering',
+      'ML false-positive suggestions (you decide)',
       'Secret & SBOM detection',
       'Slack alerts',
       'Roadmap: priority support',
-      'Compliance reports (SOC 2)',
+      'Control-mapped reports (SOC 2; not certification)',
       'GitHub check-run verdicts',
     ],
     cta: 'Try the demo',
