@@ -19,77 +19,77 @@ type RouteMeta = {
 
 const ROUTE_META: Record<string, RouteMeta> = {
   '/': {
-    title: 'SecureGaurd — AI-Powered Code Security Platform',
-    description: 'SecureGaurd scans your codebase in real-time with AI to detect vulnerabilities, secrets, and misconfigurations before they reach production.',
+    title: 'SecureGuard — AI-Powered Code Security Platform',
+    description: 'SecureGuard scans your codebase in real-time with AI to detect vulnerabilities, secrets, and misconfigurations before they reach production.',
     indexable: true,
   },
   '/login': {
-    title: 'Log in · SecureGaurd',
-    description: 'Log in to SecureGaurd to review your scan results, vulnerabilities and compliance reports.',
+    title: 'Log in · SecureGuard',
+    description: 'Log in to SecureGuard to review your scan results, vulnerabilities and compliance reports.',
     indexable: true,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Log in', path: '/login' }],
   },
   '/signup': {
-    title: 'Sign up · SecureGaurd',
-    description: 'Create a free SecureGaurd account and run your first AI-powered security scan.',
+    title: 'Sign up · SecureGuard',
+    description: 'Create a free SecureGuard account and run your first AI-powered security scan.',
     indexable: true,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Sign up', path: '/signup' }],
   },
   '/contact': {
-    title: 'Contact us · SecureGaurd',
-    description: 'Questions about SecureGaurd? Send the team a message — we reply by email.',
+    title: 'Contact us · SecureGuard',
+    description: 'Questions about SecureGuard? Send the team a message — we reply by email.',
     indexable: true,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Contact', path: '/contact' }],
   },
   '/privacy': {
-    title: 'Privacy Policy · SecureGaurd',
-    description: 'How SecureGaurd collects, uses, and protects your data — and how to delete your account.',
+    title: 'Privacy Policy · SecureGuard',
+    description: 'How SecureGuard collects, uses, and protects your data — and how to delete your account.',
     indexable: true,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Privacy Policy', path: '/privacy' }],
   },
   '/terms': {
-    title: 'Terms of Service · SecureGaurd',
-    description: 'The terms governing your use of SecureGaurd: accounts, acceptable use, plans and billing.',
+    title: 'Terms of Service · SecureGuard',
+    description: 'The terms governing your use of SecureGuard: accounts, acceptable use, plans and billing.',
     indexable: true,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Terms of Service', path: '/terms' }],
   },
   '/onboarding': {
-    title: 'Get started · SecureGaurd',
+    title: 'Get started · SecureGuard',
     description: 'Connect a repository, run your first scan and invite your team.',
     indexable: false,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Onboarding', path: '/onboarding' }],
   },
   '/dashboard': {
-    title: 'Dashboard · SecureGaurd',
-    description: 'Your SecureGaurd security overview: repositories, scans, vulnerabilities and compliance reports.',
+    title: 'Dashboard · SecureGuard',
+    description: 'Your SecureGuard security overview: repositories, scans, vulnerabilities and compliance reports.',
     indexable: false,
     crumbs: [{ label: 'Home', path: '/' }, { label: 'Dashboard', path: '/dashboard' }],
   },
   '/accept-invite': {
-    title: 'Accept invitation · SecureGaurd',
-    description: 'Accept your SecureGaurd organization invitation.',
+    title: 'Accept invitation · SecureGuard',
+    description: 'Accept your SecureGuard organization invitation.',
     indexable: false,
   },
   '/reset-password': {
-    title: 'Reset password · SecureGaurd',
-    description: 'Choose a new password for your SecureGaurd account.',
+    title: 'Reset password · SecureGuard',
+    description: 'Choose a new password for your SecureGuard account.',
     indexable: false,
   },
   '/verify-email': {
-    title: 'Verify your email · SecureGaurd',
-    description: 'Confirm your email address to activate your SecureGaurd account.',
+    title: 'Verify your email · SecureGuard',
+    description: 'Confirm your email address to activate your SecureGuard account.',
     indexable: false,
   },
   '/oauth/callback': {
-    title: 'Signing you in · SecureGaurd',
-    description: 'Completing your SecureGaurd sign-in.',
+    title: 'Signing you in · SecureGuard',
+    description: 'Completing your SecureGuard sign-in.',
     indexable: false,
   },
 };
 
 const NOT_FOUND_META: RouteMeta = {
-  title: 'Page not found (404) · SecureGaurd',
-  description: 'The page you are looking for does not exist. Return to the SecureGaurd home page or dashboard.',
+  title: 'Page not found (404) · SecureGuard',
+  description: 'The page you are looking for does not exist. Return to the SecureGuard home page or dashboard.',
   indexable: false,
 };
 
@@ -143,7 +143,7 @@ export default function PageMeta() {
     if (pathname.startsWith('/vulnerabilities/')) {
       const id = params.id ?? pathname.split('/').pop();
       meta = {
-        title: `Vulnerability ${id} · SecureGaurd`,
+        title: `Vulnerability ${id} · SecureGuard`,
         description: 'Vulnerability detail: severity, affected file, AI fix, classifier reasoning and occurrence history.',
         indexable: false,
         crumbs: [
@@ -155,7 +155,7 @@ export default function PageMeta() {
     } else if (pathname.startsWith('/scans/')) {
       const id = params.id ?? pathname.split('/').pop();
       meta = {
-        title: `Scan ${id} · SecureGaurd`,
+        title: `Scan ${id} · SecureGuard`,
         description: 'Scan detail: repository, status, findings recorded at scan time and failure reason.',
         indexable: false,
         crumbs: [

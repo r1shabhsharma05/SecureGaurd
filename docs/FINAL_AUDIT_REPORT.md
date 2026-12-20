@@ -1,4 +1,4 @@
-# SecureGaurd — Final Audit Report (Day 20)
+# SecureGuard — Final Audit Report (Day 20)
 
 **Date:** 2026-12-03 (Day 20 of the 20-day program; Day 1 = 14 Nov, Day 20 = 3 Dec)
 **Base:** remote HEAD `2ac2a4a` ("day 19 production hardening audit, gate re-check", 1 Dec 2026) — no commits and no owner decisions since Day 19.
@@ -42,7 +42,7 @@ No probe accounts were created. No authenticated flow was exercised (no credenti
 
 **F-CI-01 (frontend lint, 12 errors, all `react-hooks/set-state-in-effect` — "Calling setState synchronously within an effect can trigger cascading renders"):**
 
-| # | File (repo-relative to `SecureGaurd-main/`) | Site | Pattern |
+| # | File (repo-relative to `SecureGuard-main/`) | Site | Pattern |
 |---|---|---|---|
 | 1 | `src/components/AlertsSettings.tsx:70:21` | `useEffect(() => { load(); }, [load])` | fetch-in-effect; async `load` sets loading state synchronously before its first await |
 | 2 | `src/components/AuthPage.tsx:52:5` | `useEffect(() => { setMode(defaultMode); setError(''); setSuccess(''); }, [defaultMode, location.pathname])` | state synced from props — render-phase adjustment is the documented fix |
@@ -163,7 +163,7 @@ Do not cite the 167/169 figure as current. The only current automated results ar
 
 ## 11. Day 20 changes pushed (this push)
 
-1. **Fix F-CI-02:** `SecureGaurd-main/backend/services/fp-classifier/test_shap.py:44` — `from predict import feature_cols` → `from feature_schema import FEATURE_COLS as feature_cols`. Test-only, same list object. Verification: post-push `test.yml` python-tests job (expected 37/37) — verdict in the Day 20 run log.
+1. **Fix F-CI-02:** `SecureGuard-main/backend/services/fp-classifier/test_shap.py:44` — `from predict import feature_cols` → `from feature_schema import FEATURE_COLS as feature_cols`. Test-only, same list object. Verification: post-push `test.yml` python-tests job (expected 37/37) — verdict in the Day 20 run log.
 2. **Docs (new):** `docs/FINAL_AUDIT_REPORT.md` (this file), `docs/RELEASE_CHECKLIST.md`, `docs/PRODUCTION_READINESS_REPORT.md`, `docs/FINAL_PROJECT_REPORT.md`.
 3. **Docs (updated):** `README.md` (final program status; stale backup line fixed — backup taken 24 Nov + restore tested), `docs/SECURITY_GATE_REPORT.md` (Day 20 addendum).
 4. **New:** `CHANGELOG.md` (repo root; did not exist).
@@ -175,7 +175,7 @@ Lint 12 sites (§3.2) → cross-spawn fix (§3.3) → SEC-31 Step E apply + live
 
 ## 13. Production release recommendation
 
-**NO-GO.** Do not release SecureGaurd as a market-ready production platform on the basis of this program. The gate never passed (SEC-03, SEC-31), CI is red on two of four workflows at program end (test.yml 1/3 jobs green; dependency-scan failing on a critical advisory), E2E coverage is 0/20, there are zero frontend tests, the ML figures rest on a 45-finding held-out split (small-n, same-team evaluation), and the hero stats on the live landing page are fabricated (S1). The deployed services are up and the audited code is in a better state than at program start (Turnstile live, strict id params, backup + restore demonstrated, CI test workflow exists, keepalive alerting added, ARTEX fixes live), but "better" is not "ready".
+**NO-GO.** Do not release SecureGuard as a market-ready production platform on the basis of this program. The gate never passed (SEC-03, SEC-31), CI is red on two of four workflows at program end (test.yml 1/3 jobs green; dependency-scan failing on a critical advisory), E2E coverage is 0/20, there are zero frontend tests, the ML figures rest on a 45-finding held-out split (small-n, same-team evaluation), and the hero stats on the live landing page are fabricated (S1). The deployed services are up and the audited code is in a better state than at program start (Turnstile live, strict id params, backup + restore demonstrated, CI test workflow exists, keepalive alerting added, ARTEX fixes live), but "better" is not "ready".
 
 **What is releasable:** the current deployment as-is, with the known limits stated in the README — a working demo/staging-grade deployment, not a production launch. The unblock list for a real release is `docs/RELEASE_CHECKLIST.md` § "Release blockers" (owner decisions: SEC-03 purge + Atlas MFA, SEC-31 Step E, Sentry, UptimeRobot, backup schedule, mailboxes, hero-stats numbers, business contact; code fixes: F-CI-01, F-CI-03, S1, W1–W8, S7/S8; verification: live cross-tenant matrix, Playwright E2E for the 20 Phase 6 steps, fresh full-suite run, fresh OSV + npm audit green).
 
@@ -184,5 +184,5 @@ Lint 12 sites (§3.2) → cross-spawn fix (§3.3) → SEC-31 Step E apply + live
 - `docs/SECURITY_GATE_REPORT.md` (gate counts + Days 7–19 addenda), `docs/SECURITY_HARDENING_CHECKLIST.md` (46 items)
 - `docs/PRODUCTION_HARDENING.md` (Day 19), `docs/TESTING_AUDIT.md` (Day 18), `docs/SEO_AEO_GEO_PERFORMANCE.md` (Day 17), `docs/WEBSITE_COMPLETION_AUDIT.md` (Day 16), `docs/ENTERPRISE_AUDIT.md` (Day 15), `docs/DASHBOARD_UX_AUDIT.md` (Day 14), `docs/BACKGROUND_ARCHITECTURE_AUDIT.md` (Day 13), `docs/REPOSITORY_INTEGRATIONS_AUDIT.md` (Day 12)
 - CI runs: test.yml 46744473270, dependency-scan 46744473433, secret-scan 46744473330, keepalive 46901045588 (Actions API + signed-in log reads, 3 Dec 01:00 IST)
-- Live probes 3 Dec ~01:00 IST (frontend/backend/classifier 200); `SecureGaurd-main/docs/SCAN_QUEUE_CACHE_LOADTEST.md` (23 Nov); classifier README + `model_metadata.json` figures
+- Live probes 3 Dec ~01:00 IST (frontend/backend/classifier 200); `SecureGuard-main/docs/SCAN_QUEUE_CACHE_LOADTEST.md` (23 Nov); classifier README + `model_metadata.json` figures
 - Goal run logs: `hidden_files/day19-run-log.md` and prior days

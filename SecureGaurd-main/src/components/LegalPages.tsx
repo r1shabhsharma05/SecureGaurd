@@ -30,7 +30,7 @@ export function PrivacyPolicy() {
   return (
     <LegalPage
       title="Privacy Policy"
-      intro="SecureGaurd is an AI-powered code security platform. This policy explains what data we collect, why we collect it, and the choices you have. We collect only what the service needs to scan code, show results, and keep accounts secure."
+      intro="SecureGuard is an AI-powered code security platform. This policy explains what data we collect, why we collect it, and the choices you have. We collect only what the service needs to scan code, show results, and keep accounts secure."
     >
       <section>
         <h2>1. Data we collect</h2>
@@ -53,7 +53,7 @@ export function PrivacyPolicy() {
       </section>
       <section>
         <h2>3. Service providers (processors)</h2>
-        <p>Your data is processed by the following services, only as needed to run SecureGaurd:</p>
+        <p>Your data is processed by the following services, only as needed to run SecureGuard:</p>
         <ul>
           <li><strong>Render</strong> — backend hosting. <strong>Vercel</strong> — frontend hosting.</li>
           <li><strong>Supabase (PostgreSQL)</strong> — the application database.</li>
@@ -113,12 +113,12 @@ export function TermsOfService() {
   return (
     <LegalPage
       title="Terms of Service"
-      intro="These terms govern your use of SecureGaurd. By creating an account you agree to them. If you do not agree, do not use the service."
+      intro="These terms govern your use of SecureGuard. By creating an account you agree to them. If you do not agree, do not use the service."
     >
       <section>
         <h2>1. The service</h2>
         <p>
-          SecureGaurd scans code repositories you connect for vulnerabilities, exposed secrets, dependency
+          SecureGuard scans code repositories you connect for vulnerabilities, exposed secrets, dependency
           risks, and infrastructure misconfigurations, and produces findings, AI-suggested fixes, SBOMs,
           and compliance reports. Results are advisory: a scan finding is a signal to review, not proof
           that code is exploitable, and the absence of findings is not proof that code is secure.
@@ -153,8 +153,8 @@ export function TermsOfService() {
       <section>
         <h2>5. Compliance reports</h2>
         <p>
-          SecureGaurd generates compliance reports (SOC 2, HIPAA, PCI DSS, GDPR mappings) from your scan
-          findings. These reports are working documents to support your own compliance work. SecureGaurd
+          SecureGuard generates compliance reports (SOC 2, HIPAA, PCI DSS, GDPR mappings) from your scan
+          findings. These reports are working documents to support your own compliance work. SecureGuard
           itself is not SOC 2 or ISO 27001 certified, and a generated report is not a certification.
         </p>
       </section>

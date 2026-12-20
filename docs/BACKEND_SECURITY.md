@@ -59,10 +59,10 @@ regressions ship.
 
 ### Files changed
 
-- `SecureGaurd-main/backend/utils/validation.js` — 5 new schemas + exports.
-- `SecureGaurd-main/backend/routes/auth.js` — 6 routes wired, 6 inline
+- `SecureGuard-main/backend/utils/validation.js` — 5 new schemas + exports.
+- `SecureGuard-main/backend/routes/auth.js` — 6 routes wired, 6 inline
   guards removed.
-- `SecureGaurd-main/backend/tests/authValidation.test.js` — new, 11 tests.
+- `SecureGuard-main/backend/tests/authValidation.test.js` — new, 11 tests.
 
 ## Tests (offline, 2026-11-19 ~01:20 IST)
 

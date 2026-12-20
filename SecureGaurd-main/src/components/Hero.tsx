@@ -74,7 +74,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero-sub">
-            SecureGaurd is a working demo for scanning connected repositories,
+            SecureGuard is a working demo for scanning connected repositories,
             ranking findings, and reviewing fixes. The release gate is still
             NO-GO, so treat this deployment as evaluation software.
           </p>

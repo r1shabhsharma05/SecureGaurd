@@ -20,18 +20,18 @@ backend `/health` 200 `{"status":"ok","db":"up"}`; classifier `/health`
 Run limitation (stated plainly): no local test, build, OSV or Gitleaks
 run happened this turn — the same execution-risk check on the local
 clone that limited Day 13 recurred, so no git/npm command ran inside
-`~/workspace/SecureGaurd`. Test counts cited anywhere here are Day 12's
+`~/workspace/SecureGuard`. Test counts cited anywhere here are Day 12's
 fresh evidence (25 Nov), labelled as such, not re-measured today.
 
 ## Method
 
 Each of screenshot 04's 20 patterns was checked against the actual
-dashboard code (`SecureGaurd-main/src/components/Dashboard.tsx`,
+dashboard code (`SecureGuard-main/src/components/Dashboard.tsx`,
 2,460 lines) and the shared components it uses, at remote HEAD
 `9d9593f`. Verdicts: PRESENT (in the dashboard, working from real data),
 PARTIAL (exists but incomplete or unverified live), MISSING (no
 implementation found). No verdict is copied from the reel — the reel's
-list is a pattern catalogue, not a status claim about SecureGaurd.
+list is a pattern catalogue, not a status claim about SecureGuard.
 
 ## Scoreboard — 9 PRESENT / 2 PARTIAL / 9 MISSING
 

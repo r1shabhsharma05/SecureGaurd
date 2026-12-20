@@ -85,7 +85,7 @@ export default function Pricing() {
             <span className="text-gradient">not live billing</span>
           </h2>
           <p className="landing-section-sub">
-            SecureGaurd is a work in progress. These tiers show the intended direction; paid checkout, SLA, and support commitments are not live.
+            SecureGuard is a work in progress. These tiers show the intended direction; paid checkout, SLA, and support commitments are not live.
           </p>
         </div>
 

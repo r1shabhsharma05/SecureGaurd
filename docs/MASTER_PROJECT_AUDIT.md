@@ -1,30 +1,30 @@
-# SecureGaurd — Master Project Audit (Day 1, 20-Day Transformation)
+# SecureGuard — Master Project Audit (Day 1, 20-Day Transformation)
 
 **Audit date:** 2026-11-14 (Day 1 of the 20-day program)
 **Audited commit:** `bf49b47` — "fix text cursor showing arrow instead of i-beam" (2026-11-13 12:12 IST)
-**Repo:** `r1shabhsharma05/SecureGaurd` — canonical app root `SecureGaurd-main/` (the git repo root holds only an entry README, `.github/`, `docs/` and `graphify-out/`)
+**Repo:** `r1shabhsharma05/SecureGaurd` — canonical app root `SecureGuard-main/` (the git repo root holds only an entry README, `.github/`, `docs/` and `graphify-out/`)
 **Auditors:** Day 1 repository-intelligence run — three parallel source inspections (frontend, backend, deployment/tests/docs) plus live probes and a build-at-HEAD check.
 **Method:** read-only source inspection of every substantive file; counts taken from live files; claims checked against code, not README copy. Live probes are read-only safe endpoints only. No destructive workflow was run against production. No secrets were read or printed anywhere in this audit (env var names only).
 
 ## Verdict in one paragraph
 
-SecureGaurd is a real, substantial product — not a demo shell. A React 19 SPA talks to an Express 5 API on Prisma/PostgreSQL, with a Python XGBoost false-positive classifier and severity ranker, real Razorpay billing, real GitHub/GitLab webhooks, OIDC SSO and SBOM/compliance generation. The auth core is unusually careful for a solo project (rotating refresh tokens with reuse detection, hashed reset tokens, org-scoped queries throughout). The single biggest architectural fact is that **scans run synchronously inside the HTTP request** — clone (up to 180 s) + scan + classifier, no queue, no worker — which is both the main performance bottleneck and the main availability risk. The second fact is that **the platform's headline claims outrun its wiring**: Stripe billing, SAML/SCIM, Jira, Jenkins/CircleCI/GitLab CI plugins and private-repo scanning are presented as live on the landing page or in docs, but Stripe is dead code, SAML is an explicit 501, and private repos cannot be cloned. There is **no test/build/deploy CI at all** (only a gitleaks secret scan), no frontend tests, and `npm audit` could not run from this VM, so the dependency-vulnerability posture is unknown, not clean. Prior audits (2026-09-03, 2026-09-07, 2026-11-08) are stale or superseded; this document replaces them as the Day 1 baseline.
+SecureGuard is a real, substantial product — not a demo shell. A React 19 SPA talks to an Express 5 API on Prisma/PostgreSQL, with a Python XGBoost false-positive classifier and severity ranker, real Razorpay billing, real GitHub/GitLab webhooks, OIDC SSO and SBOM/compliance generation. The auth core is unusually careful for a solo project (rotating refresh tokens with reuse detection, hashed reset tokens, org-scoped queries throughout). The single biggest architectural fact is that **scans run synchronously inside the HTTP request** — clone (up to 180 s) + scan + classifier, no queue, no worker — which is both the main performance bottleneck and the main availability risk. The second fact is that **the platform's headline claims outrun its wiring**: Stripe billing, SAML/SCIM, Jira, Jenkins/CircleCI/GitLab CI plugins and private-repo scanning are presented as live on the landing page or in docs, but Stripe is dead code, SAML is an explicit 501, and private repos cannot be cloned. There is **no test/build/deploy CI at all** (only a gitleaks secret scan), no frontend tests, and `npm audit` could not run from this VM, so the dependency-vulnerability posture is unknown, not clean. Prior audits (2026-09-03, 2026-09-07, 2026-11-08) are stale or superseded; this document replaces them as the Day 1 baseline.
 
 ## 1. Repository map
 
 | Area | Count / fact | Evidence |
 |---|---|---|
-| Total tracked files in `SecureGaurd-main/` (excl. node_modules) | 506 | `find` count at HEAD |
+| Total tracked files in `SecureGuard-main/` (excl. node_modules) | 506 | `find` count at HEAD |
 | Source files (`.ts/.tsx/.js/.py`, excl. node_modules) | 223 | `find` count at HEAD |
 | Git history | 227 commits, all by one author (Rishabh Sharma); first 2026-04-16, 213 commits in the last 30 days | `git log` |
 | Frontend `src/` | 79 files, 36 `.tsx`, ~11,727 lines; 13 routes; 0 test files | `src/` listing |
 | Backend | 17 route files, 88 router routes + `GET /health`; 19 Prisma models; 7 migrations | `backend/routes/`, `backend/prisma/schema.prisma` (422 lines) |
 | ML | 2 classifier copies + severity ranker; 6 Python test files | `backend/services/fp-classifier/`, `classifier model/files/` |
 | Backend tests | 5 real `.test.js` + 2 fixture files; 24 verify/helper scripts | `backend/tests/` |
-| Docs in `docs/` | 8 files + `SecureGaurd_PRD_v2.docx` + `superpowers/plans/` | `docs/` listing |
+| Docs in `docs/` | 8 files + `SecureGuard_PRD_v2.docx` + `superpowers/plans/` | `docs/` listing |
 | `dist/` | build output, not tracked | `git ls-files` |
 
-### Directory layout (`SecureGaurd-main/`)
+### Directory layout (`SecureGuard-main/`)
 
 - `src/` — React/Vite frontend (components, context, services, config, utils)
 - `backend/` — Express API: `server.js`, `api/index.js` (Vercel entry, re-exports server), `routes/` (17 files), `middleware/`, `config/`, `services/`, `utils/`, `prisma/`, `tests/`, `scripts/`
@@ -45,7 +45,7 @@ SecureGaurd is a real, substantial product — not a demo shell. A React 19 SPA 
 
 **Data flow (verified in code):** SPA (Vercel) → REST `/api` (Render; in prod same-origin relative paths via `vercel.json` rewrite to `https://securegaurd.onrender.com/api/:path*`, so the session cookie stays first-party) → Express → Prisma → PostgreSQL (Supabase project `wkvvxqlflhjiqkhwxrsl`, ap-southeast-1). Scan path: `POST /api/scans/trigger` → entitlement check → clone (anonymous HTTPS, `--depth 1`) → `runSecurityScan` (regex SAST/secrets + Babel AST features) → classifier batch (`POST /classify/batch`, chunks of 50, 5 s timeout) → persist Scan + Vulnerability rows (+ `mlFeatures` JSON) + SBOM + alerts — all synchronously in the request. AI fix: rule templates first, then Gemini 1.5-flash (official API or Web2API proxy). Billing: Razorpay REST + HMAC webhook. Mail: Brevo or SMTP.
 
-**ML service:** Python 3.12 FastAPI on port 8001, XGBoost + scikit-learn, endpoints `GET /health`, `GET /model-info`, `POST /classify`, `POST /classify/batch`, `POST /v2/rank`, `POST /v2/rank/batch`, `GET /metrics`. Auth `X-SecureGaurd-Key` vs `CLASSIFIER_API_KEY`, fail-closed unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1`. Model files are tracked in git (see §7).
+**ML service:** Python 3.12 FastAPI on port 8001, XGBoost + scikit-learn, endpoints `GET /health`, `GET /model-info`, `POST /classify`, `POST /classify/batch`, `POST /v2/rank`, `POST /v2/rank/batch`, `GET /metrics`. Auth `X-SecureGuard-Key` vs `CLASSIFIER_API_KEY`, fail-closed unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1`. Model files are tracked in git (see §7).
 
 ## 3. Existing functionality — actual vs claimed
 
@@ -96,7 +96,7 @@ Status key: **WORKING** = code exists and is wired end-to-end with evidence; **P
 2. **`orgFetch` stale-token 401 retry** — `OrganizationContext.tsx:130-145`: after `refreshSession()` succeeds it re-fires with the old captured `accessToken`, not the fresh one. `authFetch` does this correctly via its `newToken` callback; `orgFetch` never uses that pattern. Org-scoped calls after token expiry retry with the expired token.
 3. **`completeOnboarding` 401 retry is a no-op** — `AuthContext.tsx:100-113`: calls `authFetch` without the `newToken` callback, then silently marks onboarding complete locally (`:107`, `:111`) even when the server call failed.
 4. **`apiRequest` drops the session cookie** — `src/services/apiClient.ts` never sets `credentials:'include'`; harmless today (only unauthenticated callers) but any future authenticated use silently drops the cookie.
-5. **Webhook scan path calls the classifier without its API key** — `routes/integration.js:206-213` sends only `Content-Type`, no `X-SecureGaurd-Key`, unlike `routes/scans.js:280-294`. With the classifier fail-closed (default), every webhook-triggered scan's classifier call 401s, so FP suppression silently never runs on that path (fails safe to REAL, but inconsistent and invisible).
+5. **Webhook scan path calls the classifier without its API key** — `routes/integration.js:206-213` sends only `Content-Type`, no `X-SecureGuard-Key`, unlike `routes/scans.js:280-294`. With the classifier fail-closed (default), every webhook-triggered scan's classifier call 401s, so FP suppression silently never runs on that path (fails safe to REAL, but inconsistent and invisible).
 6. **`index.html:59` references `/src/main.jsx`; the real file is `src/main.tsx`.** Build-at-HEAD check (this audit) passes — Vite resolves the extension — so this is latent fragility, not a broken build. Fix to `/src/main.tsx` on a later day.
 
 ### 3.4 Missing functionality (claimed or expected, absent)
@@ -211,14 +211,14 @@ Neither `package.json` (root nor backend) defines a `test` script. Tests are run
 
 ### CI/CD
 
-- **No test/build/deploy CI exists.** `SecureGaurd-main/.github/` does not exist. The only workflow in the repo is clone-root `.github/workflows/secret-scan.yml`: gitleaks on PRs + push to `main` (full history, `fetch-depth: 0`), added after a real `JWT_SECRET` was committed in history (`e1e3dc9`).
+- **No test/build/deploy CI exists.** `SecureGuard-main/.github/` does not exist. The only workflow in the repo is clone-root `.github/workflows/secret-scan.yml`: gitleaks on PRs + push to `main` (full history, `fetch-depth: 0`), added after a real `JWT_SECRET` was committed in history (`e1e3dc9`).
 - Deploys are Vercel/Render auto-deploy from git pushes (inferred from hosting, not from any workflow file). There is no gate between a push to `main` and production.
 
 ### Deployment
 
 - **Vercel (frontend):** `vercel.json` — SPA, `/api/:path*` rewritten to hardcoded `https://securegaurd.onrender.com/api/:path*`, SPA fallback, headers `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy` — **no Content-Security-Policy header**. `/assets/*` immutable 1-year cache. No env vars referenced in the file (Vite vars baked at build).
-- **Render (backend):** `render.yaml` — exactly one service `secureguard-api`, Node, `rootDir: SecureGaurd-main/backend`, build `npm install && npm run build` (Prisma generate), `preDeployCommand: npx prisma migrate deploy`, start `npm start`, `healthCheckPath: /health`. Env (names only, all `sync: false`): `NODE_ENV=production`, `FRONTEND_URL`, `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, `WEBHOOK_SECRET`, `GEMINI_API_KEY`, `CLASSIFIER_API_KEY`. **Flag: no classifier service is defined here** — the classifier has a Dockerfile and a compose service but no Render service, so its hosted deployment is not described by this file.
-- **Docker (on-prem):** root `Dockerfile` (node:22-alpine build → nginx:alpine, serves `dist/`, port 80); `backend/Dockerfile` (node:22-alpine, full `npm ci` incl. dev deps for Prisma generate, port 5000, migrations at container start); `docker-compose.yml` (4 services: `db` postgres:16-alpine with `pg_isready` healthcheck, `classifier` port 8001, `backend` port 5000, `frontend` port 80; `nginx.conf` plain HTTP, no TLS — on-prem only). `docs/ON_PREM.md` states the compose setup was **statically verified only, never smoke-tested**. Flag: compose uses `env_file: .env` (`SecureGaurd-main/.env`), which does not exist in the repo (only `.env.example` / `.env.onprem.example`) — Compose fails without a manually created `.env`.
+- **Render (backend):** `render.yaml` — exactly one service `secureguard-api`, Node, `rootDir: SecureGuard-main/backend`, build `npm install && npm run build` (Prisma generate), `preDeployCommand: npx prisma migrate deploy`, start `npm start`, `healthCheckPath: /health`. Env (names only, all `sync: false`): `NODE_ENV=production`, `FRONTEND_URL`, `DATABASE_URL`, `JWT_SECRET`, `JWT_REFRESH_SECRET`, `ENCRYPTION_KEY`, `WEBHOOK_SECRET`, `GEMINI_API_KEY`, `CLASSIFIER_API_KEY`. **Flag: no classifier service is defined here** — the classifier has a Dockerfile and a compose service but no Render service, so its hosted deployment is not described by this file.
+- **Docker (on-prem):** root `Dockerfile` (node:22-alpine build → nginx:alpine, serves `dist/`, port 80); `backend/Dockerfile` (node:22-alpine, full `npm ci` incl. dev deps for Prisma generate, port 5000, migrations at container start); `docker-compose.yml` (4 services: `db` postgres:16-alpine with `pg_isready` healthcheck, `classifier` port 8001, `backend` port 5000, `frontend` port 80; `nginx.conf` plain HTTP, no TLS — on-prem only). `docs/ON_PREM.md` states the compose setup was **statically verified only, never smoke-tested**. Flag: compose uses `env_file: .env` (`SecureGuard-main/.env`), which does not exist in the repo (only `.env.example` / `.env.onprem.example`) — Compose fails without a manually created `.env`.
 - **Classifier hosting:** live at `https://secureguard-classifier.onrender.com` (verified by probe, §9) but not represented in `render.yaml` — deployment source of truth for it is undocumented.
 
 ### Build verification (this audit)
@@ -229,12 +229,12 @@ Neither `package.json` (root nor backend) defines a `test` script. Tests are run
 
 | Endpoint | Result |
 |---|---|
-| `GET https://secureguard-main.vercel.app/` | **200**, 1.06 s, 4,203 B HTML, title "SecureGaurd — AI-Powered Code Security Platform" |
+| `GET https://secureguard-main.vercel.app/` | **200**, 1.06 s, 4,203 B HTML, title "SecureGuard — AI-Powered Code Security Platform" |
 | `GET https://securegaurd.onrender.com/` | **404** `Cannot GET /` (no root route — expected), 32.9 s (Render cold start) |
 | `GET https://securegaurd.onrender.com/health` | **200** `{"status":"ok"}`, 1.03 s |
 | `GET https://securegaurd.onrender.com/api/health` | **404** `Cannot GET /api/health` — no such route |
 | `GET https://secureguard-classifier.onrender.com/` | **404** `{"detail":"Not Found"}` (FastAPI, no root route — expected), 62.8 s (cold start) |
-| `GET https://secureguard-classifier.onrender.com/health` | **200**, 3.09 s — `{"status":"ok","service":"SecureGaurd FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true,"severity_ranker_version":"v0_heuristic"}` |
+| `GET https://secureguard-classifier.onrender.com/health` | **200**, 3.09 s — `{"status":"ok","service":"SecureGuard FP Classifier","version":"2.2.1","model_version":"v3_real","model_loaded":true,"severity_ranker_ready":true,"severity_ranker_version":"v0_heuristic"}` |
 
 All three services respond. Cold-start latency (33 s backend, 63 s classifier) is a Render free-tier fact, not a code defect — but it means the first scan/webhook of the day waits over a minute before any work starts.
 
@@ -289,7 +289,7 @@ All three services respond. Cold-start latency (33 s backend, 63 s classifier) i
 | 4 | Set Turnstile keys in production (owner action) or remove the fail-open and require the key at startup | 4 |
 | 5 | Fix `requireOrgContext` to 400 on malformed org id instead of falling back to the first org | 5 |
 | 6 | Fix `orgFetch` stale-token retry; fix `completeOnboarding` silent local completion; add `credentials:'include'` to `apiRequest` | 5 / 14 |
-| 7 | Pass `X-SecureGaurd-Key` on the webhook classifier call | 6 |
+| 7 | Pass `X-SecureGuard-Key` on the webhook classifier call | 6 |
 | 8 | Authenticated private-repo clone via PAT (least-privilege, redacted, cleaned up) | 12 |
 | 9 | Real AI remediation: generate diff → human approval → branch → patch → tests → rescan → PR | 11 |
 | 10 | Take + test-restore a Supabase backup; document the procedure | 7 |

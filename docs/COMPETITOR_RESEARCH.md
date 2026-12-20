@@ -1,8 +1,8 @@
-# SecureGaurd — Competitor Research (Day 2, 20-Day Transformation)
+# SecureGuard — Competitor Research (Day 2, 20-Day Transformation)
 
 **Research date:** 2026-11-15 (Day 2 of the 20-day program)
-**SecureGaurd baseline:** `docs/MASTER_PROJECT_AUDIT.md` (Day 1, audited commit `bf49b47`,
-2026-11-14). The SecureGaurd column below is grounded in that audit, not in README
+**SecureGuard baseline:** `docs/MASTER_PROJECT_AUDIT.md` (Day 1, audited commit `bf49b47`,
+2026-11-14). The SecureGuard column below is grounded in that audit, not in README
 marketing copy.
 **Competitors:** Snyk, Semgrep, GitHub Advanced Security, SonarQube / SonarQube Cloud,
 Mend.io, Socket, Bearer, Aikido Security — the eight named in the plan.
@@ -17,7 +17,7 @@ below were corroborated by independent reads of the same pages (see §7 caveats)
 
 ## 1. Capability matrix
 
-| Capability | SecureGaurd | Snyk | Semgrep | GitHub Adv. Sec. | SonarQube | Mend.io | Socket | Bearer | Aikido |
+| Capability | SecureGuard | Snyk | Semgrep | GitHub Adv. Sec. | SonarQube | Mend.io | Socket | Bearer | Aikido |
 |---|---|---|---|---|---|---|---|---|---|
 | SAST | ◐ | ● | ● | ● | ● | ● | ◐ | ● | ● |
 | DAST | ○ | ● | ○ | ○ | ○ | ◐ | ○ | ○ | ● |
@@ -40,7 +40,7 @@ below were corroborated by independent reads of the same pages (see §7 caveats)
 | Deployment | SaaS + on-prem (untested) | SaaS only | SaaS + local CLI | Cloud + Server | Cloud + Server + free Community | SaaS / hybrid / on-prem | SaaS + CLI | Local CLI + cloud dash. | SaaS + local scanners |
 | Paid entry point | Pro $29/seat/mo | Team $25/dev/mo | $30/contrib/mo per module | $49/active committer/mo (both SKUs) | Cloud Team $34/mo per 100k LOC | up to $1,000/dev/yr | Team $25/seat/mo (5-seat floor) | not publicly listed | Basic $350/mo flat |
 
-### What the symbols mean for SecureGaurd (audit-grounded)
+### What the symbols mean for SecureGuard (audit-grounded)
 
 - **SAST ◐** — 5 regex rules + Babel AST features; intra-procedural taint only, no
   semantic / source-to-sink analysis.
@@ -53,7 +53,7 @@ below were corroborated by independent reads of the same pages (see §7 caveats)
 - **Dependency vuln detection ◐** — via NVD enrichment on the SBOM; no advisory
   database of its own, no reachability analysis.
 - **SBOM ●** — SPDX 2.3 + CycloneDX 1.6, genuinely working; this is one of
-  SecureGaurd's strongest shipped capabilities.
+  SecureGuard's strongest shipped capabilities.
 - **License compliance ◐** — license field captured per package in the SBOM (else
   `NOASSERTION`); no license policy / allow-deny enforcement.
 - **Container security ○** — none; Docker files are deployment-only.
@@ -287,34 +287,34 @@ These are present in some form at 6+ of the 8 competitors. Shipping them is
 parity, not differentiation — but missing them is a disqualifier.
 
 1. **SAST in the PR** — every competitor except Socket (partial) has first-party
-   SAST with PR comments / check-runs. SecureGaurd has the weakest SAST of the
+   SAST with PR comments / check-runs. SecureGuard has the weakest SAST of the
    set (regex + AST features, intra-procedural taint only, no cross-file or
    source-to-sink analysis).
 2. **SCA / dependency vulnerability detection** — 7 of 8 (all except Bearer).
-   SecureGaurd's NVD-based enrichment is the thinnest implementation here.
-3. **Secret detection** — all 8 in some form. SecureGaurd's 3 regex rules are
+   SecureGuard's NVD-based enrichment is the thinnest implementation here.
+3. **Secret detection** — all 8 in some form. SecureGuard's 3 regex rules are
    the narrowest; every competitor has validators, entropy analysis or liveness
-   checks that SecureGaurd lacks.
-4. **SBOM generation** — 7 of 8 (all except Bearer). SecureGaurd is genuinely
+   checks that SecureGuard lacks.
+4. **SBOM generation** — 7 of 8 (all except Bearer). SecureGuard is genuinely
    at parity here (SPDX 2.3 + CycloneDX 1.6) — one of its few full marks.
-5. **License visibility** — 7 of 8. SecureGaurd records licence fields but has
+5. **License visibility** — 7 of 8. SecureGuard records licence fields but has
    no policy enforcement; that is the gap, not the data.
-6. **PR automation** — fix PRs or PR comments at 7 of 8. SecureGaurd comments
+6. **PR automation** — fix PRs or PR comments at 7 of 8. SecureGuard comments
    via its PR bot but creates no fix PRs — and its "apply fix" never touches
    the repo, which is the single largest functional gap in the product.
 7. **GitHub integration** — all 8. GitLab support at 6 of 8 (GHAS is
-   GitHub-only; Socket gates GitLab behind Enterprise). SecureGaurd supports
+   GitHub-only; Socket gates GitLab behind Enterprise). SecureGuard supports
    both hosts for webhooks/import but cannot scan private repos on either.
 8. **AI-assisted remediation or triage** — all 8 claim it in 2026. The claim is
    cheap; the differentiator is whether the fix is verified (see §6).
 9. **Reachability / EPSS-based prioritization** — Snyk, Semgrep, Mend, Socket,
-   Aikido, SonarQube (Advanced Security). SecureGaurd has a heuristic ranker
+   Aikido, SonarQube (Advanced Security). SecureGuard has a heuristic ranker
    behind a disabled-by-default flag — effectively absent for users.
 10. **Compliance reporting / evidence** — 7 of 8 map findings to SOC 2 / PCI /
-    HIPAA / ISO frameworks. SecureGaurd generates the reports but with
+    HIPAA / ISO frameworks. SecureGuard generates the reports but with
     deterministic scoring that is not tied to verified control evidence.
 
-## 4. Features SecureGaurd lacks (ranked by launch impact)
+## 4. Features SecureGuard lacks (ranked by launch impact)
 
 | # | Missing / weak capability | Who has it | Plan day |
 |---|---|---|---|
@@ -331,9 +331,9 @@ parity, not differentiation — but missing them is a disqualifier.
 | 11 | **Malware / malicious-package detection** (behavioural, pre-CVE) | Socket (core), Mend, Aikido | Not in the 20-day plan — explicit non-goal |
 | 12 | **Enforced license policy** (allow/deny, PR blocking) | Snyk, Semgrep, Mend, Socket, Aikido | 9 |
 
-## 5. Where SecureGaurd can realistically compete
+## 5. Where SecureGuard can realistically compete
 
-Honest assessment, not aspiration. SecureGaurd is a solo-built product with
+Honest assessment, not aspiration. SecureGuard is a solo-built product with
 one author and 227 commits; it cannot out-feature Snyk or Aikido in 20 days.
 It can compete in four places:
 
@@ -341,7 +341,7 @@ It can compete in four places:
    but the claims are vendor percentages (Snyk 0.08%, Aikido "99% fewer",
    Semgrep "98% fewer") with no in-product explanation of *why* a finding is a
    false positive, no confidence shown to the analyst, no feedback loop, no
-   model versioning surfaced, and no holdout evaluation published. SecureGaurd
+   model versioning surfaced, and no holdout evaluation published. SecureGuard
    already ships a real XGBoost classifier with SHAP test coverage in the repo
    and a severity ranker — the raw material for an explainable triage surface
    exists and no competitor productizes it. This is the Day 10 bet.
@@ -349,17 +349,17 @@ It can compete in four places:
    but only GHAS's agentic autofix reruns the scanner before opening the PR.
    Nobody makes "verified fixed by rescan" a first-class, auditable finding
    state with the full evidence trail (diff → approval → tests → rescan →
-   closed). SecureGaurd's compliance/reporting engine and audit-log
+   closed). SecureGuard's compliance/reporting engine and audit-log
    infrastructure are the right substrate — if Day 11 builds the loop honestly.
 3. **Price and simplicity for small teams.** The market prices small teams out:
    GHAS $49/active committer/mo on top of a base plan; Snyk Team caps at 10
    developers then forces Enterprise; Aikido jumps from $0 to $350/mo; Mend
-   up to $1,000/dev/yr; Socket's Team floor is $125/mo. SecureGaurd Pro at
+   up to $1,000/dev/yr; Socket's Team floor is $125/mo. SecureGuard Pro at
    $29/seat/mo with SBOM + compliance reports included undercuts every
    incumbent's comparable tier — provided the product actually works end to
    end (private repos, background scans, verified fixes). Price is only a
    wedge if the gaps in §4 rows 1–3 close.
-4. **Honest, evidence-first posture.** The audit found SecureGaurd's landing
+4. **Honest, evidence-first posture.** The audit found SecureGuard's landing
    page overclaims (Stripe, SAML/SCIM, Jira, "50M+ CVEs", "milliseconds").
    Every competitor overclaims too — but in the opposite direction: they hide
    capability behind Enterprise gates and metered credits. A product that
@@ -391,14 +391,14 @@ It can compete in four places:
    price, one platform, no metering maze is a simplification worth selling.
 5. **On-prem / air-gapped for small orgs.** Only SonarQube Server (free
    Community Build, but no PR analysis), Mend hybrid and Aikido local scanners
-   serve this; all are enterprise-priced or limited. SecureGaurd's Docker
+   serve this; all are enterprise-priced or limited. SecureGuard's Docker
    Compose package exists but was never smoke-tested — a cheap lane to open
    on Day 19 if it is actually verified.
 6. **Privacy-first / data-flow SAST is a one-vendor niche.** Only Bearer
    prioritises by sensitive-data flow and produces GDPR data-flow reports.
-   SecureGaurd does not do this; it is a noted gap, not a 20-day build.
+   SecureGuard does not do this; it is a noted gap, not a 20-day build.
 7. **Supply-chain malware (pre-CVE) is a one-vendor strength.** Only Socket
-   leads on behavioural malicious-package detection. SecureGaurd does not do
+   leads on behavioural malicious-package detection. SecureGuard does not do
    this; noted as a gap, not a 20-day build.
 
 ## 7. Expensive or complicated workflows to simplify
@@ -440,7 +440,7 @@ It can compete in four places:
   vulns", Aikido's "99% fewer false positives", Semgrep's "98% fewer",
   Mend's "38% better precision / 48% better recall" and "46% more accurate"
   AI fixes, SonarQube's "high precision" — all vendor claims, none
-  independently measured in this research. SecureGaurd must not answer them
+  independently measured in this research. SecureGuard must not answer them
   with its own unmeasured claim; Day 10 evaluation is the honest response.
 - **Bearer enterprise RBAC is unknown** — no RBAC/SSO documented for Bearer
   itself; any enterprise RBAC would be via the Cycode platform and was not
@@ -449,8 +449,8 @@ It can compete in four places:
   the product helps customers evidence** (notably GHAS, Aikido, Snyk HIPAA/PCI
   and Semgrep's SOC 2 scope). Do not repeat a vendor's framework list as if
   it were the vendor's own certification.
-- **SecureGaurd column scope:** Day 1 audit at commit `bf49b47` (2026-11-14).
-  Anything shipped after that commit is outside this document's SecureGaurd
+- **SecureGuard column scope:** Day 1 audit at commit `bf49b47` (2026-11-14).
+  Anything shipped after that commit is outside this document's SecureGuard
   column until re-verified.
 - **What was not researched:** G2/peer-review sentiment beyond corroboration,
   each vendor's API in depth, and DAST/container runtime internals — out of

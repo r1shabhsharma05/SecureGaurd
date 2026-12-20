@@ -70,7 +70,7 @@ export default function VerifyEmailPage() {
       <Link to="/" className="back-link">← Return to Home</Link>
       <div className="auth-card glass-card">
         <div className="auth-header">
-          <Link to="/" className="auth-brand">SecureGaurd</Link>
+          <Link to="/" className="auth-brand">SecureGuard</Link>
           <h1 className="auth-title">Verify your email</h1>
           <p className="auth-subtitle">Confirm your email address to activate your account.</p>
         </div>

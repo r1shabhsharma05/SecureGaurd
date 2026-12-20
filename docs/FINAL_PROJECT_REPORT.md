@@ -1,15 +1,15 @@
-# SecureGaurd — Final Project Report (20-day transformation, 14 Nov – 3 Dec 2026)
+# SecureGuard — Final Project Report (20-day transformation, 14 Nov – 3 Dec 2026)
 
-**Program:** SecureGaurd 20-day transformation (competitor research → security hardening → engineering → AI innovation → production launch)
+**Program:** SecureGuard 20-day transformation (competitor research → security hardening → engineering → AI innovation → production launch)
 **Repo:** `r1shabhsharma05/SecureGaurd` · **Live:** https://secureguard-main.vercel.app · **Backend:** https://securegaurd.onrender.com · **Classifier:** https://secureguard-classifier.onrender.com
 **Final base:** remote HEAD `2ac2a4a` (1 Dec 2026) · **Gate: NOT PASSED (29/12/2/0/3)** · **Release recommendation: NO-GO** (see §15)
 **Full evidence:** `docs/FINAL_AUDIT_REPORT.md` (audit), `docs/RELEASE_CHECKLIST.md` (blockers), `docs/PRODUCTION_READINESS_REPORT.md` (readiness + RTO/RPO).
 
 ## 1. Competitor comparison and differentiation
 
-`docs/COMPETITOR_RESEARCH.md` (Day 2) compared SecureGaurd against Snyk, Semgrep, GitHub Advanced Security, SonarQube Cloud, Mend.io, Socket, Bearer and Aikido Security across SAST/DAST/SCA, secrets, SBOM, licensing, containers, IaC, API security, AI remediation, false-positive reduction, prioritisation, integrations, PR automation, RBAC, compliance, deployment and pricing — evidence-based, unknowns marked unknown. `docs/PRODUCT_DIFFERENTIATION.md` (Day 2) validated five differentiators: unified security intelligence, explainable AI triage (SHAP + confidence + analyst feedback + model versioning), developer-first remediation (patch → approval → branch → PR → rescan), continuous monitoring, and risk-based prioritisation (severity + exploitability + reachability + exposure).
+`docs/COMPETITOR_RESEARCH.md` (Day 2) compared SecureGuard against Snyk, Semgrep, GitHub Advanced Security, SonarQube Cloud, Mend.io, Socket, Bearer and Aikido Security across SAST/DAST/SCA, secrets, SBOM, licensing, containers, IaC, API security, AI remediation, false-positive reduction, prioritisation, integrations, PR automation, RBAC, compliance, deployment and pricing — evidence-based, unknowns marked unknown. `docs/PRODUCT_DIFFERENTIATION.md` (Day 2) validated five differentiators: unified security intelligence, explainable AI triage (SHAP + confidence + analyst feedback + model versioning), developer-first remediation (patch → approval → branch → PR → rescan), continuous monitoring, and risk-based prioritisation (severity + exploitability + reachability + exposure).
 
-**Where it stands at program end:** the differentiation is designed and partly built (SHAP explainability, severity ranker, custom YAML rules, unified dashboard from real DB rows), but the flagship workflows — private-repo scanning, end-to-end AI remediation (approve → branch → PR → rescan), continuous monitoring (no repo sync scheduler exists) — were never built, because the mandatory Day 7 gate never passed and Phase 4 never started. SecureGaurd's honest position today is "audited scanner with measured ML triage", not a differentiated platform.
+**Where it stands at program end:** the differentiation is designed and partly built (SHAP explainability, severity ranker, custom YAML rules, unified dashboard from real DB rows), but the flagship workflows — private-repo scanning, end-to-end AI remediation (approve → branch → PR → rescan), continuous monitoring (no repo sync scheduler exists) — were never built, because the mandatory Day 7 gate never passed and Phase 4 never started. SecureGuard's honest position today is "audited scanner with measured ML triage", not a differentiated platform.
 
 ## 2. Original architecture vs final architecture
 

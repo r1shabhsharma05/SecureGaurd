@@ -18,7 +18,7 @@ the audit endpoint (403 `policy_denied`, verified 2026-11-14, re-confirmed
 as the reason this scan uses another source). The scan below was run
 instead with the OSV API, which is reachable from the VM:
 
-- Script: `SecureGaurd-main/scripts/osv-scan.mjs`
+- Script: `SecureGuard-main/scripts/osv-scan.mjs`
   (`node scripts/osv-scan.mjs --out <results.json>`; Node ≥ 18, no
   dependencies, no auth). It reads both lockfiles, extracts every unique
   `package@version`, POSTs them to `https://api.osv.dev/v1/querybatch`,
@@ -41,7 +41,7 @@ instead with the OSV API, which is reachable from the VM:
 | | Count |
 |---|---|
 | Unique `package@version` pairs scanned | 568 (569 on 2026-11-17, 585 on 2026-11-16) |
-| Lockfiles | `SecureGaurd-main/package-lock.json` (250 entries), `SecureGaurd-main/backend/package-lock.json` (353 entries) |
+| Lockfiles | `SecureGuard-main/package-lock.json` (250 entries), `SecureGuard-main/backend/package-lock.json` (353 entries) |
 | Vulnerable packages | 3 (all transitive — none is a direct dependency) |
 | Total findings | 3 |
 | Critical | 0 |
@@ -62,7 +62,7 @@ return no OSV hits). Do not quote the old claim.
 
 ## What the 2026-11-18 remediation changed
 
-Upgrades applied in `SecureGaurd-main/backend/` (commit pending — gate-pass
+Upgrades applied in `SecureGuard-main/backend/` (commit pending — gate-pass
 run, 2026-11-18):
 
 | Package | Before → after | How | Finding(s) cleared |
@@ -188,7 +188,7 @@ ip-address, qs (see the remediation table above). Still open:
 | glob | 14.0.2 | Major bump; parent @sentry/bundler-plugins. Day 9. |
 | minimatch | 11.0.1 | Major bump; present in both trees. Day 9. |
 
-After any upgrade, re-run `node SecureGaurd-main/scripts/osv-scan.mjs`
+After any upgrade, re-run `node SecureGuard-main/scripts/osv-scan.mjs`
 and confirm the finding count drops; do not hand-edit the tables above.
 
 ## Continuous scanning (CI)
@@ -206,12 +206,12 @@ next scan after the fixes above should be the first green run.
 
 `npm outdated` works from the VM (only `npm audit` is blocked).
 
-- **Root** (`SecureGaurd-main/`): **17 outdated / 6 major.**
+- **Root** (`SecureGuard-main/`): **17 outdated / 6 major.**
   Majors: `@eslint/js` 9.39.5→10.0.1, `@types/node` 25.9.9→26.6.6,
   `concurrently` 9.2.5→10.0.7, `eslint` 9.39.5→10.15.0,
   `framer-motion` 12.43.0→14.14.0, `typescript` 6.0.3→7.0.2. (Was 15
   outdated / 6 major on 2026-11-14; two more minor bumps appeared.)
-- **Backend** (`SecureGaurd-main/backend/`): **9 outdated / 2 major**
+- **Backend** (`SecureGuard-main/backend/`): **9 outdated / 2 major**
   (was 10 on 2026-11-16 — `mongoose` removed by the fix-all run).
   Majors: `dotenv` 17.4.2→18.0.10,
   `prisma` 7.10.1→8.0.0-rc.34. (`@prisma/client` /
@@ -226,7 +226,7 @@ release candidate — do not chase it for this item.
 ## Limitations
 
 - OSV is a version database, not a runtime check: no finding here is
-  proven exploitable in SecureGaurd, and absence of a finding is not
+  proven exploitable in SecureGuard, and absence of a finding is not
   proof of safety (zero-days / unreported issues are invisible to it).
 - `npm audit` results from the CI workflow may differ slightly from
   OSV (different advisory sources); the CI run is the gate, this scan

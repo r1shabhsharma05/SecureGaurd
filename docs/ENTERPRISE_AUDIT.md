@@ -1,4 +1,4 @@
-# SecureGaurd — Enterprise Completion Audit (Day 15)
+# SecureGuard — Enterprise Completion Audit (Day 15)
 
 **Date:** 2026-11-28 (Day 15 of the 20-day program)
 **Base:** remote HEAD `f1778435` ("day 14 dashboard ux audit, gate re-check")
@@ -41,7 +41,7 @@ Fresh live probes this run (read-only, no probe accounts created):
 **Run limitation (stated plainly, same as Days 13–14):** no local
 test, build, OSV or Gitleaks run happened this turn — the local clone
 content failed the execution-risk check at run start, so no git/npm
-command ran inside `~/workspace/SecureGaurd`. Test counts cited below
+command ran inside `~/workspace/SecureGuard`. Test counts cited below
 are Day 12's fresh evidence (25 Nov: backend suite 167/169, OSV 589
 packages / 0 vulnerable, RLS coverage 63 files / 0 bare, Gitleaks 6
 findings identical to 20 Nov), labelled as such — NOT re-measured

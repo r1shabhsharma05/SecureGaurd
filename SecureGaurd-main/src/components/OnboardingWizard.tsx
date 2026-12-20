@@ -406,7 +406,7 @@ export const OnboardingWizard: React.FC = () => {
       <header className="onboarding-header">
         <div className="onboarding-brand">
           <ShieldCheck size={28} className="text-accent-blue" />
-          <span>SecureGaurd</span>
+          <span>SecureGuard</span>
           <span className="onboarding-brand-badge">Setup</span>
         </div>
         <button className="skip-btn" onClick={handleSkipOnboarding}>
@@ -456,7 +456,7 @@ export const OnboardingWizard: React.FC = () => {
               <span className="wizard-step-badge">Step 1 of 5</span>
               <h2 className="wizard-title">Connect your Git Provider</h2>
               <p className="wizard-subtitle">
-                Provide a Personal Access Token (PAT) so SecureGaurd can automatically import your repositories and enable automated security checks.
+                Provide a Personal Access Token (PAT) so SecureGuard can automatically import your repositories and enable automated security checks.
               </p>
             </div>
 

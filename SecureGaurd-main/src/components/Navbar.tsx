@@ -44,7 +44,7 @@ export default function Navbar() {
         <a href="/" className="navbar-logo">
           <picture>
             <source srcSet="/logo.webp" type="image/webp" />
-            <img src="/logo.png" alt="SecureGaurd Logo" className="logo-img" width={32} height={32} />
+            <img src="/logo.png" alt="SecureGuard Logo" className="logo-img" width={32} height={32} />
           </picture>
           <span>Secure<strong>Guard</strong></span>
         </a>

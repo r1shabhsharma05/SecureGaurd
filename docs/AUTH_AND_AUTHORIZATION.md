@@ -1,4 +1,4 @@
-# SecureGaurd — Authentication & Authorization (Day 5, 2026-11-18)
+# SecureGuard — Authentication & Authorization (Day 5, 2026-11-18)
 
 Day 5 of the 20-day transformation: login, logout, token lifecycle, RBAC,
 IDOR and tenant isolation. The Nov 16 fix-all run had already implemented
@@ -107,7 +107,7 @@ auth routes do not use it.
 
 ### The change (smallest complete fix)
 
-`SecureGaurd-main/backend/routes/auth.js` — `normalizeEmail()` +
+`SecureGuard-main/backend/routes/auth.js` — `normalizeEmail()` +
 `findUserByEmail()` helpers, applied server-side only:
 
 - Register: duplicate check and stored address use the canonical
@@ -140,7 +140,7 @@ auth routes do not use it.
   pre-existing and unrelated to this change).
 - Run: `node --test backend/tests/authEmailNormalization.test.js
   backend/tests/authVerification.test.js backend/tests/rbac.test.js
-  backend/tests/validation.test.js` from `SecureGaurd-main/backend`.
+  backend/tests/validation.test.js` from `SecureGuard-main/backend`.
 
 ## 3. Live state (probed 2026-11-18 ~01:25 IST, before push)
 

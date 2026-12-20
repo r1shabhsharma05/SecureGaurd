@@ -1,12 +1,12 @@
-# SecureGaurd — Database Security (Day 7, 20-Day Transformation)
+# SecureGuard — Database Security (Day 7, 20-Day Transformation)
 
 **Date:** 2026-11-20 (Day 7 of the 20-day program)
 **Verified commit:** `7d471db` — "move keepalive cron to off-peak minutes"
 **Companion:** `docs/SECURITY_HARDENING_CHECKLIST.md` (SEC-15, SEC-29,
 SEC-30, SEC-31, SEC-32, SEC-33), `docs/SECURITY_GATE_REPORT.md` (Day 7
-gate verdict), `SecureGaurd-main/docs/BACKUP_AND_RESTORE.md`,
-`SecureGaurd-main/docs/DATA_RETENTION.md`,
-`SecureGaurd-main/docs/route-auth-matrix.md`.
+gate verdict), `SecureGuard-main/docs/BACKUP_AND_RESTORE.md`,
+`SecureGuard-main/docs/DATA_RETENTION.md`,
+`SecureGuard-main/docs/route-auth-matrix.md`.
 
 Day 7 scope per the plan: database isolation, backup/restore, audit
 logs, security regression testing. This document records what was

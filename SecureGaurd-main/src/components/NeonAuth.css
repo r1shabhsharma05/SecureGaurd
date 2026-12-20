@@ -1,9 +1,9 @@
-/* Neon Lamp login / signup for SecureGaurd — ported from LocalKart's
+/* Neon Lamp login / signup for SecureGuard — ported from LocalKart's
    NeonAuth.css (same lamp, cord, colours, particles, glass card).
    Every rule is scoped under `.neon-auth`, so the rest of the app is
-   untouched. SecureGaurd additions at the end of this file: success
+   untouched. SecureGuard additions at the end of this file: success
    message, Terms checkbox, and the SSO ("or continue with") section —
-   all real SecureGaurd auth pieces, none of them demo.
+   all real SecureGuard auth pieces, none of them demo.
    Lamp starts ON (same call as LocalKart): hiding a real login form
    behind a hidden gesture would block real logins. */
 
@@ -897,7 +897,7 @@
   }
 }
 
-/* ── SecureGaurd additions ────────────────────────────────────────── */
+/* ── SecureGuard additions ────────────────────────────────────────── */
 
 /* Success message (same box as the error, green instead of red). */
 .neon-auth .neon-form-message--success {
