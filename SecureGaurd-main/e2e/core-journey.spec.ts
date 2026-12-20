@@ -25,9 +25,12 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
   if (await confirm.isVisible().catch(() => false)) await confirm.click();
 
   // Scan completes and the finding appears in the Vulnerability DB.
-  await page.goto('/dashboard?tab=vulndb');
+  // VulnDB fetches once on mount; reload until the scan lands.
   const row = page.locator('.vuln-row').first();
-  await expect(row).toBeVisible({ timeout: 120_000 });
+  await expect(async () => {
+    await page.goto('/dashboard?tab=vulndb');
+    await expect(row).toBeVisible({ timeout: 10_000 });
+  }).toPass({ timeout: 150_000 });
   await row.getByTitle('View Full Details').click({ timeout: 30_000 });
   await expect(page).toHaveURL(/vulnerabilities\//, { timeout: 30_000 });
 
