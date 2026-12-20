@@ -23,6 +23,11 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
   await page.getByRole('button', { name: /Scan Now/ }).first().click();
   await page.getByRole('button', { name: 'Start scan' }).click({ timeout: 30_000 });
 
+  // Diagnostic: surface the scan record state before checking findings.
+  await page.goto('/dashboard?tab=scans');
+  await expect(page.getByText(/COMPLETED|FAILED/i).first()).toBeVisible({ timeout: 120_000 });
+  console.log('scans tab:', (await page.locator('body').innerText()).slice(0, 2000));
+
   // Scan completes and the finding appears in the Vulnerability DB.
   // VulnDB fetches once on mount; reload until the scan lands.
   const row = page.locator('.vuln-row').first();
