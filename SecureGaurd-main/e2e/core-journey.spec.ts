@@ -21,8 +21,7 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
 
   // Trigger a scan from the repos tab (confirm modal included).
   await page.getByRole('button', { name: /Scan Now/ }).first().click();
-  const confirm = page.locator('.modal-overlay button', { hasText: /Scan|Start|Confirm/ }).last();
-  if (await confirm.isVisible().catch(() => false)) await confirm.click();
+  await page.getByRole('button', { name: 'Start scan' }).click({ timeout: 30_000 });
 
   // Scan completes and the finding appears in the Vulnerability DB.
   // VulnDB fetches once on mount; reload until the scan lands.
@@ -41,8 +40,7 @@ test('sign in -> scan -> review finding -> resolve -> rescan', async ({ page }) 
   // Rescan: a second scan runs to completion.
   await page.goto('/dashboard?tab=repos');
   await page.getByRole('button', { name: /Scan Now/ }).first().click();
-  const confirm2 = page.locator('.modal-overlay button', { hasText: /Scan|Start|Confirm/ }).last();
-  if (await confirm2.isVisible().catch(() => false)) await confirm2.click();
+  await page.getByRole('button', { name: 'Start scan' }).click({ timeout: 30_000 });
   await page.goto('/dashboard?tab=scans');
   await expect(page.getByText(/COMPLETED/i).first()).toBeVisible({ timeout: 120_000 });
 });
