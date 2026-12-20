@@ -1,4 +1,4 @@
-# SecureGuard FP Suppression Classifier
+# SecureGaurd FP Suppression Classifier
 
 A production-hardened XGBoost microservice that classifies SAST findings as **REAL** vulnerabilities or **FALSE_POSITIVE** noise, reducing alert fatigue while preserving security-critical issues.
 
@@ -48,7 +48,7 @@ uvicorn service:app --host 0.0.0.0 --port 8001 --workers 4
 | Variable | Location | Description |
 |---|---|---|
 | `FP_CLASSIFIER_URL` | `backend/.env` | URL the Node.js backend uses to reach this service (default: `http://localhost:8001`) |
-| `CLASSIFIER_API_KEY` | `backend/.env` | Shared secret key for Node→Python auth. Sent as `X-SecureGuard-Key` header. **Change before production.** When unset, the service fails closed (401) unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1` is set. |
+| `CLASSIFIER_API_KEY` | `backend/.env` | Shared secret key for Node→Python auth. Sent as `X-SecureGaurd-Key` header. **Change before production.** When unset, the service fails closed (401) unless `CLASSIFIER_ALLOW_UNAUTHENTICATED=1` is set. |
 | `CLASSIFIER_ALLOW_UNAUTHENTICATED` | env only | Set to `1` **for local dev/tests only** to allow unauthenticated access when no key is configured. Never set in production. |
 
 ---
@@ -59,7 +59,7 @@ uvicorn service:app --host 0.0.0.0 --port 8001 --workers 4
 Returns `{"status": "ok"}`. Used by Node.js health checks. No auth required.
 
 ### `POST /classify`
-Classify a single finding. Requires `X-SecureGuard-Key` header.
+Classify a single finding. Requires `X-SecureGaurd-Key` header.
 
 ### `POST /classify/batch`
 Classify multiple findings in one call. Node.js sends chunks of 50 max.
@@ -96,14 +96,14 @@ Classify multiple findings in one call. Node.js sends chunks of 50 max.
 Priority score (0–100 + band) for one finding — "which open finding do I fix
 first?". Blends the FP classifier's P(REAL) with the severity-priority ranker
 (`0.6 × severity_score + 0.4 × P(REAL) × 100`; severity dominates because
-`scans.js` already auto-ignores likely-FPs). Requires `X-SecureGuard-Key`.
+`scans.js` already auto-ignores likely-FPs). Requires `X-SecureGaurd-Key`.
 Answers **503** until the ranker is trained (`python train_severity.py` in
 `../severity-ranker/`).
 
 ### `POST /v2/rank/batch`
 Priority scores for up to 200 findings. Per-item fail-safe: a failing item
 falls back to the transparent heuristic formula, marked `"fallback": true`,
-instead of failing the batch. Requires `X-SecureGuard-Key`.
+instead of failing the batch. Requires `X-SecureGaurd-Key`.
 
 ```json
 {
@@ -123,7 +123,7 @@ and is served by this same FastAPI process (one deploy, one auth model).
 Full design, label caveat, and training docs: `docs/severity-ranker.md`.
 
 ### `GET /metrics`
-Returns usage statistics derived from `predictions.log`. Requires `X-SecureGuard-Key` header.
+Returns usage statistics derived from `predictions.log`. Requires `X-SecureGaurd-Key` header.
 
 ```json
 {
@@ -143,7 +143,7 @@ Returns usage statistics derived from `predictions.log`. Requires `X-SecureGuard
 The classifier service must **never** be exposed to the public internet. It is intended to be called exclusively by the Node.js backend on the same host/network.
 
 **Protections in place:**
-1. **API Key header (`X-SecureGuard-Key`)** — All prediction endpoints reject requests without this header matching `CLASSIFIER_API_KEY` in `.env` — **when the key is configured**. When `CLASSIFIER_API_KEY` is unset the service fails closed with 401, unless the explicit local-dev/test opt-in `CLASSIFIER_ALLOW_UNAUTHENTICATED=1` is set (never in production).
+1. **API Key header (`X-SecureGaurd-Key`)** — All prediction endpoints reject requests without this header matching `CLASSIFIER_API_KEY` in `.env` — **when the key is configured**. When `CLASSIFIER_API_KEY` is unset the service fails closed with 401, unless the explicit local-dev/test opt-in `CLASSIFIER_ALLOW_UNAUTHENTICATED=1` is set (never in production).
 2. **Bind to localhost only** for dev: `uvicorn service:app --host 127.0.0.1 --port 8001`
 3. **Firewall rule (recommended for production):** Allow port `8001` only from the Node.js server's internal IP.
 

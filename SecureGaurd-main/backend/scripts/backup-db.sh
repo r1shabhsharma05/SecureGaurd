@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# SecureGuard database backup — Day 9.
+# SecureGaurd database backup — Day 9.
 #
 # Takes a logical backup of the production PostgreSQL database (Supabase)
 # with pg_dump (custom format, gzipped) and verifies the archive before

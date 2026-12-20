@@ -132,7 +132,7 @@ router.post('/webhook/:platform', webhookLimiter, async (req, res) => {
     }
 
     if (!repo) {
-      return res.status(404).json({ message: `Repository ${repoFullName} is not registered in SecureGuard` });
+      return res.status(404).json({ message: `Repository ${repoFullName} is not registered in SecureGaurd` });
     }
 
     console.log(`[Webhook Received] Platform: ${platform}`);
@@ -237,14 +237,14 @@ router.post('/webhook/:platform', webhookLimiter, async (req, res) => {
         const payload = { findings: sastFindings.map(f => f.mlFeatures) };
         const CLASSIFIER_URL = process.env.FP_CLASSIFIER_URL || "http://localhost:8001";
         // T11: the manual scan path (routes/scans.js) sends
-        // X-SecureGuard-Key; this webhook path did not, so the classifier
+        // X-SecureGaurd-Key; this webhook path did not, so the classifier
         // rejected the call and the ML suggestion silently never ran on
         // webhook-triggered scans. Same header, same fail-closed rule:
         // without the key the classifier refuses and findings stay REAL.
         // The key itself is never logged.
         const headers = { 'Content-Type': 'application/json' };
         if (process.env.CLASSIFIER_API_KEY) {
-          headers['X-SecureGuard-Key'] = process.env.CLASSIFIER_API_KEY;
+          headers['X-SecureGaurd-Key'] = process.env.CLASSIFIER_API_KEY;
         }
 
         const response = await fetch(`${CLASSIFIER_URL}/classify/batch`, {
@@ -450,7 +450,7 @@ router.get('/repos', async (req, res) => {
         headers: {
           'Authorization': `Bearer ${token}`,
           'Accept': 'application/vnd.github.v3+json',
-          'User-Agent': 'SecureGuard-App'
+          'User-Agent': 'SecureGaurd-App'
         }
       });
       if (!response.ok) {
@@ -550,13 +550,13 @@ router.post('/pr-bot', requireOrgContext, requireOrgRole(['OWNER', 'ADMIN', 'DEV
     const ghHeaders = {
       'Authorization': `Bearer ${pat}`,
       'Accept': 'application/vnd.github+json',
-      'User-Agent': 'SecureGuard-App',
+      'User-Agent': 'SecureGaurd-App',
       'Content-Type': 'application/json',
     };
     const checkPayload = buildCheckRunPayload({ commitSha, isClean, criticalCount, highCount, reportUrl });
     if (!scan) {
-      checkPayload.output.title = 'SecureGuard: no scan yet for this repository';
-      checkPayload.output.summary = 'No SecureGuard scan exists for this repository yet — run a scan first for a real verdict.';
+      checkPayload.output.title = 'SecureGaurd: no scan yet for this repository';
+      checkPayload.output.summary = 'No SecureGaurd scan exists for this repository yet — run a scan first for a real verdict.';
       checkPayload.conclusion = 'neutral';
     }
     const checkRes = await fetch(`https://api.github.com${githubRepoPath(parsed.owner, parsed.repo)}/check-runs`, {
@@ -573,7 +573,7 @@ router.post('/pr-bot', requireOrgContext, requireOrgRole(['OWNER', 'ADMIN', 'DEV
       criticalCount, highCount, mediumCount, lowCount, reportUrl,
     });
     const commentRes = await fetch(`https://api.github.com${githubRepoPath(parsed.owner, parsed.repo)}/issues/${prNum}/comments`, {
-      method: 'POST', headers: ghHeaders, body: JSON.stringify({ body: scan ? commentBody : `${commentBody}\n\n_Note: no SecureGuard scan exists for this repository yet — run a scan first for a real verdict._` }),
+      method: 'POST', headers: ghHeaders, body: JSON.stringify({ body: scan ? commentBody : `${commentBody}\n\n_Note: no SecureGaurd scan exists for this repository yet — run a scan first for a real verdict._` }),
     });
     if (!commentRes.ok) {
       const body = (await commentRes.text()).slice(0, 300);

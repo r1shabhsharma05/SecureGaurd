@@ -1,5 +1,5 @@
 /**
- * SecureGuard Compliance - FULL Production Readiness Verification
+ * SecureGaurd Compliance - FULL Production Readiness Verification
  * Covers: Engine (all 4 frameworks), PDF, JSON, API security, DB, edge cases
  */
 const assert = require('assert');

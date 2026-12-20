@@ -1,7 +1,7 @@
 @echo off
-title SecureGuard — Retrain Scheduler
+title SecureGaurd — Retrain Scheduler
 echo ============================================================
-echo  SecureGuard Retrain Scheduler — Starting
+echo  SecureGaurd Retrain Scheduler — Starting
 echo ============================================================
 cd /d "%~dp0"
 

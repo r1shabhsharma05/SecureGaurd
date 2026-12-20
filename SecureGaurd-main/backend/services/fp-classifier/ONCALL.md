@@ -1,4 +1,4 @@
-# SecureGuard FP Classifier — On-Call Troubleshooting Guide
+# SecureGaurd FP Classifier — On-Call Troubleshooting Guide
 
 This document is for engineers who need to diagnose and fix issues with the FP Classifier service in production. Follow these steps in order.
 
@@ -77,7 +77,7 @@ grep CLASSIFIER_API_KEY backend/.env
 # Test the endpoint manually with the key
 curl -X POST http://localhost:8001/classify/batch \
   -H "Content-Type: application/json" \
-  -H "X-SecureGuard-Key: sg-internal-fp-classifier-key-change-me" \
+  -H "X-SecureGaurd-Key: sg-internal-fp-classifier-key-change-me" \
   -d '{"findings":[{"rule_id":"sqli-concat","cwe_id":"CWE-89","is_string_concat":1,"is_parameterized_query":0,"has_sanitizer_nearby":0,"in_test_file":0,"is_in_vendor_or_generated_dir":0,"taint_source_distance":2,"function_complexity":5,"code_snippet_length":80,"variable_name_entropy":2.5,"is_user_input_direct":1,"has_type_validation":0,"is_third_party_lib_call":0,"same_finding_seen_before_count":0,"developer_dismissed_similar_before":0,"file_change_frequency":0,"is_authenticated_endpoint":0}]}'
 ```
 
@@ -114,7 +114,7 @@ The timeout per 50-finding batch is **5 seconds** (hardcoded in `backend/routes/
 
 **Step 2 — Check classifier load:**
 ```bash
-curl -H "X-SecureGuard-Key: sg-internal-fp-classifier-key-change-me" \
+curl -H "X-SecureGaurd-Key: sg-internal-fp-classifier-key-change-me" \
   http://localhost:8001/metrics
 ```
 
@@ -149,7 +149,7 @@ tail -50 backend/services/fp-classifier/predictions.log
 
 **Step 3 — Check metrics endpoint for drift:**
 ```bash
-curl -H "X-SecureGuard-Key: sg-internal-fp-classifier-key-change-me" \
+curl -H "X-SecureGaurd-Key: sg-internal-fp-classifier-key-change-me" \
   http://localhost:8001/metrics
 ```
 

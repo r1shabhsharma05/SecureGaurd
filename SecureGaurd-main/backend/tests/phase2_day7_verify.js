@@ -73,7 +73,7 @@ test('PR bot: owner/repo parsed; malformed names rejected', () => {
 });
 test('PR bot: dirty scan => failure conclusion with counts', () => {
   const p = buildCheckRunPayload({ commitSha: 'abc123', isClean: false, criticalCount: 2, highCount: 1, reportUrl: 'https://app.example/dashboard' });
-  assert.strictEqual(p.name, 'SecureGuard');
+  assert.strictEqual(p.name, 'SecureGaurd');
   assert.strictEqual(p.head_sha, 'abc123');
   assert.strictEqual(p.status, 'completed');
   assert.strictEqual(p.conclusion, 'failure');

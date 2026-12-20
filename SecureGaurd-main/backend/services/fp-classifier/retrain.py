@@ -29,7 +29,7 @@ ARCHIVE_DIR = os.path.join(BASE_DIR, "models_archive")
 os.makedirs(ARCHIVE_DIR, exist_ok=True)
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="SecureGuard FP Classifier Retraining Pipeline")
+    parser = argparse.ArgumentParser(description="SecureGaurd FP Classifier Retraining Pipeline")
     parser.add_argument("--force", action="store_true", help="Force retraining even if threshold is not met")
     parser.add_argument("--threshold", type=int, default=500, help="Minimum new feedback items required to retrain")
     return parser.parse_args()

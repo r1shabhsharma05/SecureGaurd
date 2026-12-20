@@ -30,7 +30,7 @@ from feature_schema import FEATURE_COLS
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 def parse_args():
-    parser = argparse.ArgumentParser(description="SecureGuard FP Classifier training pipeline")
+    parser = argparse.ArgumentParser(description="SecureGaurd FP Classifier training pipeline")
     parser.add_argument("--data", default=os.path.join(BASE_DIR, "sample_findings.csv"),
                         help="Path to the labeled findings CSV (default: sample_findings.csv next to this script)")
     parser.add_argument("--out-dir", default=BASE_DIR,

@@ -1,5 +1,5 @@
 /**
- * SecureGuard Onboarding Wizard — Full E2E API Test Suite
+ * SecureGaurd Onboarding Wizard — Full E2E API Test Suite
  * Tests: Signup → Onboarding flow → Skip → DB state → Login redirect logic
  */
 const prisma = require('../prismaClient');
@@ -54,7 +54,7 @@ async function patch(path, body, headers = {}) {
 }
 
 async function runTests() {
-  console.log('\n========== SecureGuard Onboarding E2E Test Suite ==========\n');
+  console.log('\n========== SecureGaurd Onboarding E2E Test Suite ==========\n');
 
   // ─── TEST 1: New user signup returns onboardingCompleted=false ───
   const signupRes = await post('/api/auth/register', USER_A);

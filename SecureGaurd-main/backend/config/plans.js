@@ -1,5 +1,5 @@
 /**
- * Centralized Plan & Limits Configuration for SecureGuard
+ * Centralized Plan & Limits Configuration for SecureGaurd
  *
  * Billing provider: Razorpay (INR). Plan amounts live in the Razorpay Plan
  * itself (created in the dashboard by the owner) — priceMonthly is null for

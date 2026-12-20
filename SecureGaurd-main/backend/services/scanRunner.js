@@ -204,7 +204,7 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
       const CLASSIFIER_URL = process.env.FP_CLASSIFIER_URL || "http://localhost:8001";
       const headers = { 'Content-Type': 'application/json' };
       if (process.env.CLASSIFIER_API_KEY) {
-        headers['X-SecureGuard-Key'] = process.env.CLASSIFIER_API_KEY;
+        headers['X-SecureGaurd-Key'] = process.env.CLASSIFIER_API_KEY;
       }
 
       for (let i = 0; i < sastFindings.length; i += BATCH_SIZE) {
