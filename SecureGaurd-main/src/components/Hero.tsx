@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { gsap } from 'gsap';
 import { prefersReducedMotion } from '../utils/reducedMotion';
 import { ArrowRight, Play } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import './Hero.css';
 
 const MotionLink = motion.create(Link);
@@ -22,6 +23,7 @@ const BADGE_VARIANTS = {
 };
 
 export default function Hero() {
+  const { user } = useAuth();
   const lineRef = useRef(null);
   const scanRef = useRef(null);
 
@@ -79,7 +81,7 @@ export default function Hero() {
 
           <div className="hero-cta">
             <MotionLink
-              to="/signup"
+              to={user ? "/dashboard" : "/signup"}
               className="cta-btn-primary"
               onMouseMove={(e) => {
                 const { currentTarget, clientX, clientY } = e;

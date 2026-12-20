@@ -12,7 +12,7 @@ const STEPS = [
     icon: GitCommit,
     num: '01',
     title: 'Connect Your Repo',
-    desc: 'Connect GitHub or GitLab with OAuth and add the webhook. No config files.',
+    desc: 'Connect GitHub or GitLab with a personal access token and add the webhook. No config files.',
     detail: 'Supports GitHub and GitLab. Connect with a personal access token you control.',
   },
   {
