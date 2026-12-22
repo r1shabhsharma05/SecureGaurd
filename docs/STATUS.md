@@ -29,6 +29,19 @@ matrix on production has not been run (evidence is CI two-org on the
 identical migration + production policy counts + smoke), the
 export-feedback operator path returns 503 under RLS pending a design
 decision, and the `User` table has no RLS by design (login lookup).
+Supabase advisor criticals `rls_disabled_in_public` +
+`sensitive_columns_exposed` (alert 2026-12-22) traced to the 6 non-RLS
+tables still carrying Supabase default `anon`/`authenticated` PostgREST
+grants — the app never uses the Data API. Fix is two-layer: revoke those
+grants AND enable RLS on the 6 tables with an `app_full_access` policy
+scoped to `secureguard_app` only (role-matched, so pre-auth login is
+unaffected; grant revocation alone would not clear the RLS lint).
+Migration
+`20261223_revoke_anon_postgrest` applied in the Supabase SQL Editor on
+2026-12-23: verify query returned 0 anon/authenticated grants,
+Advisors → Security shows 0 errors (both criticals cleared; 31 unrelated
+warnings remain), and a live login test passed with the dashboard
+loading real data.
 
 ## Live deployment
 
