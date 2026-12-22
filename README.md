@@ -23,6 +23,7 @@
 ## What works now
 
 - **Repository scanning** — AST-based SAST, hardcoded-secret detection, IaC (Terraform, Kubernetes, Docker, CloudFormation), API-spec scanning, and SBOM generation (CycloneDX + SPDX) with NVD enrichment.
+- **Node/Next.js specialist pack** — 6 file-level rules generic scanners miss: `NEXT_PUBLIC_` secret exposure, unauthenticated Server Actions, mutating API route handlers without an auth check, `next/image` remotePatterns wildcard host, `eval`/`new Function` in server code, and non-literal `dangerouslySetInnerHTML`. Each rule ships with positive + negative tests; auth detection is name-based (common session helpers), so custom-named guards can be missed — precision over recall, stated plainly.
 - **Custom YAML rules** — per-workspace rules that fire as `CUSTOM-*` findings no ML model can suppress, with test-scan before enabling.
 - **Measured ML triage** — XGBoost false-positive classifier plus a severity-priority ranker ordering the fix queue; secret findings skip ML and are always kept (fail-safe).
 - **Workspaces, RBAC and SSO/OIDC** — multi-tenant organizations, roles, invitations, and Google/GitHub/GitLab login with PKCE (fail-closed when not configured).
@@ -141,6 +142,7 @@ Every number below is traceable to an artifact in this repo or a recorded live v
 ## Features
 
 - **Repository scanning** — SAST with AST feature extraction, secrets, IaC, API-spec, SBOM.
+- **Node/Next.js specialist pack** — 6 file-level rules generic scanners miss: `NEXT_PUBLIC_` secret exposure, unauthenticated Server Actions, mutating API route handlers without an auth check, `next/image` remotePatterns wildcard host, `eval`/`new Function` in server code, and non-literal `dangerouslySetInnerHTML`. Each rule ships with positive + negative tests; auth detection is name-based (common session helpers), so custom-named guards can be missed — precision over recall, stated plainly.
 - **Custom YAML rules** — team-specific detections that ML can never suppress; test-scan before enabling.
 - **False-positive classifier** — XGBoost, trained on real labeled findings, with a feedback loop.
 - **Severity ranker** — 0–100 priority blending severity, exploitability context, and P(REAL).

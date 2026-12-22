@@ -240,7 +240,7 @@ async function executeScan({ scanId, organizationId, userId, repositoryId }) {
         // The classifier was trained on SAST features only. IaC/API-spec
         // findings carry no SAST signals, so a model verdict on them is a
         // guess from neutral defaults — never let it suppress such a finding.
-        const isNonSast = !!(f.mlFeatures.isIaC || f.mlFeatures.isApi);
+        const isNonSast = !!(f.mlFeatures.isIaC || f.mlFeatures.isApi || f.mlFeatures.isNext);
         const pred = isNonSast ? 'REAL' : (classifierResult?.prediction || 'REAL');
         const explanations = classifierResult?.explanations || [];
 

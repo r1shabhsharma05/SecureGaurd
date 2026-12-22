@@ -41,7 +41,7 @@ decision, and the `User` table has no RLS by design (login lookup).
 
 ## Tests (2026-12-20)
 
-- Backend offline suite: **97/97** (`npm test`).
+- Backend offline suite: **107/107** (`npm test`, incl. 10 Next.js specialist rule tests added 2026-12-22).
 - Tenant isolation: **7/7** in CI on real PostgreSQL (two orgs, SQL +
   API layers: repos, scans, findings, reports, SBOMs, API keys).
 - Classifier unit tests **37/37**, severity ranker **12/12**.
@@ -95,6 +95,14 @@ points here for current state.
   ₹25,000/mo). No live payments; live billing waits on owner KYC.
 - Compliance reports (SOC 2 / HIPAA / PCI-DSS / GDPR mappings) are
   **reports, not certification**. Nothing here certifies compliance.
+
+## Positioning (2026-12-22)
+
+Node/Next.js specialist, not a generalist scanner: 6 Next.js rules
+(NEXT-001..006, `backend/utils/nextjsScanner.js`) on top of the generic
+SAST/IaC/API packs. Honest limits: auth detection is name-based,
+middleware matcher analysis is not implemented, and no pilot user has
+validated the pack yet.
 
 ## Known residuals
 

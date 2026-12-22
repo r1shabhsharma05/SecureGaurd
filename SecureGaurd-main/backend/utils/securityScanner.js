@@ -125,6 +125,7 @@ const { scanDockerfile } = require('./iacDockerScanner');
 const { scanAPISpecFile } = require('./apiSpecScanner');
 const { scanCloudFormationFile } = require('./iacCloudFormationScanner');
 const { compileCustomRules, matchCustomRules } = require('./customRules');
+const { scanNextjsFile } = require('./nextjsScanner');
 
 // ── Recursive Directory Traversal ─────────────────────────────────────────────
 // customRules: normalized org rules (utils/customRules.js shape); compiled
@@ -297,12 +298,20 @@ function scanDirectory(dir, rootDir, findings = [], fileCountRef = { count: 0 },
         findings.push(...dockerFindings);
       }
 
+      // Next.js env files: NEXT_PUBLIC_ secret names (NEXT-001)
+      if (lowerItem === '.env' || lowerItem.startsWith('.env.')) {
+        try {
+          findings.push(...scanNextjsFile(fs.readFileSync(fullPath, 'utf8'), relPath));
+        } catch (e) {}
+      }
+
       // 3. Code Security Scanner (SAST & Secrets)
       const isCodeFile = ['.js', '.jsx', '.ts', '.tsx', '.py', '.tf', 'Dockerfile'].includes(ext) || item === 'Dockerfile';
       
       if (isCodeFile && ext !== '.tf' && lowerItem !== 'dockerfile') {
         try {
           const content = fs.readFileSync(fullPath, 'utf8');
+          findings.push(...scanNextjsFile(content, relPath));
           const lines = content.split('\n');
           lineCountRef.count += lines.length;
 
